@@ -27,7 +27,7 @@ public sealed class Settings : INotifyPropertyChanged
     string _accent = "#0A84FF", _folder = "";
     int _seconds = 10;
     double _scale = 1, _rounding = 18, _opacity = 1;
-    bool _copyText = true, _sound, _autoUpdate = true, _discoverable = true, _outline = true;
+    bool _copyText = true, _sound = true, _autoUpdate = true, _discoverable = true, _outline = true;
     Backdrop _backdrop;
     double _glassTint = 0.2, _frost = 24, _glassBlur = 6, _glassDepth = 90, _glassBezel = 16, _glassDispersion = 0.02;
     DispatcherTimer? _save;
@@ -38,7 +38,8 @@ public sealed class Settings : INotifyPropertyChanged
     /// <summary>Vazio: Downloads\LanDrop.</summary>
     public string Folder { get => _folder; set => Set(ref _folder, value ?? ""); }
     public bool CopyText { get => _copyText; set => Set(ref _copyText, value); }
-    public bool Sound { get => _sound; set => Set(ref _sound, value); }
+    /// <summary>Nome novo no arquivo: ate a 0.3.0 vinha desligado, e o valor antigo nao foi escolha de ninguem.</summary>
+    [JsonPropertyName("Chime")] public bool Sound { get => _sound; set => Set(ref _sound, value); }
     public bool AutoUpdate { get => _autoUpdate; set => Set(ref _autoUpdate, value); }
     /// <summary>Aparece quando um celular procura PCs.</summary>
     public bool Discoverable { get => _discoverable; set => Set(ref _discoverable, value); }

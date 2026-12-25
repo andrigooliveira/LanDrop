@@ -21,6 +21,8 @@ public partial class SetupWindow : Window
     public SetupWindow()
     {
         InitializeComponent();
+        Lang.Apply(this);
+        AddFlags();
         _folder = _installed ?? Places.DefaultTarget;
         VersionText.Text = Tr("Versão {0}", Installer.Version);
         InstallButton.Content = _installed is null ? Tr("Instalar") : Tr("Atualizar");
@@ -57,6 +59,29 @@ public partial class SetupWindow : Window
         var time = TimeSpan.FromMilliseconds(240);
         slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(back ? -36 : 36, 0, time) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
         page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, time));
+    }
+
+    // ---- Idioma ----
+
+    void AddFlags()
+    {
+        foreach (var (code, name, _) in Lang.All)
+        {
+            var flag = new RadioButton { Content = new Image { Source = Flags.Get(code), Width = 28 }, ToolTip = name, IsChecked = code == Lang.Code };
+            AutomationProperties.SetName(flag, name);
+            flag.Checked += (_, _) => Speak(code);
+            FlagRow.Children.Add(flag);
+        }
+    }
+
+    /// <summary>Troca por uma janela igual, ja na outra lingua. A escolha so e gravada ao instalar.</summary>
+    void Speak(string code)
+    {
+        if (code == Lang.Code) return;
+        Lang.Use(code);
+        var next = new SetupWindow { WindowStartupLocation = WindowStartupLocation.Manual, Left = Left, Top = Top };
+        next.ContentRendered += (_, _) => Close();
+        next.Show();
     }
 
     // ---- Tela 1 e 2 ----

@@ -12,7 +12,7 @@ namespace LanDrop;
 /// <summary>So no modo de teste: mexe nos ajustes e fotografa as janelas sem precisar capturar a tela.</summary>
 static class Snapshots
 {
-    public static void Map(WebApplication web, Application app, Card card, Func<PairWindow?> pair, Func<SettingsWindow> settings, Func<ContextMenu> menu, Func<AskWindow?> ask, Func<SendWindow> send)
+    public static void Map(WebApplication web, Application app, Card card, Func<PairWindow?> pair, Func<SettingsWindow> settings, Func<ContextMenu> menu, Func<AskWindow?> ask, Func<SendWindow> send, Func<HomeWindow?> home)
     {
         web.MapGet("/teste/cartao", () => app.Dispatcher.Invoke(() => Take(card)));
         web.MapGet("/teste/qr", () => app.Dispatcher.Invoke(() => Take(pair())));
@@ -36,6 +36,13 @@ static class Snapshots
         web.MapGet("/teste/clique", () => app.Dispatcher.Invoke(() => card.Openable is { } f ? "abre " + Path.GetFileName(f) : "mostra na pasta"));
         web.MapGet("/teste/clicar", () => app.Dispatcher.Invoke(card.Click));
         web.MapGet("/teste/fechar", () => app.Dispatcher.Invoke(card.Leave));
+        // Sem dispositivos, o clique mostra o QR code e nao ha o que fotografar aqui.
+        web.MapGet("/teste/inicio/{sent:bool}", async (bool sent) =>
+        {
+            var w = app.Dispatcher.Invoke(() => { var h = home(); if (h is not null) h.Sent = sent; return h; });
+            await Task.Delay(500); // as miniaturas chegam depois
+            return app.Dispatcher.Invoke(() => Take(w), DispatcherPriority.ApplicationIdle);
+        });
         web.MapGet("/teste/enviar", () => app.Dispatcher.Invoke(() => Take(send())));
         web.MapPost("/teste/enviar", async (HttpContext c) => { var f = await new StreamReader(c.Request.Body).ReadToEndAsync(); app.Dispatcher.Invoke(() => send().Send(f.Split('\n'))); });
         web.MapGet("/teste/codigo", () => app.Dispatcher.Invoke(() => ask()?.Code ?? "nenhum"));

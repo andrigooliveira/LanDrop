@@ -24,7 +24,7 @@ public sealed class AskWindow : Window
         var icon = new Image { Width = 44, Height = 44, Margin = new(0, 0, 14, 0) };
         icon.SetResourceReference(Image.SourceProperty, guest.Kind == "tablet" ? "Icon.tablet" : "Icon.phone");
         var title = Ui.Text(18, bold: true);
-        title.Text = guest.Kind == "tablet" ? "Conectar este tablet?" : "Conectar este celular?";
+        title.Text = guest.Kind == "tablet" ? Tr("Conectar este tablet?") : Tr("Conectar este celular?");
         var name = Ui.Text(13, dim: true);
         name.Text = guest.Name;
         var head = new DockPanel { Children = { icon, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { title, name } } } };
@@ -32,12 +32,12 @@ public sealed class AskWindow : Window
         code.Text = guest.Code![..3] + " " + guest.Code[3..];
         code.HorizontalAlignment = HorizontalAlignment.Center;
         code.Margin = new(0, 14, 0, 10);
-        System.Windows.Automation.AutomationProperties.SetName(code, "Código " + string.Join(' ', guest.Code.ToCharArray()));
-        _note.Text = "Só conecte se o celular mostrar este mesmo número.";
+        System.Windows.Automation.AutomationProperties.SetName(code, Tr("Código {0}", string.Join(' ', guest.Code.ToCharArray())));
+        _note.Text = Tr("Só conecte se o celular mostrar este mesmo número.");
         _note.TextWrapping = TextWrapping.Wrap;
         _note.TextAlignment = TextAlignment.Center;
-        var no = Ui.Button("Recusar", "Recusar", () => Answer(false));
-        var yes = Ui.Button("Conectar", "Conectar", () => Answer(true));
+        var no = Ui.Button(Tr("Recusar"), Tr("Recusar"), () => Answer(false));
+        var yes = Ui.Button(Tr("Conectar"), Tr("Conectar"), () => Answer(true));
         yes.SetResourceReference(BackgroundProperty, "Accent");
         yes.Foreground = System.Windows.Media.Brushes.White;
         yes.Margin = new(8, 0, 0, 0);
@@ -51,7 +51,7 @@ public sealed class AskWindow : Window
     internal void Answer(bool yes)
     {
         _decided = true;
-        _note.Text = "Agora confirme no celular.";
+        _note.Text = Tr("Agora confirme no celular.");
         _buttons.Visibility = Visibility.Collapsed;
         _decide(yes);
         if (!yes) Close();
@@ -62,7 +62,7 @@ public sealed class AskWindow : Window
     {
         _decided = true;
         _buttons.Visibility = Visibility.Collapsed;
-        _note.Text = joined ? "Conectado" : "O celular desistiu ou o tempo acabou.";
+        _note.Text = joined ? Tr("Conectado") : Tr("O celular desistiu ou o tempo acabou.");
         _note.SetResourceReference(TextBlock.ForegroundProperty, joined ? "Good" : "Fg");
         await Task.Delay(1800);
         Close();

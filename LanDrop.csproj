@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows10.0.22621.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
@@ -26,6 +26,9 @@
     <Resource Include="Glass.ps" />
     <None Include="AVISOS.md" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="assets\logo.ico" LogicalName="logo.ico" />
+    <EmbeddedResource Include="idiomas\textos.txt" LogicalName="textos.txt" />
+    <!-- O mesmo som do app de Android. -->
+    <EmbeddedResource Include="android\res\raw\chegou.wav" LogicalName="chegou.wav" />
     <EmbeddedResource Include="celular.html" LogicalName="celular.html" />
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />

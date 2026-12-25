@@ -19,21 +19,21 @@ public sealed class PairWindow : Window
         Title = "LanDrop";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         var title = Ui.Text(18, bold: true);
-        title.Text = "Conecte seu celular";
+        title.Text = Tr("Conecte seu celular");
         var how = Ui.Text(13, dim: true);
-        how.Text = "Aponte a câmera para o código. Ou, no app, toque em Procurar PCs. Os dois precisam estar no mesmo Wi-Fi.";
+        how.Text = Tr("Aponte a câmera para o código. Ou, no app, toque em Procurar PCs. Os dois precisam estar no mesmo Wi-Fi.");
         how.TextWrapping = _state.TextWrapping = TextWrapping.Wrap;
         how.Margin = new(0, 4, 0, 16);
         _state.Margin = new(0, 12, 0, 16);
         _place.Margin = new(0, 12, 0, 0);
         _place.HorizontalAlignment = HorizontalAlignment.Center;
-        var renew = Ui.Button("Trocar código", "Trocar código e desconectar os celulares", () =>
+        var renew = Ui.Button(Tr("Trocar código"), Tr("Trocar código e desconectar os celulares"), () =>
         {
             pairing.Renew();
             _state.SetResourceReference(TextBlock.ForegroundProperty, "Fg");
-            _state.Text = "Código novo. Os celulares conectados antes precisam ler de novo.";
+            _state.Text = Tr("Código novo. Os celulares conectados antes precisam ler de novo.");
         });
-        var close = Ui.Button("Fechar", "Fechar", Close);
+        var close = Ui.Button(Tr("Fechar"), Tr("Fechar"), Close);
         close.Margin = new(8, 0, 0, 0);
         var panel = new StackPanel
         {
@@ -47,7 +47,7 @@ public sealed class PairWindow : Window
             }
         };
         Ui.Surface(this, panel, 22);
-        _state.Text = "Se o Windows perguntar, permita o acesso à rede.";
+        _state.Text = Tr("Se o Windows perguntar, permita o acesso à rede.");
         Draw();
         MouseLeftButtonDown += (_, _) => DragMove();
         KeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
@@ -61,7 +61,7 @@ public sealed class PairWindow : Window
     public void Connected()
     {
         _state.SetResourceReference(TextBlock.ForegroundProperty, "Good");
-        _state.Text = "Celular conectado. Pode fechar esta janela.";
+        _state.Text = Tr("Celular conectado. Pode fechar esta janela.");
     }
 
     void Draw()

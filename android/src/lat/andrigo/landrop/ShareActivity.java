@@ -1,5 +1,6 @@
 package lat.andrigo.landrop;
 
+import static lat.andrigo.landrop.Lang.tr;
 import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Intent;
@@ -38,12 +39,13 @@ public final class ShareActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Lang.start(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         build();
         read(getIntent());
         pc = Pc.saved(this);
-        if (pc == null) stop("Conecte ao PC primeiro", "Abra o app LanDrop e toque em Procurar PCs.", false);
-        else if (files.isEmpty() && text == null) stop("Nada para enviar", "Esse app não compartilhou um arquivo ou texto.", false);
+        if (pc == null) stop(tr("Conecte ao PC primeiro"), tr("Abra o app LanDrop e toque em Procurar PCs."), false);
+        else if (files.isEmpty() && text == null) stop(tr("Nada para enviar"), tr("Esse app não compartilhou um arquivo ou texto."), false);
         else start();
     }
 
@@ -72,8 +74,8 @@ public final class ShareActivity extends Activity {
         bar = Look.bar(this);
         LinearLayout.LayoutParams thin = new LinearLayout.LayoutParams(-1, Look.dp(this, 4));
         thin.topMargin = Look.dp(this, 16);
-        again = Look.pill(this, "Tentar de novo", true, this::start);
-        close = Look.pill(this, "Cancelar", false, this::finish);
+        again = Look.pill(this, tr("Tentar de novo"), true, this::start);
+        close = Look.pill(this, tr("Cancelar"), false, this::finish);
         LinearLayout buttons = new LinearLayout(this);
         buttons.setGravity(Gravity.END);
         buttons.addView(close);
@@ -110,12 +112,12 @@ public final class ShareActivity extends Activity {
     }
 
     private void start() {
-        title.setText("Enviando para " + pc.name);
+        title.setText(tr("Enviando para {0}", pc.name));
         note.setText("");
         bar.setProgress(0);
         Look.shown(bar, true);
         Look.shown(again, false);
-        close.setText("Cancelar");
+        close.setText(tr("Cancelar"));
         new Thread(this::work).start();
     }
 
@@ -127,30 +129,30 @@ public final class ShareActivity extends Activity {
             pc.save(this); // a cor pode ter mudado no PC
             boolean tell = pc.newer(this) && Pc.tellOnce(this, pc.app);
             ui(() -> {
-                title.setText(text != null ? "Copiado no PC" : files.size() == 1 ? "Chegou no PC" : files.size() + " arquivos no PC");
+                title.setText(text != null ? tr("Copiado no PC") : files.size() == 1 ? tr("Chegou no PC") : tr("{0} arquivos no PC", files.size()));
                 Look.shown(bar, false);
                 Look.shown(note, tell);
-                if (tell) note.setText("Há uma versão nova do app. Abra o LanDrop para atualizar.");
-                close.setText("Fechar");
+                if (tell) note.setText(tr("Há uma versão nova do app. Abra o LanDrop para atualizar."));
+                close.setText(tr("Fechar"));
                 close.postDelayed(this::finish, tell ? 4000 : 1300);
             });
         } catch (Pc.Refused e) {
             ui(() -> {
-                if (e.code == 401) stop("O PC não reconhece mais este celular", "Abra o app LanDrop e conecte de novo.", false);
-                else if (e.code == 507) stop("O PC está sem espaço", "Libere espaço no PC e tente de novo.", true);
-                else if (e.code == 413) stop("Grande demais", "O limite é de 20 GB por arquivo.", false);
-                else stop("Não deu certo", "O PC não conseguiu guardar o arquivo.", true);
+                if (e.code == 401) stop(tr("O PC não reconhece mais este celular"), tr("Abra o app LanDrop e conecte de novo."), false);
+                else if (e.code == 507) stop(tr("O PC está sem espaço"), tr("Libere espaço no PC e tente de novo."), true);
+                else if (e.code == 413) stop(tr("Grande demais"), tr("O limite é de 20 GB por arquivo."), false);
+                else stop(tr("Não deu certo"), tr("O PC não conseguiu guardar o arquivo."), true);
             });
         } catch (SecurityException | java.io.FileNotFoundException e) {
-            ui(() -> stop("Não consegui abrir o arquivo", "O app de origem não liberou o acesso. Compartilhe de novo.", false));
+            ui(() -> stop(tr("Não consegui abrir o arquivo"), tr("O app de origem não liberou o acesso. Compartilhe de novo."), false));
         } catch (IOException e) {
-            ui(() -> stop("Não achei o PC", "Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.", true));
+            ui(() -> stop(tr("Não achei o PC"), tr("Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."), true));
         }
     }
 
     private void send(Uri uri, int index) throws IOException {
         String name = name(uri);
-        String shown = files.size() == 1 ? name : (index + 1) + " de " + files.size() + " · " + name;
+        String shown = files.size() == 1 ? name : tr("{0} de {1}", index + 1, files.size()) + " · " + name;
         ui(() -> { note.setText(shown); bar.setProgress(0); });
         long size = -1;
         try (AssetFileDescriptor f = getContentResolver().openAssetFileDescriptor(uri, "r")) { if (f != null) size = f.getLength(); }
@@ -178,7 +180,7 @@ public final class ShareActivity extends Activity {
         try (Cursor c = getContentResolver().query(uri, new String[] { OpenableColumns.DISPLAY_NAME }, null, null, null)) {
             if (c != null && c.moveToFirst()) name = c.getString(0);
         } catch (RuntimeException ignored) { } // ha apps que nao respondem a consulta
-        if (name == null || name.isEmpty()) name = "arquivo";
+        if (name == null || name.isEmpty()) name = tr("arquivo");
         if (name.indexOf('.') < 0) {
             String ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(getContentResolver().getType(uri));
             if (ext != null) name += "." + ext;
@@ -191,7 +193,7 @@ public final class ShareActivity extends Activity {
         note.setText(why);
         Look.shown(bar, false);
         Look.shown(again, retry);
-        close.setText("Fechar");
+        close.setText(tr("Fechar"));
     }
 
     private void ui(Runnable r) { runOnUiThread(() -> { if (!isDestroyed()) r.run(); }); }

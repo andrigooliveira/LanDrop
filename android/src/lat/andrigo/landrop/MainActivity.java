@@ -1,5 +1,6 @@
 package lat.andrigo.landrop;
 
+import static lat.andrigo.landrop.Lang.tr;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
@@ -38,6 +39,7 @@ public final class MainActivity extends Activity implements Receiver.Listener {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Lang.start(this);
         LinearLayout page = Look.column(this, 0);
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.logo);
@@ -47,19 +49,19 @@ public final class MainActivity extends Activity implements Receiver.Listener {
         note.setGravity(Gravity.CENTER);
         note.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
         TextView version = Look.text(this, 16, false, false);
-        version.setText("Versão " + version());
+        version.setText(tr("Versão {0}", version()));
         TextView secret = Look.text(this, 16, false, false);
-        secret.setText("Envio criptografado");
-        update = Look.pill(this, "Atualizar", true, this::update);
-        search = Look.pill(this, "Procurar PCs", true, this::search);
+        secret.setText(tr("Envio criptografado"));
+        update = Look.pill(this, tr("Atualizar"), true, this::update);
+        search = Look.pill(this, tr("Procurar PCs"), true, this::search);
         LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(Look.dp(this, 84), Look.dp(this, 84));
         at.gravity = Gravity.CENTER_HORIZONTAL;
         page.addView(logo, at);
         page.addView(title, Look.wide(this, 12));
         page.addView(note, Look.wide(this, 4));
-        arrivedHead = section(page, "Do PC", arrived = Look.group(this));
-        knownHead = section(page, "PCs conhecidos", known = Look.group(this));
-        aroundHead = section(page, "Na sua rede", around = Look.group(this));
+        arrivedHead = section(page, tr("Do PC"), arrived = Look.group(this));
+        knownHead = section(page, tr("PCs conhecidos"), known = Look.group(this));
+        aroundHead = section(page, tr("Na sua rede"), around = Look.group(this));
         LinearLayout.LayoutParams wide = Look.wide(this, 16);
         page.addView(search, wide);
         page.addView(Look.group(this, Look.row(this, R.drawable.i_lock, secret, null), Look.row(this, R.drawable.i_restart, version, update)), Look.wide(this, 28));
@@ -150,11 +152,11 @@ public final class MainActivity extends Activity implements Receiver.Listener {
     private void draw() {
         List<Pc> all = Pc.all(this);
         Pc now = Pc.saved(this);
-        title.setText(now == null ? "Conecte ao PC" : now.name);
-        note.setText(now == null ? "Abra o LanDrop no PC. Os dois precisam estar no mesmo Wi-Fi."
-            : state == Receiver.State.READY ? "Conectado. Para enviar, toque em Compartilhar em qualquer app e escolha LanDrop. Deixe esta tela aberta para receber do PC."
-            : state == Receiver.State.MISSING ? "Não achei o PC agora. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."
-            : state == Receiver.State.REFUSED ? "Este PC não reconhece mais o celular. Toque em Procurar PCs para conectar de novo." : "Procurando o PC…");
+        title.setText(now == null ? tr("Conecte ao PC") : now.name);
+        note.setText(now == null ? tr("Abra o LanDrop no PC. Os dois precisam estar no mesmo Wi-Fi.")
+            : state == Receiver.State.READY ? tr("Conectado. Para enviar, toque em Compartilhar em qualquer app e escolha LanDrop. Deixe esta tela aberta para receber do PC.")
+            : state == Receiver.State.MISSING ? tr("Não achei o PC agora. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.")
+            : state == Receiver.State.REFUSED ? tr("Este PC não reconhece mais o celular. Toque em Procurar PCs para conectar de novo.") : tr("Procurando o PC…"));
 
         List<View> rows = new ArrayList<>();
         lines.clear();
@@ -162,7 +164,7 @@ public final class MainActivity extends Activity implements Receiver.Listener {
             TextView line = Look.text(this, 14, true, false);
             line.setText(i.state);
             lines.put(i, line);
-            rows.add(Look.row(this, R.drawable.i_folder, Look.two(this, i.name, line), i.file == null ? null : named(Look.pill(this, "Abrir", false, () -> open(i)), "Abrir " + i.name)));
+            rows.add(Look.row(this, R.drawable.i_folder, Look.two(this, i.name, line), i.file == null ? null : named(Look.pill(this, tr("Abrir"), false, () -> open(i)), tr("Abrir {0}", i.name))));
         }
         fill(arrivedHead, arrived, rows);
 
@@ -170,9 +172,9 @@ public final class MainActivity extends Activity implements Receiver.Listener {
         for (Pc p : all) {
             boolean mine = now != null && p.key.equals(now.key);
             TextView line = Look.text(this, 14, true, false);
-            line.setText(!mine ? "Toque para usar este" : state == Receiver.State.READY ? "Conectado" : state == Receiver.State.LOOKING ? "Procurando…" : state == Receiver.State.REFUSED ? "Desconectado pelo PC" : "Fora de alcance");
+            line.setText(!mine ? tr("Toque para usar este") : state == Receiver.State.READY ? tr("Conectado") : state == Receiver.State.LOOKING ? tr("Procurando…") : state == Receiver.State.REFUSED ? tr("Desconectado pelo PC") : tr("Fora de alcance"));
             if (mine && state == Receiver.State.READY) line.setTextColor(getColor(R.color.bom));
-            LinearLayout row = Look.row(this, icon(p.kind), Look.two(this, p.name, line), named(Look.pill(this, "Esquecer", false, () -> forget(p)), "Esquecer " + p.name));
+            LinearLayout row = Look.row(this, icon(p.kind), Look.two(this, p.name, line), named(Look.pill(this, tr("Esquecer"), false, () -> forget(p)), tr("Esquecer {0}", p.name)));
             if (!mine) row.setOnClickListener(v -> { p.use(this); listen(); });
             rows.add(row);
         }
@@ -184,21 +186,21 @@ public final class MainActivity extends Activity implements Receiver.Listener {
                 boolean old = false;
                 for (Pc p : all) old |= p.print.equals(f.print);
                 TextView line = Look.text(this, 14, true, false);
-                line.setText(old ? "Já é conhecido" : f.kind.equals("notebook") ? "Notebook" : "PC de mesa");
-                rows.add(Look.row(this, icon(f.kind), Look.two(this, f.name, line), named(Look.pill(this, old ? "Reconectar" : "Conectar", !old, () -> meet(f)), "Conectar a " + f.name)));
+                line.setText(old ? tr("Já é conhecido") : f.kind.equals("notebook") ? tr("Notebook") : tr("PC de mesa"));
+                rows.add(Look.row(this, icon(f.kind), Look.two(this, f.name, line), named(Look.pill(this, old ? tr("Reconectar") : tr("Conectar"), !old, () -> meet(f)), tr("Conectar a {0}", f.name))));
             }
         }
         if (searching && rows.isEmpty()) {
             TextView sent = Look.text(this, 16, true, false);
-            sent.setText("Procurando…");
+            sent.setText(tr("Procurando…"));
             rows.add(Look.row(this, R.drawable.i_desktop, sent, null));
         } else if (!searching && searched && rows.isEmpty()) {
             TextView sent = Look.text(this, 15, true, false);
-            sent.setText("Nenhum PC encontrado. Veja se o LanDrop está aberto e atualizado no PC e se os dois estão no mesmo Wi-Fi. Você também pode ler o QR code do PC com a câmera.");
+            sent.setText(tr("Nenhum PC encontrado. Veja se o LanDrop está aberto e atualizado no PC e se os dois estão no mesmo Wi-Fi. Você também pode ler o QR code do PC com a câmera."));
             rows.add(Look.row(this, R.drawable.i_desktop, sent, null));
         }
         fill(aroundHead, around, rows);
-        search.setText(searching ? "Procurando…" : searched ? "Procurar de novo" : "Procurar PCs");
+        search.setText(searching ? tr("Procurando…") : searched ? tr("Procurar de novo") : tr("Procurar PCs"));
         search.setEnabled(!searching);
         search.setAlpha(searching ? 0.55f : 1);
     }
@@ -215,13 +217,13 @@ public final class MainActivity extends Activity implements Receiver.Listener {
 
     private void open(Receiver.Item i) {
         try { startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(i.file, Receiver.mime(i.name)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); }
-        catch (ActivityNotFoundException | SecurityException e) { note.setText("Nenhum app abre esse arquivo. Ele está em Downloads/LanDrop."); }
+        catch (ActivityNotFoundException | SecurityException e) { note.setText(tr("Nenhum app abre esse arquivo. Ele está em Downloads/LanDrop.")); }
     }
 
     private void forget(Pc p) {
-        new AlertDialog.Builder(this).setTitle("Esquecer " + p.name + "?").setMessage("Para enviar para ele de novo, será preciso conectar outra vez.")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Esquecer", (d, w) -> { p.forget(this); listen(); }).show();
+        new AlertDialog.Builder(this).setTitle(tr("Esquecer {0}?", p.name)).setMessage(tr("Para enviar para ele de novo, será preciso conectar outra vez."))
+            .setNegativeButton(tr("Cancelar"), null)
+            .setPositiveButton(tr("Esquecer"), (d, w) -> { p.forget(this); listen(); }).show();
     }
 
     // ---- Busca ----
@@ -257,13 +259,13 @@ public final class MainActivity extends Activity implements Receiver.Listener {
         code.setGravity(Gravity.CENTER);
         code.setTag("numero");
         code.setLetterSpacing(0.06f);
-        words.setText("Falando com o PC…");
+        words.setText(tr("Falando com o PC…"));
         words.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
         box.addView(code, Look.wide(this, 0));
         box.addView(words, Look.wide(this, 8));
         Look.shown(code, false);
-        AlertDialog d = dialog = new AlertDialog.Builder(this).setTitle("Conectar a " + f.name).setView(box).setCancelable(false)
-            .setNegativeButton("Cancelar", (x, w) -> drop()).setPositiveButton("É o mesmo", null).create();
+        AlertDialog d = dialog = new AlertDialog.Builder(this).setTitle(tr("Conectar a {0}", f.name)).setView(box).setCancelable(false)
+            .setNegativeButton(tr("Cancelar"), (x, w) -> drop()).setPositiveButton(tr("É o mesmo"), null).create();
         d.show();
         Button yes = d.getButton(AlertDialog.BUTTON_POSITIVE);
         Look.shown(yes, false);
@@ -275,17 +277,17 @@ public final class MainActivity extends Activity implements Receiver.Listener {
                     if (dialog != d) { new Thread(m::leave).start(); return; }
                     meet = m;
                     code.setText(m.code.substring(0, 3) + " " + m.code.substring(3));
-                    words.setText("O PC está mostrando este mesmo número? Se for diferente ou se nada apareceu lá, cancele.");
+                    words.setText(tr("O PC está mostrando este mesmo número? Se for diferente ou se nada apareceu lá, cancele."));
                     Look.shown(code, true);
                     Look.shown(yes, true);
                     yes.setOnClickListener(v -> {
                         Look.shown(yes, false);
-                        words.setText("Agora clique em Conectar no PC.");
+                        words.setText(tr("Agora clique em Conectar no PC."));
                         new Thread(() -> join(d, words, f, m)).start();
                     });
                 });
-            } catch (Meet.No e) { fail(d, words, e.code == 409 ? "O PC está atendendo outro pedido ou acabou de recusar um. Espere uns segundos e tente de novo." : "O PC não aceitou o pedido."); }
-            catch (IOException e) { fail(d, words, "O PC não respondeu. Tente de novo."); }
+            } catch (Meet.No e) { fail(d, words, e.code == 409 ? tr("O PC está atendendo outro pedido ou acabou de recusar um. Espere uns segundos e tente de novo.") : tr("O PC não aceitou o pedido.")); }
+            catch (IOException e) { fail(d, words, tr("O PC não respondeu. Tente de novo.")); }
         }).start();
     }
 
@@ -302,8 +304,8 @@ public final class MainActivity extends Activity implements Receiver.Listener {
                 searched = false;
                 listen();
             });
-        } catch (Meet.No e) { fail(d, words, "O PC recusou ou o tempo acabou."); }
-        catch (IOException e) { fail(d, words, "A conexão caiu. Tente de novo."); }
+        } catch (Meet.No e) { fail(d, words, tr("O PC recusou ou o tempo acabou.")); }
+        catch (IOException e) { fail(d, words, tr("A conexão caiu. Tente de novo.")); }
     }
 
     private void fail(AlertDialog d, TextView words, String why) { ui(() -> { if (dialog == d) { meet = null; ((View) words.getParent()).findViewWithTag("numero").setVisibility(View.GONE); words.setText(why); } }); }
@@ -323,8 +325,8 @@ public final class MainActivity extends Activity implements Receiver.Listener {
     private void update() {
         Pc pc = Pc.saved(this);
         if (pc == null) return;
-        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://" + pc.place + "/landrop.apk"))); }
-        catch (ActivityNotFoundException e) { note.setText("Não achei um navegador para baixar a versão nova."); }
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://" + pc.place + "/landrop.apk?v=" + pc.app))); }
+        catch (ActivityNotFoundException e) { note.setText(tr("Não achei um navegador para baixar a versão nova.")); }
     }
 
     private String version() {
@@ -335,23 +337,23 @@ public final class MainActivity extends Activity implements Receiver.Listener {
     private void pair(Intent i) {
         if (!Intent.ACTION_VIEW.equals(i.getAction())) return;
         Pc pc = Pc.from(i.getData());
-        if (pc == null) { note.setText("Esse link não é válido. Leia o QR code do PC de novo."); return; }
+        if (pc == null) { note.setText(tr("Esse link não é válido. Leia o QR code do PC de novo.")); return; }
         // Um site qualquer pode abrir este link, entao a pessoa sempre confirma.
         new AlertDialog.Builder(this)
-            .setTitle("Conectar a este PC?")
-            .setMessage(pc.place + "\n\nTudo o que você compartilhar com o LanDrop vai para ele. O endereço deve ser o mesmo que aparece embaixo do QR code.")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Conectar", (d, w) -> connect(pc))
+            .setTitle(tr("Conectar a este PC?"))
+            .setMessage(pc.place + "\n\n" + tr("Tudo o que você compartilhar com o LanDrop vai para ele. O endereço deve ser o mesmo que aparece embaixo do QR code."))
+            .setNegativeButton(tr("Cancelar"), null)
+            .setPositiveButton(tr("Conectar"), (d, w) -> connect(pc))
             .show();
     }
 
     private void connect(Pc pc) {
-        note.setText("Conectando…");
+        note.setText(tr("Conectando…"));
         new Thread(() -> {
             String error = null;
             try { pc.hello(); pc.add(this); }
-            catch (Pc.Refused | Wire.Stranger e) { error = "O código mudou. Leia o QR code do PC de novo."; }
-            catch (IOException e) { error = "Não achei o PC. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."; }
+            catch (Pc.Refused | Wire.Stranger e) { error = tr("O código mudou. Leia o QR code do PC de novo."); }
+            catch (IOException e) { error = tr("Não achei o PC. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."); }
             String problem = error;
             ui(() -> { if (problem == null) listen(); else note.setText(problem); });
         }).start();

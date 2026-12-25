@@ -31,6 +31,9 @@ public sealed class Outbox
     /// <summary>Chega de outras threads.</summary>
     public event Action? Changed;
 
+    /// <summary>O celular guardou um arquivo. Chega de outras threads.</summary>
+    public event Action<Parcel>? Arrived;
+
     public List<Parcel> All { get { lock (_gate) return [.. _all]; } }
     public bool Busy { get { lock (_gate) return _all.Any(p => p.State is ParcelState.Waiting or ParcelState.Sending); } }
 
@@ -117,11 +120,14 @@ public sealed class Outbox
     /// <summary>O celular guardou, ou nao conseguiu.</summary>
     public void Finish(string device, string id, bool ok)
     {
+        Parcel p;
         lock (_gate)
         {
-            if (_all.Find(x => x.Id == id && x.Device == device) is not { } p) return;
+            if (_all.Find(x => x.Id == id && x.Device == device) is not { State: ParcelState.Sending } found) return;
+            p = found;
             p.State = ok ? ParcelState.Done : ParcelState.Failed;
         }
+        if (ok) Arrived?.Invoke(p);
         Changed?.Invoke();
     }
 

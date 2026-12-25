@@ -72,6 +72,17 @@ li.ok small { color:var(--ok) } li.bad small { color:var(--bad) }
 <section id="app" hidden><h2>App de Android</h2><div class="group"><a class="row" href="/landrop.apk"><svg aria-hidden="true"><use href="#i-store"/></svg><b>Instalar app</b><span class="pill" aria-hidden="true">Baixar</span></a><a class="row" id="conectar"><svg aria-hidden="true"><use href="#i-wifi"/></svg><b>Conectar app</b><span class="pill" aria-hidden="true">Conectar</span></a></div><p class="note">Opcional. Com ele, você envia pelo botão Compartilhar, com criptografia.</p></section>
 <script>
 const $ = id => document.getElementById(id)
+
+// A pagina esta escrita em portugues; o PC poe aqui as outras linguas (idiomas/textos.txt).
+const T = /*textos*/{}
+const lang = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => l === 'pt' || T[l]) || 'en'
+const tr = (s, v) => ((T[lang] || {})[s] || s).replace('{0}', () => v)
+if (lang !== 'pt') {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) { const s = walk.currentNode.data.trim(); if (T[lang]?.[s]) walk.currentNode.data = T[lang][s] }
+  for (const a of ['aria-label', 'placeholder']) for (const e of document.querySelectorAll(`[${a}]`)) e.setAttribute(a, tr(e.getAttribute(a)))
+}
 let key = location.hash.slice(1)
 try { if (key) localStorage.chave = key; else key = localStorage.chave || '' } catch {}
 if (location.hash) history.replaceState(null, '', '/')
@@ -115,7 +126,7 @@ function show(ok, title, text, retry) {
   if (!ok) $('app').hidden = true
   if (!ok) { $('semTitulo').textContent = title; $('semTexto').textContent = text; $('denovo').hidden = !retry }
 }
-const unpaired = () => show(false, 'Leia o QR code', 'No PC, clique no ícone do LanDrop, perto do relógio, e aponte a câmera para o código.', false)
+const unpaired = () => show(false, tr('Leia o QR code'), tr('No PC, clique no ícone do LanDrop, perto do relógio, e mostre o QR code. Aponte a câmera para ele.'), false)
 
 async function hello() {
   if (!key) return unpaired()
@@ -128,14 +139,15 @@ async function hello() {
       $('conectar').href = `intent://${location.host}/${key}#Intent;scheme=landrop;package=lat.andrigo.landrop;end`
       $('app').hidden = false
     }
-  } catch { show(false, 'Não achei o PC', 'Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.', true) }
+  } catch { show(false, tr('Não achei o PC'), tr('Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.'), true) }
 }
 $('denovo').onclick = hello
 addEventListener('hashchange', () => location.reload())
 
 function row(name, file) {
   const li = document.createElement('li')
-  li.innerHTML = '<span class="pic"></span><div><b></b><small>Na fila</small><div class="bar"><i></i></div></div>'
+  li.innerHTML = '<span class="pic"></span><div><b></b><small></small><div class="bar"><i></i></div></div>'
+  li.querySelector('small').textContent = tr('Na fila')
   li.querySelector('b').textContent = name
   const pic = li.querySelector('.pic')
   if (file?.type.startsWith('image/')) {
@@ -147,11 +159,11 @@ function row(name, file) {
   $('enviados').hidden = false
   const note = li.querySelector('small'), bar = li.querySelector('i')
   return {
-    progress(p) { note.textContent = `Enviando ${Math.floor(p * 100)}%`; bar.style.transform = `scaleX(${p})` },
+    progress(p) { note.textContent = tr('Enviando {0}', Math.floor(p * 100) + '%'); bar.style.transform = `scaleX(${p})` },
     end(ok, text) { li.className = ok ? 'ok' : 'bad'; note.textContent = text }
   }
 }
-const errors = { 401: 'Leia o QR code de novo', 413: 'Grande demais', 507: 'O PC está sem espaço' }
+const errors = { 401: tr('Leia o QR code de novo'), 413: tr('Grande demais'), 507: tr('O PC está sem espaço') }
 
 function send(path, body, headers, ui) {
   return new Promise(done => {
@@ -160,8 +172,8 @@ function send(path, body, headers, ui) {
     x.setRequestHeader('X-Chave', pass)
     for (const h in headers) x.setRequestHeader(h, headers[h])
     x.upload.onprogress = e => e.lengthComputable && ui.progress(e.loaded / e.total)
-    x.onload = () => { const ok = x.status === 200; ui.end(ok, ok ? 'Chegou no PC' : errors[x.status] || 'Não deu certo'); if (x.status === 401) unpaired(); done(ok) }
-    x.onerror = () => { ui.end(false, 'A conexão caiu. Envie de novo'); done(false) }
+    x.onload = () => { const ok = x.status === 200; ui.end(ok, ok ? tr('Chegou no PC') : errors[x.status] || tr('Não deu certo')); if (x.status === 401) unpaired(); done(ok) }
+    x.onerror = () => { ui.end(false, tr('A conexão caiu. Envie de novo')); done(false) }
     x.send(body)
   })
 }

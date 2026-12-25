@@ -6,6 +6,7 @@ using System.Security.Authentication;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -32,7 +33,7 @@ public interface IArrival
 /// Servidor na rede local, em duas portas: a pagina do navegador em http e o app do celular em TLS. Sem a chave do QR
 /// code, so entrega a pagina vazia.
 /// </summary>
-public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox outbox, X509Certificate2 identity, IArrivals arrivals, int port, bool onlyHere)
+public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox outbox, Recent recent, X509Certificate2 identity, IArrivals arrivals, int port, bool onlyHere)
 {
     const long MaxFile = 20L << 30;
     const int MaxText = 200_000;
@@ -44,6 +45,13 @@ public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox
 
     public string Link => $"http://{(onlyHere ? "127.0.0.1" : Address())}:{port}/#{pairing.Key}";
     public string Place => $"{(onlyHere ? "127.0.0.1" : Address())}:{port}";
+
+    /// <summary>As traducoes que a pagina usa, para ela escolher pela lingua do navegador.</summary>
+    static string PageTexts(string page)
+    {
+        var lines = Lang.Lines().Where(c => page.Contains(c[0])).ToList();
+        return JsonSerializer.Serialize(Lang.All.Select((l, i) => (l.Code, i)).Skip(1).ToDictionary(l => l.Code, l => lines.ToDictionary(c => c[0], c => c[l.i])));
+    }
 
     public async Task Start(Action<WebApplication>? extra = null)
     {
@@ -62,7 +70,9 @@ public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox
 
         using var file = typeof(Server).Assembly.GetManifestResourceStream("celular.html")!;
         var page = new StreamReader(file).ReadToEnd();
-        if (File.Exists(Path.Combine(AppContext.BaseDirectory, "landrop.apk"))) page = page.Replace("data-apk=\"\"", "data-apk=\"1\"");
+        if (File.Exists(Path.Combine(AppContext.BaseDirectory, "landrop.apk"))) page = page.Replace("data-apk=\"\"", "data-apk=\"1\"").Replace("/landrop.apk", "/landrop.apk?v=" + Updater.AppCode);
+
+        page = page.Replace("/*textos*/{}", PageTexts(page));
 
         app.Use(async (ctx, next) =>
         {
@@ -86,7 +96,9 @@ public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox
 
         app.MapGet("/", () => Results.Content(page.Replace("#0a6fe0", Theme.Strong()), "text/html; charset=utf-8"));
         var apk = Path.Combine(AppContext.BaseDirectory, "landrop.apk");
-        app.MapGet("/landrop.apk", () => File.Exists(apk) ? Results.File(apk, "application/vnd.android.package-archive", "landrop.apk") : Results.NotFound());
+        // O numero no endereco e no nome: o navegador guardava o arquivo antigo e o entregava no lugar do novo.
+        app.MapGet("/landrop.apk", (string? v) => !File.Exists(apk) ? Results.NotFound() : v != Updater.AppCode.ToString() ? Results.Redirect("/landrop.apk?v=" + Updater.AppCode)
+            : Results.File(apk, "application/vnd.android.package-archive", $"landrop-{Updater.Current}.apk"));
         // A busca do app chega aqui. Escondido nos Ajustes, so diz que e um LanDrop: quem ja esta conectado ainda precisa achar este PC.
         app.MapGet("/quem", () => Results.Text(Settings.Current.Discoverable
             ? $"LanDrop\n{_securePort}\n{Convert.ToHexStringLower(_print.AsSpan(0, 8))}\n{Devices.Here}\n{Environment.MachineName}" : "LanDrop"));
@@ -165,7 +177,9 @@ public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox
             var item = arrivals.Begin(name, size);
             try
             {
-                item.Done(await inbox.Save(name, ctx.Request.Body, size, item.Progress, ctx.RequestAborted));
+                var path = await inbox.Save(name, ctx.Request.Body, size, item.Progress, ctx.RequestAborted);
+                item.Done(path);
+                recent.Add(path, size, devices.All.Find(d => d.Id == ctx.Request.Headers["X-Aparelho"].ToString())?.Name, sent: false);
                 return Results.Ok();
             }
             catch (Exception e) when (e is IOException or OperationCanceledException or UnauthorizedAccessException)

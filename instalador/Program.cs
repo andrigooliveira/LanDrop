@@ -10,9 +10,13 @@ public static class Program
     [STAThread]
     public static void Main()
     {
-        var app = new Application();
+        Lang.Folder = Places.Data;
+        Lang.Start();
+        // Trocar de lingua troca a janela: o fim vem so quando nao sobra nenhuma.
+        var app = new Application { ShutdownMode = ShutdownMode.OnLastWindowClose };
         Paint(app.Resources);
-        app.Run(new SetupWindow());
+        new SetupWindow().Show();
+        app.Run();
     }
 
     /// <summary>Claro ou escuro, como o Windows.</summary>

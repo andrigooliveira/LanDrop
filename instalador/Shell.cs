@@ -32,7 +32,7 @@ public static class ShellLink
         var shell = (IShellLinkW)new CShellLink();
         shell.SetPath(target);
         shell.SetWorkingDirectory(System.IO.Path.GetDirectoryName(target));
-        shell.SetDescription(Tr("Do celular para o Windows, pela rede local"));
+        shell.SetDescription(Tr("Entre o celular e o Windows, pela rede local"));
         ((IPersistFile)shell).Save(link, true);
     }
 

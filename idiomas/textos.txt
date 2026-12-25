@@ -1,0 +1,331 @@
+# Português | English | Español | Français | 简体中文 | 日本語 | Русский
+# Vale para o PC, o instalador, a página e o app de Android. A coluna do português é a que está no código.
+# {0} e {1} são trocados na hora por um nome ou número.
+
+# Comuns
+Abrir | Open | Abrir | Ouvrir | 打开 | 開く | Открыть
+Abrir {0} | Open {0} | Abrir {0} | Ouvrir {0} | 打开 {0} | {0} を開く | Открыть {0}
+Fechar | Close | Cerrar | Fermer | 关闭 | 閉じる | Закрыть
+Cancelar | Cancel | Cancelar | Annuler | 取消 | キャンセル | Отмена
+Cancelar {0} | Cancel {0} | Cancelar {0} | Annuler {0} | 取消 {0} | {0} をキャンセル | Отменить {0}
+Voltar | Back | Atrás | Retour | 返回 | 戻る | Назад
+Limpar | Clear | Borrar | Effacer | 清除 | 消去 | Очистить
+Remover | Remove | Quitar | Retirer | 移除 | 削除 | Удалить
+Remover {0} | Remove {0} | Quitar {0} | Retirer {0} | 移除 {0} | {0} を削除 | Удалить {0}
+Remover {0}? | Remove {0}? | ¿Quitar {0}? | Retirer {0} ? | 要移除 {0} 吗？ | {0} を削除しますか？ | Удалить {0}?
+Conectar | Connect | Conectar | Connecter | 连接 | 接続 | Подключить
+Conectado | Connected | Conectado | Connecté | 已连接 | 接続済み | Подключено
+Enviar | Send | Enviar | Envoyer | 发送 | 送信 | Отправить
+Enviar… | Send… | Enviar… | Envoyer… | 发送… | 送信… | Отправить…
+Atualizar | Update | Actualizar | Mettre à jour | 更新 | アップデート | Обновить
+Procurar | Check | Buscar | Rechercher | 检查 | 確認 | Проверить
+Versão {0} | Version {0} | Versión {0} | Version {0} | 版本 {0} | バージョン {0} | Версия {0}
+Não deu certo | It didn’t work | No funcionó | Ça n’a pas marché | 操作失败 | うまくいきませんでした | Не получилось
+Celular | Phone | Móvil | Téléphone | 手机 | スマホ | Телефон
+Adicionar | Add | Añadir | Ajouter | 添加 | 追加 | Добавить
+Na fila | Waiting | En cola | En attente | 等待中 | 待機中 | В очереди
+Enviando {0} | Sending {0} | Enviando {0} | Envoi {0} | 正在发送 {0} | 送信中 {0} | Отправка {0}
+Enviar para {0} | Send to {0} | Enviar a {0} | Envoyer vers {0} | 发送到 {0} | {0} に送信 | Отправить на {0}
+
+# Menu do ícone
+Atualizar para {0} | Update to {0} | Actualizar a {0} | Mettre à jour vers {0} | 更新到 {0} | {0} にアップデート | Обновить до {0}
+Conectar celular | Connect phone | Conectar móvil | Connecter un téléphone | 连接手机 | スマホを接続 | Подключить телефон
+Enviar para o celular… | Send to phone… | Enviar al móvil… | Envoyer au téléphone… | 发送到手机… | スマホに送信… | Отправить на телефон…
+Abrir pasta | Open folder | Abrir carpeta | Ouvrir le dossier | 打开文件夹 | フォルダーを開く | Открыть папку
+Ajustes… | Settings… | Ajustes… | Réglages… | 设置… | 設定… | Настройки…
+Sair | Quit | Salir | Quitter | 退出 | 終了 | Выйти
+Outro programa está usando a porta {0}. Feche-o e abra o LanDrop de novo. | Another program is using port {0}. Close it and open LanDrop again. | Otro programa está usando el puerto {0}. Ciérralo y vuelve a abrir LanDrop. | Un autre programme utilise le port {0}. Fermez-le et rouvrez LanDrop. | 其他程序正在使用端口 {0}。请关闭它，然后重新打开 LanDrop。 | 別のプログラムがポート {0} を使用しています。終了してから LanDrop を開き直してください。 | Порт {0} занят другой программой. Закройте её и снова откройте LanDrop.
+
+# Tela inicial
+Dispositivos | Devices | Dispositivos | Appareils | 设备 | デバイス | Устройства
+Adicionar dispositivo | Add device | Añadir dispositivo | Ajouter un appareil | 添加设备 | デバイスを追加 | Добавить устройство
+Enviar arquivos | Send files | Enviar archivos | Envoyer des fichiers | 发送文件 | ファイルを送信 | Отправить файлы
+App aberto | App open | App abierta | App ouverte | 应用已打开 | アプリ起動中 | Приложение открыто
+App fechado | App closed | App cerrada | App fermée | 应用已关闭 | アプリ停止中 | Приложение закрыто
+Arquivos recentes | Recent files | Archivos recientes | Fichiers récents | 最近的文件 | 最近のファイル | Недавние файлы
+Recebidos | Received | Recibidos | Reçus | 已接收 | 受信 | Полученные
+Enviados | Sent | Enviados | Envoyés | 已发送 | 送信済み | Отправленные
+Limpar esta lista, sem apagar os arquivos | Clear this list without deleting the files | Borrar esta lista sin eliminar los archivos | Effacer cette liste sans supprimer les fichiers | 清除此列表，不删除文件 | ファイルを残したままリストを消去 | Очистить список, не удаляя файлы
+Limpa só a lista. Os arquivos ficam onde estão. | Clears only the list. The files stay where they are. | Solo borra la lista. Los archivos se quedan donde están. | Efface seulement la liste. Les fichiers restent à leur place. | 仅清除列表，文件保留在原处。 | リストだけを消去します。ファイルはそのまま残ります。 | Очищается только список. Файлы остаются на месте.
+Abrir a pasta dos recebidos | Open the received files folder | Abrir la carpeta de recibidos | Ouvrir le dossier des fichiers reçus | 打开接收文件夹 | 受信フォルダーを開く | Открыть папку полученных файлов
+Configurações | Settings | Configuración | Réglages | 设置 | 設定 | Настройки
+Na fila para {0} | Waiting for {0} | En cola para {0} | En attente pour {0} | 等待发送到 {0} | {0} への送信待ち | В очереди для {0}
+Movido ou apagado | Moved or deleted | Movido o eliminado | Déplacé ou supprimé | 已移动或删除 | 移動または削除済み | Перемещён или удалён
+Pela página | From the web page | Desde la página | Depuis la page | 来自网页 | ページから | Через страницу
+De {0} | From {0} | De {0} | De {0} | 来自 {0} | {0} から | От {0}
+Para {0} | To {0} | Para {0} | Vers {0} | 发送到 {0} | {0} へ | На {0}
+Ver na pasta | Show in folder | Ver en la carpeta | Afficher dans le dossier | 在文件夹中显示 | フォルダーで表示 | Показать в папке
+Ver na pasta: {0} | Show in folder: {0} | Ver en la carpeta: {0} | Afficher dans le dossier : {0} | 在文件夹中显示：{0} | フォルダーで表示: {0} | Показать в папке: {0}
+Nada enviado ainda. Clique em um dispositivo para enviar arquivos. | Nothing sent yet. Click a device to send files. | Aún no has enviado nada. Haz clic en un dispositivo para enviar archivos. | Rien d’envoyé pour l’instant. Cliquez sur un appareil pour envoyer des fichiers. | 尚未发送任何文件。点击设备即可发送文件。 | まだ何も送信していません。デバイスをクリックするとファイルを送信できます。 | Пока ничего не отправлено. Нажмите на устройство, чтобы отправить файлы.
+Nada recebido ainda. No celular, toque em Compartilhar e escolha LanDrop. | Nothing received yet. On your phone, tap Share and choose LanDrop. | Aún no has recibido nada. En el móvil, toca Compartir y elige LanDrop. | Rien de reçu pour l’instant. Sur le téléphone, touchez Partager et choisissez LanDrop. | 尚未接收任何文件。在手机上点按“分享”，然后选择 LanDrop。 | まだ何も受信していません。スマホで「共有」をタップして LanDrop を選んでください。 | Пока ничего не получено. На телефоне нажмите «Поделиться» и выберите LanDrop.
+agora | now | ahora | à l’instant | 刚刚 | たった今 | сейчас
+há {0} min | {0} min ago | hace {0} min | il y a {0} min | {0} 分钟前 | {0} 分前 | {0} мин назад
+hoje às {0} | today at {0} | hoy a las {0} | aujourd’hui à {0} | 今天 {0} | 今日 {0} | сегодня в {0}
+ontem às {0} | yesterday at {0} | ayer a las {0} | hier à {0} | 昨天 {0} | 昨日 {0} | вчера в {0}
+
+# Enviar para o celular
+Enviar para o celular | Send to phone | Enviar al móvil | Envoyer au téléphone | 发送到手机 | スマホに送信 | Отправить на телефон
+Arraste arquivos para cá | Drag files here | Arrastra archivos aquí | Glissez des fichiers ici | 将文件拖到此处 | ここにファイルをドラッグ | Перетащите файлы сюда
+Escolher arquivos… | Choose files… | Elegir archivos… | Choisir des fichiers… | 选择文件… | ファイルを選択… | Выбрать файлы…
+Escolher arquivos | Choose files | Elegir archivos | Choisir des fichiers | 选择文件 | ファイルを選択 | Выбрать файлы
+Nenhum celular conhecido ainda. Instale o app no celular e toque em Procurar PCs. | No known phones yet. Install the app on your phone and tap Find PCs. | Aún no hay móviles conocidos. Instala la app en el móvil y toca Buscar PC. | Aucun téléphone connu pour l’instant. Installez l’app sur le téléphone et touchez Rechercher des PC. | 还没有已知手机。请在手机上安装应用，然后点按“查找电脑”。 | 登録済みのスマホはまだありません。スマホにアプリを入れて「PC を探す」をタップしてください。 | Знакомых телефонов пока нет. Установите приложение на телефон и нажмите «Найти компьютеры».
+Mostrar QR code | Show QR code | Mostrar código QR | Afficher le QR code | 显示二维码 | QR コードを表示 | Показать QR-код
+Pastas não podem ser enviadas. Escolha os arquivos dentro delas. | Folders can’t be sent. Choose the files inside them. | No se pueden enviar carpetas. Elige los archivos que contienen. | Les dossiers ne peuvent pas être envoyés. Choisissez les fichiers qu’ils contiennent. | 无法发送文件夹。请选择其中的文件。 | フォルダーは送信できません。中のファイルを選んでください。 | Папки отправить нельзя. Выберите файлы внутри них.
+Abra o LanDrop no celular para receber. | Open LanDrop on the phone to receive. | Abre LanDrop en el móvil para recibir. | Ouvrez LanDrop sur le téléphone pour recevoir. | 请在手机上打开 LanDrop 以接收。 | 受信するにはスマホで LanDrop を開いてください。 | Откройте LanDrop на телефоне, чтобы получить файлы.
+O celular recebe enquanto o app estiver aberto e guarda em Downloads. | The phone receives while the app is open and saves to Downloads. | El móvil recibe mientras la app está abierta y guarda en Descargas. | Le téléphone reçoit tant que l’app est ouverte et enregistre dans Téléchargements. | 应用打开时手机可以接收文件，并保存到“下载”。 | アプリを開いている間に受信し、ダウンロードに保存します。 | Телефон получает файлы, пока приложение открыто, и сохраняет их в «Загрузки».
+Chegou no celular | Arrived on the phone | Llegó al móvil | Arrivé sur le téléphone | 已送达手机 | スマホに届きました | Доставлено на телефон
+Tirar {0} da lista | Remove {0} from the list | Quitar {0} de la lista | Retirer {0} de la liste | 从列表中移除 {0} | {0} をリストから外す | Убрать {0} из списка
+
+# Conectar
+Conecte seu celular | Connect your phone | Conecta tu móvil | Connectez votre téléphone | 连接你的手机 | スマホを接続 | Подключите телефон
+Aponte a câmera para o código. Ou, no app, toque em Procurar PCs. Os dois precisam estar no mesmo Wi-Fi. | Point the camera at the code. Or, in the app, tap Find PCs. Both need to be on the same Wi-Fi. | Apunta la cámara al código. O, en la app, toca Buscar PC. Los dos deben estar en la misma red Wi-Fi. | Pointez l’appareil photo vers le code. Ou, dans l’app, touchez Rechercher des PC. Les deux doivent être sur le même Wi-Fi. | 用相机对准二维码，或在应用中点按“查找电脑”。两台设备需连接同一 Wi-Fi。 | カメラをコードに向けてください。アプリの「PC を探す」でも接続できます。どちらも同じ Wi-Fi に接続してください。 | Наведите камеру на код. Или нажмите в приложении «Найти компьютеры». Оба устройства должны быть в одной сети Wi-Fi.
+Trocar código | Change code | Cambiar código | Changer le code | 更换代码 | コードを変更 | Сменить код
+Trocar código e desconectar os celulares | Change code and disconnect phones | Cambiar código y desconectar los móviles | Changer le code et déconnecter les téléphones | 更换代码并断开手机 | コードを変更してスマホを切断 | Сменить код и отключить телефоны
+Código novo. Os celulares conectados antes precisam ler de novo. | New code. Phones connected before need to scan it again. | Código nuevo. Los móviles conectados antes deben volver a leerlo. | Nouveau code. Les téléphones déjà connectés doivent le scanner à nouveau. | 代码已更换。之前连接的手机需要重新扫描。 | 新しいコードです。接続済みだったスマホは読み取り直してください。 | Новый код. Ранее подключённым телефонам нужно считать его заново.
+Se o Windows perguntar, permita o acesso à rede. | If Windows asks, allow network access. | Si Windows pregunta, permite el acceso a la red. | Si Windows le demande, autorisez l’accès au réseau. | 如果 Windows 询问，请允许访问网络。 | Windows に確認されたら、ネットワークへのアクセスを許可してください。 | Если Windows спросит, разрешите доступ к сети.
+Celular conectado. Pode fechar esta janela. | Phone connected. You can close this window. | Móvil conectado. Puedes cerrar esta ventana. | Téléphone connecté. Vous pouvez fermer cette fenêtre. | 手机已连接。可以关闭此窗口。 | スマホを接続しました。このウィンドウは閉じてかまいません。 | Телефон подключён. Это окно можно закрыть.
+Conectar este celular? | Connect this phone? | ¿Conectar este móvil? | Connecter ce téléphone ? | 要连接这部手机吗？ | このスマホを接続しますか？ | Подключить этот телефон?
+Conectar este tablet? | Connect this tablet? | ¿Conectar esta tableta? | Connecter cette tablette ? | 要连接这台平板吗？ | このタブレットを接続しますか？ | Подключить этот планшет?
+Código {0} | Code {0} | Código {0} | Code {0} | 代码 {0} | コード {0} | Код {0}
+Só conecte se o celular mostrar este mesmo número. | Only connect if the phone shows this same number. | Conecta solo si el móvil muestra este mismo número. | Connectez seulement si le téléphone affiche ce même numéro. | 仅当手机显示相同数字时才连接。 | スマホに同じ番号が表示されている場合だけ接続してください。 | Подключайте, только если на телефоне тот же номер.
+Recusar | Decline | Rechazar | Refuser | 拒绝 | 拒否 | Отклонить
+Agora confirme no celular. | Now confirm on the phone. | Ahora confirma en el móvil. | Confirmez maintenant sur le téléphone. | 现在请在手机上确认。 | スマホでも確認してください。 | Теперь подтвердите на телефоне.
+O celular desistiu ou o tempo acabou. | The phone canceled or time ran out. | El móvil canceló o se acabó el tiempo. | Le téléphone a annulé ou le délai est écoulé. | 手机已取消或已超时。 | スマホがキャンセルしたか、時間切れです。 | Телефон отменил запрос или время вышло.
+
+# Cartão
+Outro programa está usando a área de transferência | Another program is using the clipboard | Otro programa está usando el portapapeles | Un autre programme utilise le presse-papiers | 其他程序正在使用剪贴板 | 別のプログラムがクリップボードを使用中です | Буфер обмена занят другой программой
+foto.jpg | photo.jpg | foto.jpg | photo.jpg | 照片.jpg | 写真.jpg | фото.jpg
+É assim que ele aparece | This is how it looks | Así es como aparece | Voici à quoi elle ressemble | 它会这样显示 | このように表示されます | Так она выглядит
+Recebendo… | Receiving… | Recibiendo… | Réception… | 正在接收… | 受信中… | Получение…
+Chegou do celular | From your phone | Llegó del móvil | Reçu du téléphone | 来自手机 | スマホから届きました | Получено с телефона
+Copiado. É só colar | Copied. Just paste | Copiado. Solo tienes que pegar | Copié. Il suffit de coller | 已复制，直接粘贴即可 | コピーしました。貼り付けできます | Скопировано. Можно вставлять
+Não deu para copiar. Tente pelo botão | Couldn’t copy. Try the button | No se pudo copiar. Prueba con el botón | Copie impossible. Essayez le bouton | 无法复制，请使用按钮重试 | コピーできません。ボタンを使ってください | Не удалось скопировать. Нажмите кнопку
+Copiar | Copy | Copiar | Copier | 复制 | コピー | Копировать
+Abrir link | Open link | Abrir enlace | Ouvrir le lien | 打开链接 | リンクを開く | Открыть ссылку
+{0} arquivos | {0} files | {0} archivos | {0} fichiers | {0} 个文件 | {0} 個のファイル | Файлов: {0}
+arraste para onde quiser | drag it anywhere | arrastra a donde quieras | glissez où vous voulez | 可拖到任意位置 | 好きな場所へドラッグ | перетащите куда нужно
+clique ou arraste | click or drag | haz clic o arrastra | cliquez ou glissez | 点击或拖动 | クリックまたはドラッグ | нажмите или перетащите
+O envio foi interrompido | The transfer was interrupted | El envío se interrumpió | L’envoi a été interrompu | 传输已中断 | 転送が中断されました | Передача прервана
+
+# Ajustes
+Ajustes do LanDrop | LanDrop Settings | Ajustes de LanDrop | Réglages de LanDrop | LanDrop 设置 | LanDrop の設定 | Настройки LanDrop
+Geral | General | General | Général | 通用 | 一般 | Основные
+Iniciar com o Windows | Start with Windows | Iniciar con Windows | Lancer avec Windows | 随 Windows 启动 | Windows と同時に起動 | Запускать с Windows
+Idioma | Language | Idioma | Langue | 语言 | 言語 | Язык
+Espere os envios terminarem para trocar o idioma. | Wait for transfers to finish before changing the language. | Espera a que terminen los envíos para cambiar el idioma. | Attendez la fin des envois pour changer de langue. | 请等待传输完成后再更改语言。 | 言語を変更するには、転送が終わるまでお待ちください。 | Чтобы сменить язык, дождитесь окончания передачи.
+Aparência | Appearance | Apariencia | Apparence | 外观 | 外観 | Внешний вид
+Tema | Theme | Tema | Thème | 主题 | テーマ | Тема
+Automático | Automatic | Automático | Auto | 自动 | 自動 | Авто
+Claro | Light | Claro | Clair | 浅色 | ライト | Светлая
+Escuro | Dark | Oscuro | Sombre | 深色 | ダーク | Тёмная
+Cor de destaque | Accent color | Color de énfasis | Couleur d’accentuation | 强调色 | アクセントカラー | Цвет акцента
+Azul | Blue | Azul | Bleu | 蓝色 | ブルー | Синий
+Roxo | Purple | Morado | Violet | 紫色 | パープル | Фиолетовый
+Rosa | Pink | Rosa | Rose | 粉色 | ピンク | Розовый
+Vermelho | Red | Rojo | Rouge | 红色 | レッド | Красный
+Laranja | Orange | Naranja | Orange | 橙色 | オレンジ | Оранжевый
+Verde | Green | Verde | Vert | 绿色 | グリーン | Зелёный
+Grafite | Graphite | Grafito | Graphite | 石墨色 | グラファイト | Графитовый
+A cor também vale para a página e o app do celular. | The color also applies to the web page and the phone app. | El color también se usa en la página y en la app del móvil. | La couleur s’applique aussi à la page et à l’app du téléphone. | 该颜色也用于网页和手机应用。 | この色はページとスマホのアプリにも使われます。 | Цвет используется и на странице, и в приложении на телефоне.
+O que chega | Incoming | Lo que llega | Réception | 接收内容 | 受信 | Входящие
+Guardar em | Save to | Guardar en | Enregistrer dans | 保存到 | 保存先 | Сохранять в
+Trocar… | Change… | Cambiar… | Changer… | 更改… | 変更… | Изменить…
+Copiar textos e links ao chegar | Copy incoming text and links | Copiar textos y enlaces al llegar | Copier les textes et liens reçus | 自动复制收到的文字和链接 | 届いたテキストとリンクをコピー | Копировать полученные тексты и ссылки
+Tocar um som | Play a sound | Reproducir un sonido | Émettre un son | 播放声音 | サウンドを鳴らす | Воспроизводить звук
+Atualizações | Updates | Actualizaciones | Mises à jour | 更新 | アップデート | Обновления
+Atualizar sozinho | Update automatically | Actualizar automáticamente | Mettre à jour automatiquement | 自动更新 | 自動でアップデート | Обновлять автоматически
+Cartão | Card | Tarjeta | Carte | 卡片 | カード | Карточка
+Canto da tela | Screen corner | Esquina de la pantalla | Coin de l’écran | 屏幕角落 | 画面の隅 | Угол экрана
+Em cima, à esquerda | Top left | Arriba a la izquierda | En haut à gauche | 左上 | 左上 | Вверху слева
+Em cima, à direita | Top right | Arriba a la derecha | En haut à droite | 右上 | 右上 | Вверху справа
+Embaixo, à esquerda | Bottom left | Abajo a la izquierda | En bas à gauche | 左下 | 左下 | Внизу слева
+Embaixo, à direita | Bottom right | Abajo a la derecha | En bas à droite | 右下 | 右下 | Внизу справа
+Tempo na tela | Time on screen | Tiempo en pantalla | Durée d’affichage | 显示时间 | 表示時間 | Время показа
+5 s | 5 s | 5 s | 5 s | 5 秒 | 5 秒 | 5 с
+10 s | 10 s | 10 s | 10 s | 10 秒 | 10 秒 | 10 с
+20 s | 20 s | 20 s | 20 s | 20 秒 | 20 秒 | 20 с
+Até fechar | Until closed | Hasta cerrar | Jusqu’à fermeture | 直到关闭 | 閉じるまで | До закрытия
+Visual | Look | Aspecto | Aspect | 样式 | 見た目 | Вид
+Tamanho | Size | Tamaño | Taille | 大小 | サイズ | Размер
+Cantos | Corners | Esquinas | Coins | 圆角 | 角の丸み | Углы
+Opacidade | Opacity | Opacidad | Opacité | 不透明度 | 不透明度 | Непрозрачность
+Fundo e contorno | Background and outline | Fondo y contorno | Fond et contour | 背景和轮廓 | 背景と輪郭 | Фон и контур
+Fundo | Background | Fondo | Fond | 背景 | 背景 | Фон
+Liso | Solid | Liso | Uni | 纯色 | 単色 | Сплошной
+Vidro | Glass | Cristal | Verre | 玻璃 | ガラス | Стекло
+Contorno | Outline | Contorno | Contour | 轮廓 | 輪郭 | Контур
+Cor por cima | Tint | Tinte | Teinte | 着色 | 色合い | Оттенок
+Desfoque | Blur | Desenfoque | Flou | 模糊 | ぼかし | Размытие
+Refração | Refraction | Refracción | Réfraction | 折射 | 屈折 | Преломление
+Largura da borda | Edge width | Ancho del borde | Largeur du bord | 边缘宽度 | 縁の幅 | Ширина края
+Separação de cores | Color separation | Separación de colores | Séparation des couleurs | 色散 | 色の分離 | Разделение цветов
+Vidro de fábrica | Default glass | Cristal original | Verre d’origine | 默认玻璃效果 | ガラスの初期設定 | Стекло по умолчанию
+Restaurar | Restore | Restaurar | Rétablir | 恢复 | 元に戻す | Восстановить
+Vale para o cartão e as outras janelas do LanDrop. Cada mudança mostra uma amostra no canto escolhido. | Applies to the card and the other LanDrop windows. Each change shows a sample in the chosen corner. | Se aplica a la tarjeta y a las demás ventanas de LanDrop. Cada cambio muestra una muestra en la esquina elegida. | S’applique à la carte et aux autres fenêtres de LanDrop. Chaque modification affiche un aperçu dans le coin choisi. | 适用于卡片和其他 LanDrop 窗口。每次更改都会在所选角落显示示例。 | カードと LanDrop のほかのウィンドウに適用されます。変更するたびに、選んだ隅に見本を表示します。 | Действует для карточки и других окон LanDrop. При каждом изменении в выбранном углу появляется образец.
+Mostrar amostra | Show sample | Mostrar muestra | Afficher un aperçu | 显示示例 | 見本を表示 | Показать образец
+Vidro e Liquid Glass precisam do Windows 11. | Glass and Liquid Glass need Windows 11. | Cristal y Liquid Glass requieren Windows 11. | Verre et Liquid Glass nécessitent Windows 11. | 玻璃和 Liquid Glass 需要 Windows 11。 | ガラスと Liquid Glass には Windows 11 が必要です。 | Для «Стекла» и Liquid Glass нужна Windows 11.
+Aparecer quando um celular procura PCs | Visible when a phone looks for PCs | Visible cuando un móvil busca PC | Visible quand un téléphone recherche des PC | 允许手机查找到这台电脑 | スマホが PC を探すときに表示 | Виден, когда телефон ищет компьютеры
+Endereço deste PC | This PC’s address | Dirección de este PC | Adresse de ce PC | 此电脑的地址 | この PC のアドレス | Адрес этого компьютера
+Código de acesso | Access code | Código de acceso | Code d’accès | 访问代码 | アクセスコード | Код доступа
+Trocar o código desconecta todos os celulares. | Changing the code disconnects all phones. | Cambiar el código desconecta todos los móviles. | Changer le code déconnecte tous les téléphones. | 更换代码会断开所有手机。 | コードを変更すると、すべてのスマホが切断されます。 | При смене кода отключаются все телефоны.
+Celulares conhecidos | Known phones | Móviles conocidos | Téléphones connus | 已知手机 | 登録済みのスマホ | Знакомые телефоны
+Aparecem aqui os que usam o app. Remover um não afeta os outros. | Phones using the app appear here. Removing one doesn’t affect the others. | Aquí aparecen los que usan la app. Quitar uno no afecta a los demás. | Ceux qui utilisent l’app apparaissent ici. En retirer un n’affecte pas les autres. | 使用应用的手机会显示在这里。移除其中一部不影响其他手机。 | アプリを使っているスマホが表示されます。1 台を削除しても、ほかには影響しません。 | Здесь появляются телефоны с приложением. Удаление одного не влияет на другие.
+App de Android (opcional) | Android app (optional) | App de Android (opcional) | App Android (facultative) | Android 应用（可选） | Android アプリ（任意） | Приложение для Android (необязательно)
+Sem o app, você envia do celular pela página do QR code. Com ele, o LanDrop também aparece no botão Compartilhar: na página, toque em Instalar app. Depois, no app, toque em Procurar PCs. | Without the app, the QR code page lets you send from the phone. With it, LanDrop also appears in the phone’s Share button: on the page, tap Install app. Then, in the app, tap Find PCs. | Sin la app, puedes enviar desde el móvil con la página del código QR. Con ella, LanDrop también aparece en el botón Compartir: en la página, toca Instalar app. Después, en la app, toca Buscar PC. | Sans l’app, la page du QR code permet d’envoyer depuis le téléphone. Avec elle, LanDrop apparaît aussi dans le bouton Partager : sur la page, touchez Installer l’app. Puis, dans l’app, touchez Rechercher des PC. | 不安装应用时，可以通过二维码网页从手机发送。安装后，LanDrop 还会出现在手机的“分享”菜单中：在网页上点按“安装应用”，然后在应用中点按“查找电脑”。 | アプリがなくても、QR コードのページからスマホの内容を送信できます。アプリを入れると、スマホの「共有」にも LanDrop が表示されます。ページで「アプリをインストール」をタップし、アプリで「PC を探す」をタップしてください。 | Без приложения отправлять с телефона можно через страницу QR-кода. С ним LanDrop появится и в меню «Поделиться»: на странице нажмите «Установить приложение», а затем в приложении — «Найти компьютеры».
+Ele não vai mais conseguir enviar para este PC até conectar de novo. | It won’t be able to send to this PC until it connects again. | No podrá enviar a este PC hasta que se vuelva a conectar. | Il ne pourra plus envoyer vers ce PC avant de se reconnecter. | 重新连接之前，它将无法向此电脑发送内容。 | もう一度接続するまで、この PC に送信できなくなります。 | Он не сможет отправлять на этот компьютер, пока не подключится снова.
+Nenhum ainda | None yet | Ninguno todavía | Aucun pour l’instant | 暂无 | まだありません | Пока нет
+Visto hoje às {0} | Seen today at {0} | Visto hoy a las {0} | Vu aujourd’hui à {0} | 今天 {0} 在线 | 最終接続: 今日 {0} | Был сегодня в {0}
+Visto ontem às {0} | Seen yesterday at {0} | Visto ayer a las {0} | Vu hier à {0} | 昨天 {0} 在线 | 最終接続: 昨日 {0} | Был вчера в {0}
+Visto em {0} | Seen on {0} | Visto el {0} | Vu le {0} | {0} 在线 | 最終接続: {0} | Был {0}
+Baixando… {0} | Downloading… {0} | Descargando… {0} | Téléchargement… {0} | 正在下载… {0} | ダウンロード中… {0} | Загрузка… {0}
+é a mais nova | up to date | es la más reciente | à jour | 已是最新 | 最新です | последняя
+há uma nova | new one available | hay una nueva | nouvelle version disponible | 有新版本 | 新しい版があります | есть новая
+não deu para atualizar | couldn’t update | no se pudo actualizar | mise à jour impossible | 无法更新 | アップデートできませんでした | не удалось обновить
+Onde guardar o que chega | Where to save incoming files | Dónde guardar lo que llega | Où enregistrer ce qui arrive | 选择接收文件的保存位置 | 受信したファイルの保存先 | Куда сохранять полученное
+Os celulares conectados vão precisar ler o QR code de novo. | Connected phones will need to scan the QR code again. | Los móviles conectados tendrán que volver a leer el código QR. | Les téléphones connectés devront scanner à nouveau le QR code. | 已连接的手机需要重新扫描二维码。 | 接続中のスマホは QR コードを読み取り直す必要があります。 | Подключённым телефонам придётся заново считать QR-код.
+Trocar o código? | Change the code? | ¿Cambiar el código? | Changer le code ? | 要更换代码吗？ | コードを変更しますか？ | Сменить код?
+A atualização publicada não tem a assinatura certa. | The published update doesn’t have the right signature. | La actualización publicada no tiene la firma correcta. | La mise à jour publiée n’a pas la bonne signature. | 发布的更新签名不正确。 | 公開されたアップデートの署名が正しくありません。 | У опубликованного обновления неверная подпись.
+O arquivo baixado não confere com o publicado. | The downloaded file doesn’t match the published one. | El archivo descargado no coincide con el publicado. | Le fichier téléchargé ne correspond pas à celui publié. | 下载的文件与发布的文件不一致。 | ダウンロードしたファイルが公開されたものと一致しません。 | Загруженный файл не совпадает с опубликованным.
+O pacote veio incompleto. | The package is incomplete. | El paquete llegó incompleto. | Le paquet est incomplet. | 安装包不完整。 | パッケージが不完全です。 | Пакет неполный.
+O arquivo é grande demais. | The file is too large. | El archivo es demasiado grande. | Le fichier est trop volumineux. | 文件过大。 | ファイルが大きすぎます。 | Файл слишком большой.
+
+# Página do celular
+Conectado pela sua rede | Connected over your network | Conectado por tu red | Connecté via votre réseau | 已通过你的网络连接 | ネットワーク経由で接続中 | Подключено по вашей сети
+Tentar de novo | Try again | Intentar de nuevo | Réessayer | 重试 | もう一度試す | Повторить
+Fotos e vídeos | Photos and videos | Fotos y vídeos | Photos et vidéos | 照片和视频 | 写真と動画 | Фото и видео
+Escolher fotos e vídeos | Choose photos and videos | Elegir fotos y vídeos | Choisir des photos et vidéos | 选择照片和视频 | 写真と動画を選択 | Выбрать фото и видео
+Escolher | Choose | Elegir | Choisir | 选择 | 選択 | Выбрать
+Outros arquivos | Other files | Otros archivos | Autres fichiers | 其他文件 | その他のファイル | Другие файлы
+Escolher outros arquivos | Choose other files | Elegir otros archivos | Choisir d’autres fichiers | 选择其他文件 | その他のファイルを選択 | Выбрать другие файлы
+Link ou texto | Link or text | Enlace o texto | Lien ou texte | 链接或文字 | リンクまたはテキスト | Ссылка или текст
+App de Android | Android app | App de Android | App Android | Android 应用 | Android アプリ | Приложение для Android
+Instalar app | Install app | Instalar app | Installer l’app | 安装应用 | アプリをインストール | Установить приложение
+Baixar | Download | Descargar | Télécharger | 下载 | ダウンロード | Скачать
+Conectar app | Connect app | Conectar app | Connecter l’app | 连接应用 | アプリを接続 | Подключить приложение
+Opcional. Com ele, você envia pelo botão Compartilhar, com criptografia. | Optional. With it, you send from the Share button, encrypted. | Opcional. Con ella, envías desde el botón Compartir, con cifrado. | Facultative. Avec elle, vous envoyez depuis le bouton Partager, de façon chiffrée. | 可选。安装后可通过“分享”菜单加密发送。 | 任意。「共有」から暗号化して送信できます。 | Необязательно. С ним можно отправлять через «Поделиться», с шифрованием.
+Leia o QR code | Scan the QR code | Lee el código QR | Scannez le QR code | 扫描二维码 | QR コードを読み取ってください | Считайте QR-код
+No PC, clique no ícone do LanDrop, perto do relógio, e mostre o QR code. Aponte a câmera para ele. | On the PC, click the LanDrop icon near the clock and show the QR code. Point the camera at it. | En el PC, haz clic en el icono de LanDrop, junto al reloj, y muestra el código QR. Apunta la cámara hacia él. | Sur le PC, cliquez sur l’icône LanDrop près de l’horloge et affichez le QR code. Pointez l’appareil photo dessus. | 在电脑上点击时钟旁的 LanDrop 图标并显示二维码，然后用相机对准它。 | PC の時計の近くにある LanDrop アイコンをクリックして QR コードを表示し、カメラを向けてください。 | На компьютере нажмите значок LanDrop рядом с часами и откройте QR-код. Наведите на него камеру.
+Não achei o PC | Couldn’t find the PC | No encontré el PC | PC introuvable | 找不到电脑 | PC が見つかりません | Компьютер не найден
+Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi. | Check that LanDrop is open and the phone is on the same Wi-Fi. | Comprueba que LanDrop esté abierto y que el móvil esté en la misma red Wi-Fi. | Vérifiez que LanDrop est ouvert et que le téléphone est sur le même Wi-Fi. | 请确认 LanDrop 已打开，且手机连接同一 Wi-Fi。 | LanDrop が開いていて、スマホが同じ Wi-Fi に接続されているか確認してください。 | Проверьте, что LanDrop открыт, а телефон в той же сети Wi-Fi.
+Leia o QR code de novo | Scan the QR code again | Vuelve a leer el código QR | Scannez à nouveau le QR code | 请重新扫描二维码 | QR コードを読み取り直してください | Считайте QR-код ещё раз
+Grande demais | Too large | Demasiado grande | Trop volumineux | 文件过大 | 大きすぎます | Слишком большой файл
+O PC está sem espaço | The PC is out of space | El PC no tiene espacio | Le PC n’a plus d’espace | 电脑空间不足 | PC の空き容量がありません | На компьютере нет места
+Chegou no PC | Arrived on the PC | Llegó al PC | Arrivé sur le PC | 已送达电脑 | PC に届きました | Доставлено на компьютер
+A conexão caiu. Envie de novo | Connection lost. Send again | Se perdió la conexión. Envía de nuevo | Connexion perdue. Renvoyez | 连接中断，请重新发送 | 接続が切れました。もう一度送信してください | Связь прервалась. Отправьте ещё раз
+
+# App de Android
+Envio criptografado | Encrypted transfer | Envío cifrado | Envoi chiffré | 加密传输 | 暗号化して送信 | Передача с шифрованием
+Procurar PCs | Find PCs | Buscar PC | Rechercher des PC | 查找电脑 | PC を探す | Найти компьютеры
+Procurar de novo | Search again | Buscar de nuevo | Rechercher à nouveau | 重新查找 | もう一度探す | Искать снова
+Procurando… | Searching… | Buscando… | Recherche… | 正在查找… | 検索中… | Поиск…
+Do PC | From the PC | Del PC | Depuis le PC | 来自电脑 | PC から | С компьютера
+PCs conhecidos | Known PCs | PC conocidos | PC connus | 已知电脑 | 登録済みの PC | Знакомые компьютеры
+Na sua rede | On your network | En tu red | Sur votre réseau | 在你的网络中 | ネットワーク上 | В вашей сети
+Conecte ao PC | Connect to the PC | Conecta con el PC | Connectez-vous au PC | 连接到电脑 | PC に接続 | Подключитесь к компьютеру
+Abra o LanDrop no PC. Os dois precisam estar no mesmo Wi-Fi. | Open LanDrop on the PC. Both need to be on the same Wi-Fi. | Abre LanDrop en el PC. Los dos deben estar en la misma red Wi-Fi. | Ouvrez LanDrop sur le PC. Les deux doivent être sur le même Wi-Fi. | 请在电脑上打开 LanDrop。两台设备需连接同一 Wi-Fi。 | PC で LanDrop を開いてください。どちらも同じ Wi-Fi に接続してください。 | Откройте LanDrop на компьютере. Оба устройства должны быть в одной сети Wi-Fi.
+Conectado. Para enviar, toque em Compartilhar em qualquer app e escolha LanDrop. Deixe esta tela aberta para receber do PC. | Connected. To send, tap Share in any app and choose LanDrop. Keep this screen open to receive from the PC. | Conectado. Para enviar, toca Compartir en cualquier app y elige LanDrop. Deja esta pantalla abierta para recibir del PC. | Connecté. Pour envoyer, touchez Partager dans n’importe quelle app et choisissez LanDrop. Gardez cet écran ouvert pour recevoir du PC. | 已连接。要发送，请在任意应用中点按“分享”并选择 LanDrop。保持此界面打开即可接收电脑发来的文件。 | 接続済み。送信するには、アプリの「共有」で LanDrop を選んでください。PC から受信するには、この画面を開いたままにしてください。 | Подключено. Чтобы отправить, нажмите «Поделиться» в любом приложении и выберите LanDrop. Чтобы получать с компьютера, не закрывайте этот экран.
+Não achei o PC agora. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi. | Can’t find the PC right now. Check that LanDrop is open and the phone is on the same Wi-Fi. | No encuentro el PC ahora. Comprueba que LanDrop esté abierto y que el móvil esté en la misma red Wi-Fi. | PC introuvable pour le moment. Vérifiez que LanDrop est ouvert et que le téléphone est sur le même Wi-Fi. | 暂时找不到电脑。请确认 LanDrop 已打开，且手机连接同一 Wi-Fi。 | PC が見つかりません。LanDrop が開いていて、スマホが同じ Wi-Fi に接続されているか確認してください。 | Компьютер сейчас не найден. Проверьте, что LanDrop открыт, а телефон в той же сети Wi-Fi.
+Este PC não reconhece mais o celular. Toque em Procurar PCs para conectar de novo. | This PC no longer recognizes the phone. Tap Find PCs to connect again. | Este PC ya no reconoce el móvil. Toca Buscar PC para conectar de nuevo. | Ce PC ne reconnaît plus le téléphone. Touchez Rechercher des PC pour vous reconnecter. | 此电脑不再识别这部手机。请点按“查找电脑”重新连接。 | この PC はスマホを認識しなくなりました。「PC を探す」をタップして接続し直してください。 | Компьютер больше не узнаёт телефон. Нажмите «Найти компьютеры», чтобы подключиться снова.
+Procurando o PC… | Looking for the PC… | Buscando el PC… | Recherche du PC… | 正在查找电脑… | PC を探しています… | Поиск компьютера…
+Toque para usar este | Tap to use this one | Toca para usar este | Touchez pour utiliser celui-ci | 点按以使用此电脑 | タップしてこの PC を使用 | Нажмите, чтобы выбрать
+Desconectado pelo PC | Disconnected by the PC | Desconectado por el PC | Déconnecté par le PC | 已被电脑断开 | PC 側で切断されました | Отключено компьютером
+Fora de alcance | Out of reach | Fuera de alcance | Hors de portée | 无法连接 | 見つかりません | Недоступен
+Esquecer | Forget | Olvidar | Oublier | 忘记 | 削除 | Забыть
+Esquecer {0} | Forget {0} | Olvidar {0} | Oublier {0} | 忘记 {0} | {0} を削除 | Забыть {0}
+Esquecer {0}? | Forget {0}? | ¿Olvidar {0}? | Oublier {0} ? | 要忘记 {0} 吗？ | {0} を削除しますか？ | Забыть {0}?
+Para enviar para ele de novo, será preciso conectar outra vez. | To send to it again, you’ll need to reconnect. | Para volver a enviarle, tendrás que conectarte otra vez. | Pour lui envoyer à nouveau, il faudra vous reconnecter. | 要再次向它发送，需要重新连接。 | もう一度送信するには、接続し直す必要があります。 | Чтобы снова отправлять на него, нужно будет подключиться заново.
+Já é conhecido | Already known | Ya es conocido | Déjà connu | 已知 | 登録済み | Уже знаком
+Notebook | Laptop | Portátil | Ordinateur portable | 笔记本电脑 | ノート PC | Ноутбук
+PC de mesa | Desktop PC | PC de sobremesa | PC de bureau | 台式电脑 | デスクトップ PC | Настольный компьютер
+Reconectar | Reconnect | Reconectar | Reconnecter | 重新连接 | 再接続 | Переподключить
+Conectar a {0} | Connect to {0} | Conectar a {0} | Se connecter à {0} | 连接到 {0} | {0} に接続 | Подключение к {0}
+Nenhum PC encontrado. Veja se o LanDrop está aberto e atualizado no PC e se os dois estão no mesmo Wi-Fi. Você também pode ler o QR code do PC com a câmera. | No PC found. Check that LanDrop is open and up to date on the PC and that both are on the same Wi-Fi. You can also scan the PC’s QR code with the camera. | No se encontró ningún PC. Comprueba que LanDrop esté abierto y actualizado en el PC y que los dos estén en la misma red Wi-Fi. También puedes leer el código QR del PC con la cámara. | Aucun PC trouvé. Vérifiez que LanDrop est ouvert et à jour sur le PC et que les deux sont sur le même Wi-Fi. Vous pouvez aussi scanner le QR code du PC avec l’appareil photo. | 未找到电脑。请确认电脑上的 LanDrop 已打开并为最新版本，且两台设备连接同一 Wi-Fi。你也可以用相机扫描电脑上的二维码。 | PC が見つかりません。PC の LanDrop が開いていて最新か、どちらも同じ Wi-Fi に接続されているか確認してください。カメラで PC の QR コードを読み取ることもできます。 | Компьютеры не найдены. Проверьте, что LanDrop на компьютере открыт и обновлён, а оба устройства в одной сети Wi-Fi. Можно также считать камерой QR-код с компьютера.
+Nenhum app abre esse arquivo. Ele está em Downloads/LanDrop. | No app can open this file. It’s in Downloads/LanDrop. | Ninguna app abre este archivo. Está en Download/LanDrop. | Aucune app n’ouvre ce fichier. Il est dans Download/LanDrop. | 没有应用可以打开此文件。它位于 Download/LanDrop。 | このファイルを開けるアプリがありません。Download/LanDrop にあります。 | Нет приложения для этого файла. Он в папке Download/LanDrop.
+Falando com o PC… | Talking to the PC… | Hablando con el PC… | Communication avec le PC… | 正在联系电脑… | PC と通信中… | Связь с компьютером…
+É o mesmo | It’s the same | Es el mismo | C’est le même | 数字相同 | 同じです | Совпадает
+O PC está mostrando este mesmo número? Se for diferente ou se nada apareceu lá, cancele. | Is the PC showing this same number? If it’s different or nothing appeared there, cancel. | ¿El PC muestra este mismo número? Si es diferente o no aparece nada, cancela. | Le PC affiche-t-il ce même numéro ? S’il est différent ou si rien n’apparaît, annulez. | 电脑是否显示相同的数字？如果不同或没有显示，请取消。 | PC に同じ番号が表示されていますか？違う場合や何も表示されない場合は、キャンセルしてください。 | На компьютере тот же номер? Если он другой или ничего не появилось, нажмите «Отмена».
+Agora clique em Conectar no PC. | Now click Connect on the PC. | Ahora haz clic en Conectar en el PC. | Cliquez maintenant sur Connecter sur le PC. | 现在请在电脑上点击“连接”。 | PC で「接続」をクリックしてください。 | Теперь нажмите «Подключить» на компьютере.
+O PC está atendendo outro pedido ou acabou de recusar um. Espere uns segundos e tente de novo. | The PC is handling another request or just declined one. Wait a few seconds and try again. | El PC está atendiendo otra solicitud o acaba de rechazar una. Espera unos segundos e inténtalo de nuevo. | Le PC traite une autre demande ou vient d’en refuser une. Attendez quelques secondes et réessayez. | 电脑正在处理其他请求，或刚刚拒绝了一个请求。请稍等几秒再试。 | PC が別のリクエストに対応中か、直前に拒否しました。数秒待ってからもう一度お試しください。 | Компьютер занят другим запросом или только что отклонил запрос. Подождите несколько секунд и повторите.
+O PC não aceitou o pedido. | The PC didn’t accept the request. | El PC no aceptó la solicitud. | Le PC n’a pas accepté la demande. | 电脑未接受请求。 | PC がリクエストを受け付けませんでした。 | Компьютер не принял запрос.
+O PC não respondeu. Tente de novo. | The PC didn’t respond. Try again. | El PC no respondió. Inténtalo de nuevo. | Le PC n’a pas répondu. Réessayez. | 电脑没有响应，请重试。 | PC が応答しませんでした。もう一度お試しください。 | Компьютер не ответил. Повторите попытку.
+O PC recusou ou o tempo acabou. | The PC declined or time ran out. | El PC rechazó la solicitud o se acabó el tiempo. | Le PC a refusé ou le délai est écoulé. | 电脑已拒绝或已超时。 | PC が拒否したか、時間切れです。 | Компьютер отклонил запрос или время вышло.
+A conexão caiu. Tente de novo. | Connection lost. Try again. | Se perdió la conexión. Inténtalo de nuevo. | Connexion perdue. Réessayez. | 连接中断，请重试。 | 接続が切れました。もう一度お試しください。 | Связь прервалась. Повторите попытку.
+Não achei um navegador para baixar a versão nova. | No browser found to download the new version. | No encontré un navegador para descargar la nueva versión. | Aucun navigateur trouvé pour télécharger la nouvelle version. | 找不到可用于下载新版本的浏览器。 | 新しいバージョンをダウンロードするブラウザーが見つかりません。 | Не найден браузер, чтобы скачать новую версию.
+Esse link não é válido. Leia o QR code do PC de novo. | This link isn’t valid. Scan the PC’s QR code again. | Este enlace no es válido. Vuelve a leer el código QR del PC. | Ce lien n’est pas valide. Scannez à nouveau le QR code du PC. | 此链接无效。请重新扫描电脑上的二维码。 | このリンクは無効です。PC の QR コードを読み取り直してください。 | Ссылка недействительна. Считайте QR-код с компьютера ещё раз.
+Conectar a este PC? | Connect to this PC? | ¿Conectar con este PC? | Se connecter à ce PC ? | 要连接到此电脑吗？ | この PC に接続しますか？ | Подключиться к этому компьютеру?
+Tudo o que você compartilhar com o LanDrop vai para ele. O endereço deve ser o mesmo que aparece embaixo do QR code. | Everything you share with LanDrop goes to it. The address should match the one shown below the QR code. | Todo lo que compartas con LanDrop irá a él. La dirección debe ser la misma que aparece debajo del código QR. | Tout ce que vous partagez avec LanDrop ira vers lui. L’adresse doit être celle affichée sous le QR code. | 你通过 LanDrop 分享的所有内容都会发送到它。该地址应与二维码下方显示的地址一致。 | LanDrop で共有したものはすべてこの PC に送られます。アドレスが QR コードの下の表示と同じか確認してください。 | Всё, чем вы делитесь через LanDrop, попадёт на него. Адрес должен совпадать с указанным под QR-кодом.
+Conectando… | Connecting… | Conectando… | Connexion… | 正在连接… | 接続中… | Подключение…
+O código mudou. Leia o QR code do PC de novo. | The code changed. Scan the PC’s QR code again. | El código cambió. Vuelve a leer el código QR del PC. | Le code a changé. Scannez à nouveau le QR code du PC. | 代码已更改。请重新扫描电脑上的二维码。 | コードが変わりました。PC の QR コードを読み取り直してください。 | Код изменился. Считайте QR-код с компьютера ещё раз.
+Não achei o PC. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi. | Couldn’t find the PC. Check that LanDrop is open and the phone is on the same Wi-Fi. | No encontré el PC. Comprueba que LanDrop esté abierto y que el móvil esté en la misma red Wi-Fi. | PC introuvable. Vérifiez que LanDrop est ouvert et que le téléphone est sur le même Wi-Fi. | 找不到电脑。请确认 LanDrop 已打开，且手机连接同一 Wi-Fi。 | PC が見つかりません。LanDrop が開いていて、スマホが同じ Wi-Fi に接続されているか確認してください。 | Компьютер не найден. Проверьте, что LanDrop открыт, а телефон в той же сети Wi-Fi.
+Recebendo {0} | Receiving {0} | Recibiendo {0} | Réception {0} | 正在接收 {0} | 受信中 {0} | Получение {0}
+Em Downloads/LanDrop | In Downloads/LanDrop | En Download/LanDrop | Dans Download/LanDrop | 位于 Download/LanDrop | Download/LanDrop に保存済み | В папке Download/LanDrop
+Não deu para guardar. Veja se há espaço no celular. | Couldn’t save it. Check the phone’s free space. | No se pudo guardar. Comprueba si hay espacio en el móvil. | Enregistrement impossible. Vérifiez l’espace libre du téléphone. | 无法保存。请检查手机剩余空间。 | 保存できませんでした。スマホの空き容量を確認してください。 | Не удалось сохранить. Проверьте свободное место на телефоне.
+O PC cancelou o envio | The PC canceled the transfer | El PC canceló el envío | Le PC a annulé l’envoi | 电脑已取消传输 | PC が送信をキャンセルしました | Компьютер отменил отправку
+Conecte ao PC primeiro | Connect to the PC first | Primero conecta con el PC | Connectez-vous d’abord au PC | 请先连接电脑 | 先に PC に接続してください | Сначала подключитесь к компьютеру
+Abra o app LanDrop e toque em Procurar PCs. | Open the LanDrop app and tap Find PCs. | Abre la app LanDrop y toca Buscar PC. | Ouvrez l’app LanDrop et touchez Rechercher des PC. | 打开 LanDrop 应用，然后点按“查找电脑”。 | LanDrop アプリを開いて「PC を探す」をタップしてください。 | Откройте приложение LanDrop и нажмите «Найти компьютеры».
+Nada para enviar | Nothing to send | Nada que enviar | Rien à envoyer | 没有可发送的内容 | 送信するものがありません | Нечего отправлять
+Esse app não compartilhou um arquivo ou texto. | That app didn’t share a file or text. | Esa app no compartió ningún archivo ni texto. | Cette app n’a partagé ni fichier ni texte. | 该应用没有分享文件或文字。 | そのアプリはファイルもテキストも共有しませんでした。 | Это приложение не передало ни файла, ни текста.
+Enviando para {0} | Sending to {0} | Enviando a {0} | Envoi vers {0} | 正在发送到 {0} | {0} に送信中 | Отправка на {0}
+Copiado no PC | Copied on the PC | Copiado en el PC | Copié sur le PC | 已复制到电脑 | PC にコピーしました | Скопировано на компьютере
+{0} arquivos no PC | {0} files on the PC | {0} archivos en el PC | {0} fichiers sur le PC | {0} 个文件已送达电脑 | {0} 個のファイルが PC に届きました | Файлов на компьютере: {0}
+{0} de {1} | {0} of {1} | {0} de {1} | {0} sur {1} | {0} / {1} | {0} / {1} | {0} из {1}
+Há uma versão nova do app. Abra o LanDrop para atualizar. | There’s a new version of the app. Open LanDrop to update. | Hay una nueva versión de la app. Abre LanDrop para actualizar. | Une nouvelle version de l’app est disponible. Ouvrez LanDrop pour la mettre à jour. | 应用有新版本。请打开 LanDrop 更新。 | アプリの新しいバージョンがあります。LanDrop を開いてアップデートしてください。 | Есть новая версия приложения. Откройте LanDrop, чтобы обновить.
+O PC não reconhece mais este celular | The PC no longer recognizes this phone | El PC ya no reconoce este móvil | Le PC ne reconnaît plus ce téléphone | 电脑不再识别这部手机 | PC がこのスマホを認識しなくなりました | Компьютер больше не узнаёт этот телефон
+Abra o app LanDrop e conecte de novo. | Open the LanDrop app and connect again. | Abre la app LanDrop y conéctate de nuevo. | Ouvrez l’app LanDrop et reconnectez-vous. | 请打开 LanDrop 应用并重新连接。 | LanDrop アプリを開いて接続し直してください。 | Откройте приложение LanDrop и подключитесь снова.
+Libere espaço no PC e tente de novo. | Free up space on the PC and try again. | Libera espacio en el PC e inténtalo de nuevo. | Libérez de l’espace sur le PC et réessayez. | 请清理电脑空间后重试。 | PC の空き容量を増やしてからもう一度お試しください。 | Освободите место на компьютере и повторите.
+O limite é de 20 GB por arquivo. | The limit is 20 GB per file. | El límite es de 20 GB por archivo. | La limite est de 20 Go par fichier. | 每个文件上限为 20 GB。 | 1 ファイルの上限は 20 GB です。 | Ограничение — 20 ГБ на файл.
+O PC não conseguiu guardar o arquivo. | The PC couldn’t save the file. | El PC no pudo guardar el archivo. | Le PC n’a pas pu enregistrer le fichier. | 电脑无法保存该文件。 | PC がファイルを保存できませんでした。 | Компьютер не смог сохранить файл.
+Não consegui abrir o arquivo | Couldn’t open the file | No pude abrir el archivo | Impossible d’ouvrir le fichier | 无法打开文件 | ファイルを開けませんでした | Не удалось открыть файл
+O app de origem não liberou o acesso. Compartilhe de novo. | The original app didn’t allow access. Share it again. | La app de origen no permitió el acceso. Compártelo de nuevo. | L’app d’origine n’a pas autorisé l’accès. Partagez à nouveau. | 来源应用未授予访问权限。请重新分享。 | 元のアプリがアクセスを許可しませんでした。もう一度共有してください。 | Исходное приложение не дало доступ. Поделитесь ещё раз.
+arquivo | file | archivo | fichier | 文件 | ファイル | файл
+
+# Instalador
+Instalador do LanDrop | LanDrop Installer | Instalador de LanDrop | Installateur de LanDrop | LanDrop 安装程序 | LanDrop インストーラー | Установщик LanDrop
+Desinstalador do LanDrop | LanDrop Uninstaller | Desinstalador de LanDrop | Désinstallateur de LanDrop | LanDrop 卸载程序 | LanDrop アンインストーラー | Удаление LanDrop
+Fechar janela | Close window | Cerrar ventana | Fermer la fenêtre | 关闭窗口 | ウィンドウを閉じる | Закрыть окно
+Minimizar | Minimize | Minimizar | Réduire | 最小化 | 最小化 | Свернуть
+Ampliar | Zoom | Ampliar | Agrandir | 缩放 | 拡大 | Развернуть
+Entre o celular e o Windows, pela rede local | Between your phone and Windows, over the local network | Entre el móvil y Windows, por la red local | Entre le téléphone et Windows, par le réseau local | 通过本地网络在手机与 Windows 之间传输 | スマホと Windows をローカルネットワークでつなぐ | Между телефоном и Windows по локальной сети
+Instalar | Install | Instalar | Installer | 安装 | インストール | Установить
+Desinstalar | Uninstall | Desinstalar | Désinstaller | 卸载 | アンインストール | Удалить
+Desenvolvido por | Developed by | Desarrollado por | Développé par | 开发者： | 開発: | Разработка:
+O LanDrop não está instalado | LanDrop isn’t installed | LanDrop no está instalado | LanDrop n’est pas installé | 未安装 LanDrop | LanDrop はインストールされていません | LanDrop не установлен
+Desinstalar o LanDrop | Uninstall LanDrop | Desinstalar LanDrop | Désinstaller LanDrop | 卸载 LanDrop | LanDrop をアンインストール | Удалить LanDrop
+Como você quer instalar? | How do you want to install it? | ¿Cómo quieres instalarlo? | Comment voulez-vous l’installer ? | 如何安装？ | インストール方法を選択 | Как установить?
+O app e os atalhos dele saem do computador. O que você recebeu fica. | The app and its shortcuts are removed from the computer. The files you received stay. | La app y sus accesos directos se quitan del equipo. Lo que recibiste se queda. | L’app et ses raccourcis sont retirés de l’ordinateur. Les fichiers reçus restent. | 应用及其快捷方式将从电脑中移除。已接收的文件会保留。 | アプリとショートカットを PC から削除します。受信したファイルは残ります。 | Приложение и его ярлыки будут удалены. Полученные файлы останутся.
+Escolha a pasta e os atalhos. | Choose the folder and shortcuts. | Elige la carpeta y los accesos directos. | Choisissez le dossier et les raccourcis. | 选择文件夹和快捷方式。 | フォルダーとショートカットを選んでください。 | Выберите папку и ярлыки.
+O LanDrop precisa do .NET 11, que falta neste computador. Ele será baixado da Microsoft (até 75 MB), e o Windows vai pedir sua permissão. | LanDrop needs .NET 11, which this computer doesn’t have. It will be downloaded from Microsoft (up to 75 MB), and Windows will ask for your permission. | LanDrop necesita .NET 11, que falta en este equipo. Se descargará de Microsoft (hasta 75 MB) y Windows pedirá tu permiso. | LanDrop a besoin de .NET 11, absent de cet ordinateur. Il sera téléchargé chez Microsoft (75 Mo maximum) et Windows demandera votre autorisation. | LanDrop 需要 .NET 11，而此电脑尚未安装。将从 Microsoft 下载（最多 75 MB），Windows 会请求你的许可。 | LanDrop には .NET 11 が必要ですが、この PC にはありません。Microsoft からダウンロードします（最大 75 MB）。Windows が許可を求めます。 | LanDrop нужен .NET 11, которого нет на этом компьютере. Он будет загружен с сайта Microsoft (до 75 МБ), и Windows запросит разрешение.
+Local de instalação | Install location | Ubicación de instalación | Emplacement d’installation | 安装位置 | インストール先 | Место установки
+Escolher… | Choose… | Elegir… | Choisir… | 选择… | 選択… | Выбрать…
+Adicionar atalho na área de trabalho | Add a desktop shortcut | Añadir acceso directo en el escritorio | Ajouter un raccourci sur le bureau | 添加桌面快捷方式 | デスクトップにショートカットを追加 | Добавить ярлык на рабочий стол
+Apagar os arquivos de configuração | Delete the configuration files | Eliminar los archivos de configuración | Supprimer les fichiers de configuration | 删除配置文件 | 設定ファイルを削除 | Удалить файлы настроек
+Ajustes e código de acesso vão para a Lixeira | Settings and access code go to the Recycle Bin | Los ajustes y el código de acceso van a la Papelera | Les réglages et le code d’accès vont à la Corbeille | 设置和访问代码将移至回收站 | 設定とアクセスコードはごみ箱に移動します | Настройки и код доступа попадут в корзину
+Desinstalando o LanDrop | Uninstalling LanDrop | Desinstalando LanDrop | Désinstallation de LanDrop | 正在卸载 LanDrop | LanDrop をアンインストール中 | Удаление LanDrop
+Instalando o LanDrop | Installing LanDrop | Instalando LanDrop | Installation de LanDrop | 正在安装 LanDrop | LanDrop をインストール中 | Установка LanDrop
+Atualizando o LanDrop | Updating LanDrop | Actualizando LanDrop | Mise à jour de LanDrop | 正在更新 LanDrop | LanDrop をアップデート中 | Обновление LanDrop
+Preparando… | Preparing… | Preparando… | Préparation… | 正在准备… | 準備中… | Подготовка…
+LanDrop desinstalado | LanDrop uninstalled | LanDrop desinstalado | LanDrop désinstallé | LanDrop 已卸载 | LanDrop をアンインストールしました | LanDrop удалён
+Tudo pronto! | All done! | ¡Todo listo! | C’est prêt ! | 全部完成！ | 完了しました！ | Готово!
+Valeu por ter usado. | Thanks for using it. | Gracias por usarlo. | Merci de l’avoir utilisé. | 感谢使用。 | ご利用ありがとうございました。 | Спасибо, что пользовались.
+O LanDrop está instalado e pode ser aberto agora. | LanDrop is installed and ready to open. | LanDrop está instalado y ya se puede abrir. | LanDrop est installé et peut être ouvert. | LanDrop 已安装，现在可以打开。 | LanDrop をインストールしました。今すぐ開けます。 | LanDrop установлен, его можно открыть.
+Abrir o LanDrop | Open LanDrop | Abrir LanDrop | Ouvrir LanDrop | 打开 LanDrop | LanDrop を開く | Открыть LanDrop
+Onde instalar o LanDrop | Where to install LanDrop | Dónde instalar LanDrop | Où installer LanDrop | 选择 LanDrop 的安装位置 | LanDrop のインストール先 | Куда установить LanDrop
+O LanDrop precisa do Windows 10 (2004) ou mais novo. | LanDrop needs Windows 10 (2004) or later. | LanDrop necesita Windows 10 (2004) o posterior. | LanDrop nécessite Windows 10 (2004) ou plus récent. | LanDrop 需要 Windows 10 (2004) 或更高版本。 | LanDrop には Windows 10 (2004) 以降が必要です。 | LanDrop нужна Windows 10 (2004) или новее.
+Fechando o LanDrop… | Closing LanDrop… | Cerrando LanDrop… | Fermeture de LanDrop… | 正在关闭 LanDrop… | LanDrop を終了中… | Закрытие LanDrop…
+Copiando os arquivos… | Copying files… | Copiando los archivos… | Copie des fichiers… | 正在复制文件… | ファイルをコピー中… | Копирование файлов…
+Criando os atalhos… | Creating shortcuts… | Creando los accesos directos… | Création des raccourcis… | 正在创建快捷方式… | ショートカットを作成中… | Создание ярлыков…
+Pronto | Done | Listo | Terminé | 完成 | 完了 | Готово
+O Windows não deixa gravar nesta pasta. Volte e escolha uma pasta sua. | Windows doesn’t allow writing to this folder. Go back and choose one of your own. | Windows no permite escribir en esta carpeta. Vuelve y elige una tuya. | Windows ne permet pas d’écrire dans ce dossier. Revenez et choisissez l’un des vôtres. | Windows 不允许写入此文件夹。请返回并选择你自己的文件夹。 | このフォルダーには書き込めません。戻って自分のフォルダーを選んでください。 | Windows не разрешает запись в эту папку. Вернитесь и выберите свою.
+Este arquivo não traz o LanDrop dentro. | This file doesn’t contain LanDrop. | Este archivo no contiene LanDrop. | Ce fichier ne contient pas LanDrop. | 此文件不包含 LanDrop。 | このファイルには LanDrop が含まれていません。 | В этом файле нет LanDrop.
+O pacote está estragado. Baixe o instalador de novo. | The package is damaged. Download the installer again. | El paquete está dañado. Vuelve a descargar el instalador. | Le paquet est endommagé. Téléchargez à nouveau l’installateur. | 安装包已损坏。请重新下载安装程序。 | パッケージが壊れています。インストーラーをもう一度ダウンロードしてください。 | Пакет повреждён. Скачайте установщик заново.
+O LanDrop ainda está aberto. Feche pelo menu dele e tente de novo. | LanDrop is still open. Close it from its menu and try again. | LanDrop sigue abierto. Ciérralo desde su menú e inténtalo de nuevo. | LanDrop est encore ouvert. Fermez-le depuis son menu et réessayez. | LanDrop 仍在运行。请从其菜单中退出后重试。 | LanDrop がまだ開いています。メニューから終了してもう一度お試しください。 | LanDrop ещё открыт. Закройте его через меню и повторите.
+O LanDrop não está mais nesta pasta. | LanDrop is no longer in this folder. | LanDrop ya no está en esta carpeta. | LanDrop n’est plus dans ce dossier. | LanDrop 已不在此文件夹中。 | LanDrop はこのフォルダーにありません。 | LanDrop больше нет в этой папке.
+Tirando os atalhos… | Removing shortcuts… | Quitando los accesos directos… | Retrait des raccourcis… | 正在移除快捷方式… | ショートカットを削除中… | Удаление ярлыков…
+Apagando os arquivos… | Deleting files… | Eliminando los archivos… | Suppression des fichiers… | 正在删除文件… | ファイルを削除中… | Удаление файлов…
+Levando seus ajustes para a Lixeira… | Moving your settings to the Recycle Bin… | Enviando tus ajustes a la Papelera… | Déplacement de vos réglages vers la Corbeille… | 正在将设置移至回收站… | 設定をごみ箱に移動中… | Перемещение настроек в корзину…
+Baixando o .NET da Microsoft… | Downloading .NET from Microsoft… | Descargando .NET de Microsoft… | Téléchargement de .NET chez Microsoft… | 正在从 Microsoft 下载 .NET… | Microsoft から .NET をダウンロード中… | Загрузка .NET с сайта Microsoft…
+O .NET baixado não tem a assinatura da Microsoft, então não foi aberto. Tente de novo. | The downloaded .NET isn’t signed by Microsoft, so it wasn’t opened. Try again. | El .NET descargado no tiene la firma de Microsoft, así que no se abrió. Inténtalo de nuevo. | Le .NET téléchargé n’est pas signé par Microsoft et n’a donc pas été ouvert. Réessayez. | 下载的 .NET 没有 Microsoft 签名，因此未打开。请重试。 | ダウンロードした .NET に Microsoft の署名がないため、開きませんでした。もう一度お試しください。 | У загруженного .NET нет подписи Microsoft, поэтому он не был открыт. Повторите попытку.
+Instalando o .NET. O Windows vai pedir sua permissão… | Installing .NET. Windows will ask for your permission… | Instalando .NET. Windows pedirá tu permiso… | Installation de .NET. Windows va demander votre autorisation… | 正在安装 .NET。Windows 会请求你的许可… | .NET をインストール中。Windows が許可を求めます… | Установка .NET. Windows запросит разрешение…
+O LanDrop precisa do .NET 11 para abrir, e a instalação dele foi cancelada. | LanDrop needs .NET 11 to open, and its installation was canceled. | LanDrop necesita .NET 11 para abrirse y su instalación se canceló. | LanDrop a besoin de .NET 11 pour s’ouvrir, et son installation a été annulée. | LanDrop 需要 .NET 11 才能运行，但其安装已取消。 | LanDrop を開くには .NET 11 が必要ですが、インストールがキャンセルされました。 | Для запуска LanDrop нужен .NET 11, а его установка была отменена.
+Não deu para instalar o .NET 11 (código {0}). | Couldn’t install .NET 11 (code {0}). | No se pudo instalar .NET 11 (código {0}). | Impossible d’installer .NET 11 (code {0}). | 无法安装 .NET 11（代码 {0}）。 | .NET 11 をインストールできませんでした（コード {0}）。 | Не удалось установить .NET 11 (код {0}).
+Sem conexão para baixar o .NET 11. Confira a internet e tente de novo. | No connection to download .NET 11. Check your internet and try again. | No hay conexión para descargar .NET 11. Revisa tu internet e inténtalo de nuevo. | Pas de connexion pour télécharger .NET 11. Vérifiez Internet et réessayez. | 无法联网下载 .NET 11。请检查网络后重试。 | .NET 11 をダウンロードできません。インターネット接続を確認してもう一度お試しください。 | Нет соединения для загрузки .NET 11. Проверьте интернет и повторите.

@@ -16,28 +16,28 @@ sealed class Tray : IDisposable
 
     public ContextMenu Menu => _menu;
 
-    public Tray(Action pair, Action send, Action settings, Inbox inbox, Action quit)
+    public Tray(Action home, Action pair, Action send, Action settings, Inbox inbox, Action quit)
     {
         // So aparece para quem desligou a atualizacao sozinha.
-        var update = Add("Atualizar", "restart", settings);
+        var update = Add(Tr("Atualizar"), "restart", settings);
         update.Visibility = System.Windows.Visibility.Collapsed;
         Updater.Found += () =>
         {
-            update.Header = $"Atualizar para {Updater.Available!.Version}";
+            update.Header = Tr("Atualizar para {0}", Updater.Available!.Version);
             update.Visibility = Settings.Current.AutoUpdate ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
         };
-        Add("Conectar celular", "wifi", pair);
-        Add("Enviar para o celular…", "phone", send);
-        Add("Abrir pasta", "folder", () => { Directory.CreateDirectory(inbox.Folder); Shell.Open(inbox.Folder); });
-        Add("Ajustes…", "gear", settings);
+        Add(Tr("Conectar celular"), "wifi", pair);
+        Add(Tr("Enviar para o celular…"), "phone", send);
+        Add(Tr("Abrir pasta"), "folder", () => { Directory.CreateDirectory(inbox.Folder); Shell.Open(inbox.Folder); });
+        Add(Tr("Ajustes…"), "gear", settings);
         _menu.Items.Add(new Separator());
-        Add("Sair", "power", quit);
+        Add(Tr("Sair"), "power", quit);
 
         using var file = typeof(Tray).Assembly.GetManifestResourceStream("logo.ico")!;
         _icon = new() { Icon = new System.Drawing.Icon(file, Forms.SystemInformation.SmallIconSize), Text = "LanDrop", Visible = true };
         _icon.MouseUp += (_, e) =>
         {
-            if (e.Button == Forms.MouseButtons.Left) pair();
+            if (e.Button == Forms.MouseButtons.Left) home();
             else if (e.Button == Forms.MouseButtons.Right) Open();
         };
     }

@@ -84,7 +84,7 @@ public sealed class Devices
     {
         var s = string.Concat(name.EnumerateRunes().Where(r => Rune.GetUnicodeCategory(r) is not (System.Globalization.UnicodeCategory.Control or System.Globalization.UnicodeCategory.Format
             or System.Globalization.UnicodeCategory.LineSeparator or System.Globalization.UnicodeCategory.ParagraphSeparator)).Take(40).Select(r => r.ToString())).Trim();
-        return s.Length == 0 ? "Celular" : s;
+        return s.Length == 0 ? Tr("Celular") : s;
     }
 
     /// <summary>O tipo deste PC, para o icone no celular.</summary>

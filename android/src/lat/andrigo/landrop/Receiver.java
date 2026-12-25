@@ -1,8 +1,12 @@
 package lat.andrigo.landrop;
 
+import static lat.andrigo.landrop.Lang.tr;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -20,7 +24,7 @@ import java.util.Locale;
 final class Receiver extends Thread {
     static final class Item {
         final String name;
-        volatile String state = "Recebendo";
+        volatile String state = tr("Recebendo…");
         volatile Uri file;
         Item(String name) { this.name = name; }
     }
@@ -61,7 +65,11 @@ final class Receiver extends Thread {
                 if (!on) return;
                 listener.state(this, State.READY);
                 pause = 3000;
-                while (on) for (String[] p : pc.waiting()) if (on) take(p[0], p[1]);
+                while (on) {
+                    boolean came = false;
+                    try { for (String[] p : pc.waiting()) if (on) came |= take(p[0], p[1]); }
+                    finally { if (came) chime(); } // um som so, mesmo com varios arquivos
+                }
             } catch (Pc.Refused e) {
                 if (e.code == 401) { listener.state(this, State.REFUSED); return; }
                 if (e.code == 404) return; // PC com versao antiga: so recebe
@@ -79,7 +87,19 @@ final class Receiver extends Thread {
         return Math.min(ms * 2, 30000);
     }
 
-    private void take(String parcel, String given) throws IOException {
+    /** Como som de aviso: segue o volume das notificacoes e fica mudo no silencioso. */
+    private void chime() {
+        try {
+            AudioAttributes how = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+            MediaPlayer p = MediaPlayer.create(c, R.raw.chegou, how, AudioManager.AUDIO_SESSION_ID_GENERATE);
+            if (p == null) return;
+            p.setOnCompletionListener(MediaPlayer::release);
+            p.start();
+        } catch (RuntimeException ignored) { } // sem som, o arquivo ja chegou
+    }
+
+    /** Se o arquivo ficou guardado. */
+    private boolean take(String parcel, String given) throws IOException {
         String name = given.replaceAll("[\\\\/:*?\"<>|\\p{Cc}]", "_");
         Item item = new Item(name);
         listener.item(item, true);
@@ -97,29 +117,30 @@ final class Receiver extends Thread {
             if (file == null) throw new Disk(null);
             try (OutputStream raw = r.openOutputStream(file)) {
                 if (raw == null) throw new Disk(null);
-                pc.fetch(parcel, new Guarded(raw), p -> { item.state = "Recebendo " + p + "%"; listener.item(item, false); });
+                pc.fetch(parcel, new Guarded(raw), p -> { item.state = tr("Recebendo {0}", p + "%"); listener.item(item, false); });
             }
             v.clear();
             v.put(MediaStore.Downloads.IS_PENDING, 0);
             r.update(file, v, null, null);
             done = true;
             item.file = file;
-            item.state = "Em Downloads/LanDrop";
+            item.state = tr("Em Downloads/LanDrop");
             listener.item(item, false);
             pc.finish(parcel, true);
         } catch (Disk e) {
-            fail(item, "Não deu para guardar. Veja se há espaço no celular.");
+            fail(item, tr("Não deu para guardar. Veja se há espaço no celular."));
             pc.finish(parcel, false);
         } catch (Pc.Refused e) {
-            if (!done) fail(item, e.code == 410 ? "O PC cancelou o envio" : "O envio foi interrompido");
+            if (!done) fail(item, e.code == 410 ? tr("O PC cancelou o envio") : tr("O envio foi interrompido"));
             if (e.code != 410) throw e;
         } catch (IOException e) {
-            if (!done) fail(item, "O envio foi interrompido");
+            if (!done) fail(item, tr("O envio foi interrompido"));
             throw e;
         } finally {
             if (!done && file != null) r.delete(file, null, null);
             listener.working(false);
         }
+        return done;
     }
 
     private void fail(Item item, String why) { item.state = why; listener.item(item, false); }

@@ -12,6 +12,8 @@ Feito para uso pessoal, em C# e WPF, com o visual do [MacBar](https://github.com
 
 Abra o `LanDrop-Instalador.exe`. Ele não tem assinatura digital, então o Windows pode avisar que o editor é desconhecido. Se faltar o .NET 11, ele baixa da Microsoft as partes necessárias. O LanDrop fica na sua conta e não pede administrador; só o .NET pede.
 
+O LanDrop fala português, inglês, espanhol, francês, chinês, japonês e russo. Ele começa na língua do Windows; dá para trocar nas bandeiras do instalador ou em Ajustes → Geral. A página e o app seguem a língua do celular.
+
 Para remover, use **Aplicativos instalados** no Windows. Os ajustes ficam em `%USERPROFILE%\.landrop`, e a remoção pergunta se deve apagá-los.
 
 Prefere o zip? Instale o [.NET 11](https://dotnet.microsoft.com/download/dotnet/11.0) (x64), o **Desktop Runtime** e o **ASP.NET Core Runtime**, e extraia em uma pasta sua.
@@ -26,7 +28,7 @@ O LanDrop procura uma versão nova no GitHub a cada seis horas e se atualiza qua
 2. Aponte a câmera do celular para o QR code. Os dois precisam estar no mesmo Wi-Fi.
 3. Escolha as fotos na página que abrir. Não precisa instalar nada no celular.
 
-Os arquivos ficam em `Downloads\LanDrop`. Se chegar um só, clique no cartão para abrir. Link e texto vão direto para a área de transferência. Clique no ícone perto do relógio para ver o QR code de novo; com o botão direito, abra os **Ajustes**: tema, cor, pasta, canto da tela, tempo, tamanho, cantos, contorno e fundo do cartão, que pode ser liso, de vidro ou Liquid Glass (Windows 11).
+Os arquivos ficam em `Downloads\LanDrop`. Se chegar um só, clique no cartão para abrir. Link e texto vão direto para a área de transferência. Clique no ícone perto do relógio para ver os dispositivos e os arquivos recentes, recebidos e enviados; enquanto não houver um celular com o app conectado, o clique mostra o QR code. Para conectar outro, use **Adicionar**. Um som avisa quando algo chega, no PC e no app; no celular, ele segue o volume das notificações. Em **Configurações** ficam o idioma, o tema, a cor, a pasta, o som e o cartão: canto da tela, tempo, tamanho, cantos, contorno e fundo, que pode ser liso, de vidro ou Liquid Glass (Windows 11).
 
 ### App de Android (opcional)
 
@@ -48,6 +50,7 @@ O que o LanDrop faz:
 - **Só envia quem você deixou.** Quem leu o QR code, que leva uma chave sorteada de 128 bits, ou quem você aceitou na busca. No app, cada celular tem a própria chave. "Trocar código" desconecta todos.
 - **A busca não confia na rede.** O número das duas telas sai do certificado do PC e de sorteios dos dois lados. Se alguém tentar se passar pelo PC, os números saem diferentes: por isso, confira antes de confirmar. Qualquer um na rede pode ver o nome do PC na busca; dá para desligar isso nos Ajustes.
 - **Só sai do PC o que você escolheu**, e só para o celular escolhido. Pela rede não dá para listar, ler nem apagar outros arquivos.
+- **A lista de recentes fica só no PC**, com o nome, o lugar e o aparelho de cada arquivo. Dá para limpá-la, e isso não apaga os arquivos.
 - **Nomes de arquivo são limpos** antes de gravar: ninguém escreve fora da pasta escolhida nem por cima do que já existe.
 - **O app de Android pede uma única permissão**, a de rede, e só lê o que você compartilhar com ele. Ele só se conecta a endereços de rede local e pergunta antes. Para achar os PCs, bate na porta do LanDrop nos aparelhos da sua rede.
 
@@ -69,11 +72,26 @@ dotnet build -c Release
 **Android**, com um JDK (`JAVA_HOME`) e o SDK do Android em `%USERPROFILE%\Android\Sdk` (`platforms;android-36` e `build-tools;36.1.0`). Sem Gradle e sem bibliotecas:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File android\compilar.ps1
-dotnet build -c Release
+cd android
+$bt = "$env:USERPROFILE\Android\Sdk\build-tools\36.1.0"; $jar = "$env:USERPROFILE\Android\Sdk\platforms\android-36\android.jar"; $jdk = "$env:JAVA_HOME\bin"
+mkdir obj\gen, obj\classes, obj\dex, obj\assets
+copy ..\idiomas\textos.txt obj\assets
+& "$bt\aapt2.exe" compile --dir res -o obj\res.zip
+& "$bt\aapt2.exe" link -o obj\base.apk -I $jar --manifest AndroidManifest.xml --java obj\gen -A obj\assets --min-sdk-version 29 --target-sdk-version 36 --version-code 400 --version-name 0.4.0 obj\res.zip
+& "$jdk\javac.exe" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar;$bt\core-lambda-stubs.jar" -d obj\classes (dir src, obj\gen -Recurse -Filter *.java).FullName
+& "$jdk\java.exe" -cp "$bt\lib\d8.jar" com.android.tools.r8.D8 --release --min-api 29 --lib $jar --output obj\dex (dir obj\classes -Recurse -Filter *.class).FullName
+& "$jdk\jar.exe" --update --no-manifest --file obj\base.apk -C obj\dex classes.dex
+& "$bt\zipalign.exe" -f 4 obj\base.apk obj\pronto.apk
+& "$jdk\java.exe" -jar "$bt\lib\apksigner.jar" sign --ks landrop-dev.keystore --ks-pass pass:landrop-dev --out landrop.apk obj\pronto.apk
 ```
 
-O primeiro comando gera `android\landrop.apk`; o segundo o põe ao lado do `LanDrop.exe`, e a página passa a oferecê-lo. O APK é assinado com uma chave criada no seu PC, que fica fora do repositório. Guarde uma cópia: sem ela, é preciso desinstalar o app para atualizar. Para publicar, `publicar.ps1` usa também `atualizacoes.pem`, a chave que assina as atualizações do PC.
+O `--version-code` acompanha a versão do `LanDrop.csproj`: 0.4.0 vira 400. Na primeira vez, crie antes a chave que assina o app:
+
+```powershell
+& "$env:JAVA_HOME\bin\keytool.exe" -genkeypair -keystore landrop-dev.keystore -storepass landrop-dev -alias landrop -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=LanDrop dev'
+```
+
+Ela fica fora do repositório. Guarde uma cópia: sem ela, é preciso desinstalar o app para atualizar. Com o `android\landrop.apk` pronto, `dotnet build -c Release` o põe ao lado do `LanDrop.exe`, e a página passa a oferecê-lo.
 
 ## Testar
 
@@ -81,6 +99,8 @@ O primeiro comando gera `android\landrop.apk`; o segundo o põe ao lado do `LanD
 dotnet run --project testes
 bin\Release\LanDrop.exe --teste C:\alguma\pasta
 ```
+
+Os testes também acusam texto sem tradução: escreva em português no código, com `Tr("…")` (`tr("…")` na página e no app), e acrescente a linha em `idiomas/textos.txt`.
 
 `--teste` atende só neste PC, na porta 47801, e guarda tudo na pasta indicada. Só nesse modo existem os endereços `/teste/...`, que mudam ajustes e fotografam as janelas (`Snapshots.cs`).
 
@@ -91,9 +111,11 @@ bin\Release\LanDrop.exe --teste C:\alguma\pasta
 | `Program.cs`, `Tray.cs` | Início, instância única e ícone perto do relógio |
 | `Server.cs`, `Inbox.cs` | Servidor local, chave de acesso e gravação |
 | `Identity.cs`, `Beacon.cs` | Certificado do PC e resposta ao celular que o procura |
-| `Updater.cs`, `publicar.ps1` | Atualização e publicação |
+| `Updater.cs` | Atualização |
 | `instalador/` | Instalador e desinstalador |
 | `Card.cs` | Cartão de chegada |
+| `HomeWindow.cs`, `Recent.cs` | Tela do clique no ícone e arquivos recentes |
+| `idiomas/` | Traduções do PC, do instalador, da página e do app |
 | `PairWindow.cs`, `Qr.cs` | Janela de conexão e QR code |
 | `Meeting.cs`, `AskWindow.cs`, `Devices.cs` | Conexão pela busca e celulares conhecidos |
 | `Outbox.cs`, `SendWindow.cs` | Envio do PC para o celular |

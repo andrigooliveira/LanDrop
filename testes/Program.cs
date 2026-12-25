@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -75,6 +76,57 @@ using (var key = ECDsa.Create(ECCurve.NamedCurves.nistP256))
     m.Decide(c, false);
     Must("recusado", await m.Wait(c.Id, brief, default) == (false, null));
     Must("pausa depois da recusa", m.Begin("D", "celular", Meeting.Commit(mine)) is null);
+}
+// Os recentes.
+{
+    void Must(string what, bool ok) { if (!ok) { bad++; Console.WriteLine("ERRO recentes: " + what); } }
+    var dir = Directory.CreateTempSubdirectory("landrop").FullName;
+    var r = new Recent(dir);
+    for (var i = 0; i < Recent.Most + 5; i++) r.Add($@"C:\x\{i}.txt", i, "A", false);
+    r.Add(@"C:\x\s.txt", 1, "A", true);
+    Must("guarda so os ultimos", r.List(false).Count == Recent.Most && r.List(false)[0].Size == Recent.Most + 4 && r.List(true).Count == 1);
+    r.Add(@"C:\X\20.txt", 7, "A", false);
+    Must("repetido sobe sem duplicar", r.List(false).Count == Recent.Most && r.List(false)[0].Size == 7);
+    Must("volta do disco", new Recent(dir).List(false).SequenceEqual(r.List(false)));
+    r.Clear(false);
+    Must("limpar so um lado", r.List(false).Count == 0 && new Recent(dir).List(true).Count == 1);
+    foreach (var junk in new[] { "{", "null", "[null,{}]", "5" }) { File.WriteAllText(Path.Combine(dir, "recentes.json"), junk); Must("estragado " + junk, new Recent(dir).List(false).Count == 0); }
+    Directory.Delete(dir, true);
+}
+// As traducoes: todo texto do codigo tem as suas, e nenhuma sobra.
+{
+    void Must(string what, bool ok) { if (!ok) { bad++; Console.WriteLine("ERRO idiomas: " + what); } }
+    var root = Path.GetFullPath("..", Path.GetDirectoryName(Here())!);
+    string Source(string file) => File.ReadAllText(Path.Combine(root, file));
+    string[] Files(string folder, string pattern, bool deep = false) => Directory.GetFiles(Path.Combine(root, folder), pattern, deep ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+    var lines = Lang.Lines().ToList();
+    var texts = new Dictionary<string, int>();
+    foreach (var c in lines)
+    {
+        Must("colunas: " + c[0], c.Length == Lang.All.Length && c.All(t => t.Trim() == t && t.Length > 0));
+        string Holes(string t) => string.Join(',', Regex.Matches(t, @"\{\d\}").Select(m => m.Value).Order());
+        Must("espacos: " + c[0], c.All(t => Holes(t) == Holes(c[0])));
+        Must("repetido: " + c[0], texts.TryAdd(c[0], 0));
+    }
+    void Uses(string file, string text) { if (texts.ContainsKey(text)) texts[text]++; else Must($"sem traducao em {Path.GetFileName(file)}: {text}", false); }
+    foreach (var f in Files("", "*.cs").Concat(Files("instalador", "*.cs")).Concat(Files("android/src", "*.java", true)))
+        foreach (Match m in Regex.Matches(File.ReadAllText(f), "\\b[Tt]r\\(\"((?:[^\"\\\\]|\\\\.)*)\"")) Uses(f, m.Groups[1].Value);
+    foreach (var f in Files("", "Settings*.xaml").Concat(Files("instalador", "*.xaml")))
+        foreach (Match m in Regex.Matches(File.ReadAllText(f), "(?:Text|Content|Header|ToolTip|Title|AutomationProperties\\.Name)=\"([^\"{&][^\"]+)\"|TextBlock[^>]*>([^<>]*\\w[^<>]*)<Hyperlink"))
+            if ((m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value).Trim() is var t && t is not ("LanDrop" or "Liquid Glass")) Uses(f, t);
+    var page = Source("celular.html");
+    foreach (Match m in Regex.Matches(page, @"\btr\('([^']*)'")) Uses("celular.html", m.Groups[1].Value);
+    foreach (Match m in Regex.Matches(page[page.IndexOf("<header")..page.IndexOf("<script>")], ">([^<>]*\\w[^<>]*)<|(?:aria-label|placeholder)=\"([^\"]+)\"")) Uses("celular.html", m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value);
+    foreach (var (text, times) in texts) Must("ninguem usa: " + text, times > 0);
+    // Um texto com cara de portugues solto no codigo.
+    foreach (var f in Files("", "*.cs").Concat(Files("android/src", "*.java", true)).Where(f => !f.EndsWith("Snapshots.cs")))
+        foreach (var line in File.ReadLines(f).Where(l => !l.TrimStart().StartsWith('/') && !l.TrimStart().StartsWith('*')))
+            foreach (Match m in Regex.Matches(Regex.Replace(line, "//.*", ""), "(?<![Tt]r\\()\"([^\"]*[À-ú][^\"]*)\"")) Must($"solto em {Path.GetFileName(f)}: {m.Groups[1].Value}", false);
+    Lang.Use("ru");
+    Must("trocar", Lang.Tr("Fechar") == "Закрыть" && Lang.Tr("Abrir {0}", "{0}") == "Открыть {0}" && Lang.Tr("nada disso") == "nada disso");
+    Lang.Use("pt");
+    Must("portugues", Lang.Tr("Fechar") == "Fechar");
+    static string Here([System.Runtime.CompilerServices.CallerFilePath] string at = "") => at;
 }
 Console.WriteLine(bad == 0 ? "tudo ok" : $"{bad} erros");
 return bad;

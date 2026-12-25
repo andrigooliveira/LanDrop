@@ -68,6 +68,7 @@ public static class Installer
             // Atalho e registro na thread da tela: o Explorer exige.
             Places.WriteLinks(folder, desktop, startup);
             Places.Register(folder, Version);
+            Lang.Save(); // o app abre na lingua escolhida aqui
             Step(1, Tr("Pronto"));
         });
     }
@@ -87,7 +88,8 @@ public static class Installer
     static void Copy(string folder, Action<double> progress)
     {
         // Tudo sai do pacote antes de o app antigo ser tocado.
-        var staging = Path.Combine(folder, $".instalando-{Guid.NewGuid():N}");
+        var staging = Path.Combine(folder, StagingPrefix + Guid.NewGuid().ToString("N"));
+        var files = new List<string>(); // so o que veio no pacote: o antivirus pode por arquivos dele ali enquanto examina
         try
         {
             using (var zip = new ZipArchive(OpenPackage() ?? throw new SetupException(Tr("Este arquivo não traz o LanDrop dentro.")), ZipArchiveMode.Read))
@@ -97,6 +99,7 @@ public static class Installer
                 foreach (var entry in zip.Entries.Where(e => e.Name != ""))
                 {
                     var file = Inside(staging, entry.FullName) ?? throw new SetupException(Tr("O pacote está estragado. Baixe o instalador de novo."));
+                    files.Add(file);
                     Directory.CreateDirectory(Path.GetDirectoryName(file));
                     using var from = entry.Open();
                     using var to = File.Create(file);
@@ -108,16 +111,39 @@ public static class Installer
                     }
                 }
             }
-            foreach (var file in Directory.GetFiles(staging, "*", System.IO.SearchOption.AllDirectories))
+            foreach (var file in files)
             {
                 var target = Path.Combine(folder, file.Substring(staging.Length + 1));
                 Directory.CreateDirectory(Path.GetDirectoryName(target));
-                if (File.Exists(target)) File.Delete(target);
-                File.Move(file, target);
+                Patiently(() =>
+                {
+                    if (File.Exists(target)) File.Delete(target);
+                    File.Move(file, target);
+                });
             }
             progress(1);
         }
-        finally { if (Directory.Exists(staging)) Directory.Delete(staging, true); }
+        finally { Sweep(folder, StagingPrefix); }
+    }
+
+    /// <summary>Um arquivo novo pode ficar preso por instantes, enquanto o antivirus o examina.</summary>
+    static void Patiently(Action work)
+    {
+        for (var i = 0; ; i++)
+        {
+            try { work(); return; }
+            catch (Exception e) when (i < 20 && (e is IOException || e is UnauthorizedAccessException)) { Thread.Sleep(250); }
+        }
+    }
+
+    /// <summary>Apaga pastas provisorias. O que ainda estiver em uso fica para a proxima vez: nao vale falhar por isso.</summary>
+    static void Sweep(string folder, string prefix)
+    {
+        foreach (var left in Directory.GetDirectories(folder, prefix + "*"))
+        {
+            try { Directory.Delete(left, true); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
     }
 
     /// <summary>O caminho dentro da pasta, ou null se o nome tentar sair dela.</summary>
@@ -182,12 +208,12 @@ public static class Installer
             progress((i + 1.0) / names.Count);
         }
         // Sobras que o atualizador do app deixa ate a proxima abertura.
-        foreach (var prefix in new[] { OldPrefix, NewPrefix })
-            foreach (var left in Directory.GetDirectories(folder, prefix + "*")) Directory.Delete(left, true);
+        foreach (var prefix in new[] { OldPrefix, NewPrefix, StagingPrefix }) Sweep(folder, prefix);
         if (!Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
     }
 
     const string OldPrefix = ".antiga-", NewPrefix = ".nova-"; // iguais aos do Updater.cs
+    const string StagingPrefix = ".instalando-";
 
     static async Task Friendly(Func<Task> work)
     {

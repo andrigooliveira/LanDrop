@@ -88,7 +88,7 @@ public static class Updater
     {
         string Text(string name) => json.GetProperty(name).GetString() ?? "";
         var (version, hash) = (Text("versao"), Text("sha256"));
-        if (!Version.TryParse(version, out var v) || !Signed(PublicKey, version, hash, Text("assinatura"))) throw new InvalidDataException("A atualização publicada não tem a assinatura certa.");
+        if (!Version.TryParse(version, out var v) || !Signed(PublicKey, version, hash, Text("assinatura"))) throw new InvalidDataException(Tr("A atualização publicada não tem a assinatura certa."));
         v = Short(v);
         return new(v, Text("notas"), new($"{_source}download/v{v}/LanDrop.zip"), hash);
     }
@@ -116,12 +116,14 @@ public static class Updater
             await Task.Run(() =>
             {
                 if (!Convert.ToHexString(SHA256.HashData(zip)).Equals(release.Hash, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("O arquivo baixado não confere com o publicado.");
+                    throw new InvalidDataException(Tr("O arquivo baixado não confere com o publicado."));
                 zip.Position = 0;
                 Directory.CreateDirectory(staging);
-                ZipFile.ExtractToDirectory(zip, staging);
-                if (!File.Exists(Path.Combine(staging, "LanDrop.exe"))) throw new InvalidDataException("O pacote veio incompleto.");
-                Swap(staging);
+                using var package = new ZipArchive(zip);
+                package.ExtractToDirectory(staging);
+                if (!File.Exists(Path.Combine(staging, "LanDrop.exe"))) throw new InvalidDataException(Tr("O pacote veio incompleto."));
+                // So o que veio no pacote: o antivirus pode por arquivos dele ali enquanto examina.
+                Swap(staging, package.Entries.Where(e => e.Name != "").Select(e => e.FullName));
                 TellWindows(release.Version);
             });
             return true;
@@ -144,7 +146,7 @@ public static class Updater
         while (await source.ReadAsync(buffer) is var read and > 0)
         {
             file.Write(buffer, 0, read);
-            if (file.Length > MaxSize) throw new InvalidDataException("O arquivo é grande demais.");
+            if (file.Length > MaxSize) throw new InvalidDataException(Tr("O arquivo é grande demais."));
             if (total > 0) progress?.Invoke((double)file.Length / total);
         }
         file.Position = 0;
@@ -152,22 +154,21 @@ public static class Updater
     }
 
     /// <summary>O Windows nao deixa apagar um programa aberto, mas deixa mudar de lugar. Se algo falhar, volta tudo.</summary>
-    static void Swap(string staging)
+    static void Swap(string staging, IEnumerable<string> names)
     {
         var old = Path.Combine(Folder, OldPrefix + DateTime.Now.Ticks);
         var done = new Stack<(string Target, string? Saved)>();
         try
         {
-            foreach (var file in Directory.GetFiles(staging, "*", SearchOption.AllDirectories))
+            foreach (var name in names)
             {
-                var name = Path.GetRelativePath(staging, file);
-                string target = Path.Combine(Folder, name), saved = Path.Combine(old, name);
+                string file = Path.Combine(staging, name), target = Path.Combine(Folder, name), saved = Path.Combine(old, name);
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
                 var existed = File.Exists(target);
-                if (existed) File.Move(target, saved);
+                if (existed) Move(target, saved);
                 done.Push((target, existed ? saved : null));
-                File.Move(file, target);
+                Move(file, target);
             }
         }
         catch
@@ -178,6 +179,16 @@ public static class Updater
                 if (saved is not null) File.Move(saved, target);
             }
             throw;
+        }
+    }
+
+    /// <summary>Um arquivo novo pode ficar preso por instantes, enquanto o antivirus o examina.</summary>
+    static void Move(string from, string to)
+    {
+        for (var i = 0; ; i++)
+        {
+            try { File.Move(from, to); return; }
+            catch (Exception e) when (i < 20 && e is (IOException or UnauthorizedAccessException)) { Thread.Sleep(250); }
         }
     }
 
@@ -207,10 +218,10 @@ public static class Updater
     }
 
     /// <summary>A copia nova espera esta sair, para as duas nao disputarem a porta.</summary>
-    public static void Restart()
+    public static void Restart(params string[] more)
     {
         var start = new ProcessStartInfo(Path.Combine(Folder, "LanDrop.exe")) { UseShellExecute = false };
-        foreach (var a in _args) start.ArgumentList.Add(a);
+        foreach (var a in _args.Concat(more)) start.ArgumentList.Add(a);
         start.ArgumentList.Add("--depois-de");
         start.ArgumentList.Add(Environment.ProcessId.ToString());
         using (Process.Start(start)) { }

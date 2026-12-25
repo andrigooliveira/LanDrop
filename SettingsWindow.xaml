@@ -96,7 +96,7 @@
               <ScrollViewer x:Name="Page" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel Margin="24,18,22,8">
                   <TextBlock Text="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="Segoe UI Variable Display" FontSize="21" FontWeight="SemiBold" Margin="2,0,0,14"/>
-                  <ContentPresenter ContentSource="SelectedContent"/>
+                  <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
                 </StackPanel>
               </ScrollViewer>
             </DockPanel>
@@ -118,6 +118,8 @@
     <TabItem x:Name="GeneralTab" Margin="8,0,5,2" Header="Geral" Tag="{DynamicResource Icon.gear}"><StackPanel>
         <Border Style="{StaticResource Group}"><StackPanel>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.power}"/><TextBlock Style="{StaticResource Label}" Text="Iniciar com o Windows"/><CheckBox x:Name="StartupBox" AutomationProperties.Name="Iniciar com o Windows" Click="OnStartup"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.globe}"/><TextBlock Style="{StaticResource Label}" Text="Idioma"/><Button x:Name="LanguageButton" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Click="OnLanguage"/></DockPanel>
         </StackPanel></Border>
         <TextBlock Style="{StaticResource Heading}" Text="Aparência"/>
         <Border Style="{StaticResource Group}"><StackPanel>
@@ -183,7 +185,7 @@
             <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.restart}"/><TextBlock Style="{StaticResource Label}" Text="Vidro de fábrica"/><Button DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Restaurar" Click="OnResetGlass"/></DockPanel>
           </StackPanel>
         </StackPanel></Border>
-        <TextBlock x:Name="GlassNote" Style="{StaticResource Note}" Text="Vale para o cartão e a janela do QR code. Cada mudança mostra uma amostra no canto escolhido."/>
+        <TextBlock x:Name="GlassNote" Style="{StaticResource Note}" Text="Vale para o cartão e as outras janelas do LanDrop. Cada mudança mostra uma amostra no canto escolhido."/>
         <Button HorizontalAlignment="Left" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Mostrar amostra" Click="OnSample"/>
     </StackPanel></TabItem>
     <TabItem x:Name="PhoneTab" Margin="8,0,5,2" Header="Celular" Tag="{DynamicResource Icon.wifi}"><StackPanel>
@@ -202,7 +204,7 @@
         <TextBlock Style="{StaticResource Note}" Text="Aparecem aqui os que usam o app. Remover um não afeta os outros."/>
         <TextBlock Style="{StaticResource Heading}" Text="App de Android (opcional)"/>
         <Border Style="{StaticResource Group}"><StackPanel>
-          <TextBlock Margin="0,11" TextWrapping="Wrap" LineHeight="19" Text="Sem o app, tudo funciona pela página do QR code. Com ele, o LanDrop também aparece no botão Compartilhar do celular: na página, toque em Instalar app. Depois, no app, toque em Procurar PCs."/>
+          <TextBlock Margin="0,11" TextWrapping="Wrap" LineHeight="19" Text="Sem o app, você envia do celular pela página do QR code. Com ele, o LanDrop também aparece no botão Compartilhar: na página, toque em Instalar app. Depois, no app, toque em Procurar PCs."/>
         </StackPanel></Border>
     </StackPanel></TabItem>
   </TabControl>

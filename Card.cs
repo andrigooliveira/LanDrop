@@ -50,10 +50,10 @@ public sealed class Card : Window, IArrivals
         _glyph.SetResourceReference(TextBlock.ForegroundProperty, "Fg");
         _ring.SetResourceReference(Shape.StrokeProperty, "Accent");
 
-        _action = Ui.Button("Ver na pasta", "Ver na pasta", () =>
+        _action = Ui.Button(Tr("Ver na pasta"), Tr("Ver na pasta"), () =>
         {
             if (_link is { } l) Shell.Open(l);
-            else if (_text is { } t) { if (!Copy(t)) { _note.Text = "Outro programa está usando a área de transferência"; return; } }
+            else if (_text is { } t) { if (!Copy(t)) { _note.Text = Tr("Outro programa está usando a área de transferência"); return; } }
             else if (_files.LastOrDefault() is { } f && File.Exists(f)) Shell.Reveal(f);
             else Shell.Open(inbox.Folder);
             Leave();
@@ -61,7 +61,7 @@ public sealed class Card : Window, IArrivals
         _action.HorizontalAlignment = HorizontalAlignment.Left;
         _action.Margin = new(0, 7, 0, 0);
         var words = new StackPanel { Width = 190, Margin = new(12, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, Children = { _title, _note, _action } };
-        var close = Ui.Button("\uE8BB", "Fechar", Leave, round: true);
+        var close = Ui.Button("\uE8BB", Tr("Fechar"), Leave, round: true);
         close.VerticalAlignment = VerticalAlignment.Top;
         var row = new StackPanel { Orientation = Orientation.Horizontal, Background = Brushes.Transparent, Children = { new Grid { Width = Side, Height = Side, Children = { _ring, _pic } }, words, close } };
         (_back, _glass, _frame) = Ui.Surface(this, row, 12);
@@ -120,7 +120,7 @@ public sealed class Card : Window, IArrivals
         if (IsVisible && !_leaving && !_sample) return;
         Come();
         _sample = true;
-        Face("\uEB9F", "foto.jpg", "É assim que ele aparece");
+        Face("\uEB9F", Tr("foto.jpg"), Tr("É assim que ele aparece"));
         Turn(1);
         Rest();
     }
@@ -135,7 +135,7 @@ public sealed class Card : Window, IArrivals
             Come();
             _running++;
             _link = _text = null;
-            Face("\uE896", name, "Recebendo…");
+            Face("\uE896", name, Tr("Recebendo…"));
             Turn(0);
         });
         return new Arrival(this, name, size);
@@ -146,10 +146,10 @@ public sealed class Card : Window, IArrivals
         Come();
         _link = Uri.TryCreate(text, UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttp || u.Scheme == Uri.UriSchemeHttps) ? u.AbsoluteUri : null;
         _text = text;
-        var note = !Settings.Current.CopyText ? "Chegou do celular" : !_clipboard || Copy(text) ? "Copiado. É só colar" : "Não deu para copiar. Tente pelo botão";
+        var note = !Settings.Current.CopyText ? Tr("Chegou do celular") : !_clipboard || Copy(text) ? Tr("Copiado. É só colar") : Tr("Não deu para copiar. Tente pelo botão");
         Face(_link is null ? "\uE8C8" : "\uE71B", text.ReplaceLineEndings(" "), note);
         Chime();
-        _action.Content = _link is null ? "Copiar" : "Abrir link";
+        _action.Content = _link is null ? Tr("Copiar") : Tr("Abrir link");
         _action.Visibility = Visibility.Visible;
         if (_running == 0) { Turn(1); Rest(); }
     });
@@ -168,7 +168,7 @@ public sealed class Card : Window, IArrivals
                 card._files.Add(path);
                 card._bytes += size;
                 var n = card._files.Count;
-                card.Face("\uE8A5", n == 1 ? System.IO.Path.GetFileName(path) : $"{n} arquivos", $"{Size(card._bytes)} · {(card.Openable is null ? "arraste para onde quiser" : "clique ou arraste")}", thumb);
+                card.Face("\uE8A5", n == 1 ? System.IO.Path.GetFileName(path) : Tr("{0} arquivos", n), $"{Size(card._bytes)} · {(card.Openable is null ? Tr("arraste para onde quiser") : Tr("clique ou arraste"))}", thumb);
                 card.Cursor = card.Openable is null ? null : Cursors.Hand;
                 card.Turn(1);
                 if (card._running == 0) Chime();
@@ -179,7 +179,7 @@ public sealed class Card : Window, IArrivals
         public void Failed() => card.Dispatcher.BeginInvoke(() =>
         {
             card._running--;
-            card.Face("\uE783", name, "O envio foi interrompido");
+            card.Face("\uE783", name, Tr("O envio foi interrompido"));
             card.Turn(0);
             card.Rest();
         });
@@ -192,11 +192,19 @@ public sealed class Card : Window, IArrivals
         if (image is null) _pic.SetResourceReference(Border.BackgroundProperty, "CardBrush");
         else _pic.Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill };
         (_title.Text, _note.Text) = (title, note);
-        _action.Content = "Ver na pasta";
+        _action.Content = Tr("Ver na pasta");
         _action.Visibility = _files.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    static void Chime() { if (Settings.Current.Sound) System.Media.SystemSounds.Asterisk.Play(); }
+    static System.Media.SoundPlayer? _chime;
+
+    static void Chime()
+    {
+        if (!Settings.Current.Sound) return;
+        // Sem aparelho de som, o cartao aparece do mesmo jeito.
+        try { (_chime ??= new(typeof(Card).Assembly.GetManifestResourceStream("chegou.wav")!)).Play(); }
+        catch (InvalidOperationException) { }
+    }
 
     void Turn(double part)
     {
@@ -212,7 +220,7 @@ public sealed class Card : Window, IArrivals
         catch (COMException) { return false; } // outro programa esta com a area de transferencia
     }
 
-    static string Size(long b) => b < 1 << 20 ? $"{Math.Max(1, b >> 10)} KB" : b < 1 << 30 ? $"{b / 1048576.0:0.#} MB" : $"{b / 1073741824.0:0.##} GB";
+    internal static string Size(long b) => b < 1 << 20 ? $"{Math.Max(1, b >> 10)} KB" : b < 1 << 30 ? $"{b / 1048576.0:0.#} MB" : $"{b / 1073741824.0:0.##} GB";
 
     void Drag(MouseEventArgs e)
     {
