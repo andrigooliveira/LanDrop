@@ -17,7 +17,6 @@ public final class MainActivity extends Activity {
     private TextView title, note, place;
     private LinearLayout group;
     private Button update;
-    private boolean asked; // foi as configuracoes liberar a instalacao
     private volatile boolean checking;
 
     @Override protected void onCreate(Bundle state) {
@@ -48,9 +47,11 @@ public final class MainActivity extends Activity {
         scroll.setBackground(Look.glow(this));
         scroll.setClipToPadding(false);
         scroll.addView(page);
-        int side = Look.dp(this, 18), top = Look.dp(this, 48);
+        // A margem e fixa: antes do Android 15 o aviso abaixo pode nao vir, porque o sistema ja afastou a tela das barras.
+        int side = Look.dp(this, 18);
+        page.setPadding(side, Look.dp(this, 48), side, side);
         scroll.setOnApplyWindowInsetsListener((v, i) -> {
-            v.setPadding(side + i.getSystemWindowInsetLeft(), top + i.getSystemWindowInsetTop(), side + i.getSystemWindowInsetRight(), side + i.getSystemWindowInsetBottom());
+            v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
             return i;
         });
         setContentView(scroll);
@@ -63,7 +64,6 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (asked) { asked = false; if (AppUpdate.allowed(this)) { update(); return; } }
         look();
     }
 
@@ -75,8 +75,7 @@ public final class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 pc.reach(this);
-                runOnUiThread(() -> { refresh(); Look.shown(update, AppUpdate.ready(this, pc)); });
-                if (AppUpdate.ready(this, pc) && AppUpdate.silent(this)) AppUpdate.run(getApplicationContext(), pc);
+                runOnUiThread(() -> { refresh(); Look.shown(update, pc.newer(this)); });
             } catch (Pc.Refused e) { say("O código mudou. Leia o QR code do PC de novo."); }
             catch (IOException e) { say("Não achei o PC agora. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."); }
             finally { checking = false; }
@@ -85,19 +84,12 @@ public final class MainActivity extends Activity {
 
     private void say(String text) { runOnUiThread(() -> note.setText(text)); }
 
+    /** O navegador baixa o app novo do PC e o Android instala: assim o LanDrop nao precisa de permissao para instalar nada. */
     private void update() {
         Pc pc = Pc.saved(this);
         if (pc == null) return;
-        if (!AppUpdate.allowed(this)) {
-            asked = true;
-            android.widget.Toast.makeText(this, "Permita que o LanDrop instale apps e volte", android.widget.Toast.LENGTH_LONG).show();
-            startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + getPackageName())));
-            return;
-        }
-        new Thread(() -> {
-            try { pc.reach(this); AppUpdate.run(getApplicationContext(), pc); }
-            catch (IOException e) { say("Não deu para atualizar o app. Tente de novo."); }
-        }).start();
+        try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("http://" + pc.place + "/landrop.apk"))); }
+        catch (android.content.ActivityNotFoundException e) { note.setText("Não achei um navegador para baixar a versão nova."); }
     }
 
     private String version() {
@@ -137,7 +129,7 @@ public final class MainActivity extends Activity {
             catch (IOException e) { error = "Não achei o PC. Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi."; }
             String problem = error;
             runOnUiThread(() -> {
-                if (problem == null) { pc.save(this); refresh(); Look.shown(update, AppUpdate.ready(this, pc)); } else note.setText(problem);
+                if (problem == null) { pc.save(this); refresh(); Look.shown(update, pc.newer(this)); } else note.setText(problem);
             });
         }).start();
     }

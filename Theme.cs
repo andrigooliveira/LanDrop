@@ -33,12 +33,14 @@ public static class Theme
         Icons.Register(app.Resources);
         Paint(app);
         app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/LanDrop;component/Theme.xaml") });
-        Settings.Changed += name => { if (name is nameof(Settings.Theme) or nameof(Settings.Accent)) Paint(app); };
+        Settings.Changed += name => { if (name is nameof(Settings.Theme) or nameof(Settings.Accent) or nameof(Settings.Outline) or nameof(Settings.Backdrop)) Paint(app); };
         SystemEvents.UserPreferenceChanged += (_, e) =>
         {
             if (e.Category == UserPreferenceCategory.General) app.Dispatcher.BeginInvoke(() => Paint(app));
         };
     }
+
+    public static void Refresh() => Paint(Application.Current);
 
     static void Paint(Application app)
     {
@@ -50,12 +52,15 @@ public static class Theme
         };
         foreach (var (key, dark, light) in Colors) Put(key, IsLight ? light : dark);
         Put("Accent", Settings.Current.Accent);
+        Put("PaneDim", !IsLight ? "#A0FFFFFF" : GlassPane.Active ? "#D41D1D1F" : "#A61D1D1F"); // o vidro claro pede texto mais forte
         Put("SliderFill", IsLight ? Settings.Current.Accent : "#FFFFFFFF");
         Changed?.Invoke();
 
         void Put(string key, string color)
         {
             var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
+            // Sem contorno, some; com Liquid Glass quase some, porque ele ja tem a propria borda.
+            if (key == "PanelRim") brush.Opacity = !Settings.Current.Outline ? 0 : GlassPane.Liquid ? 0.35 : 1;
             brush.Freeze();
             app.Resources[key] = brush;
         }

@@ -152,10 +152,38 @@
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.size}"/><TextBlock Style="{StaticResource Label}" Text="Tamanho"/><TextBlock Style="{StaticResource Value}" Text="{Binding Scale, StringFormat={}{0:P0}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0.8" Maximum="1.5" TickFrequency="0.05" IsSnapToTickEnabled="True" AutomationProperties.Name="Tamanho" Value="{Binding Scale}"/></DockPanel>
           <Rectangle Style="{StaticResource RowLine}"/>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.corners}"/><TextBlock Style="{StaticResource Label}" Text="Cantos"/><TextBlock Style="{StaticResource Value}" Text="{Binding Rounding, StringFormat={}{0:0 'px'}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="4" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Cantos" Value="{Binding Rounding}"/></DockPanel>
+          <StackPanel x:Name="OpacityRows">
           <Rectangle Style="{StaticResource RowLine}"/>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.layers}"/><TextBlock Style="{StaticResource Label}" Text="Opacidade"/><TextBlock Style="{StaticResource Value}" Text="{Binding Opacity, StringFormat={}{0:P0}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0.6" Maximum="1" TickFrequency="0.01" IsSnapToTickEnabled="True" AutomationProperties.Name="Opacidade" Value="{Binding Opacity}"/></DockPanel>
+          </StackPanel>
         </StackPanel></Border>
-        <TextBlock Style="{StaticResource Note}" Text="Cada mudança mostra uma amostra no canto escolhido."/>
+        <TextBlock Style="{StaticResource Heading}" Text="Fundo e contorno"/>
+        <Border Style="{StaticResource Group}"><StackPanel>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.dock}"/><TextBlock Style="{StaticResource Label}" Text="Fundo"/><Border x:Name="BackdropBox" Style="{StaticResource SegmentTrack}"><StackPanel Orientation="Horizontal"><RadioButton Content="Liso" IsChecked="{Binding Backdrop, Converter={StaticResource Option}, ConverterParameter=Solid}"/><RadioButton Content="Vidro" IsChecked="{Binding Backdrop, Converter={StaticResource Option}, ConverterParameter=Blur}"/><RadioButton Content="Liquid Glass" IsChecked="{Binding Backdrop, Converter={StaticResource Option}, ConverterParameter=Liquid}"/></StackPanel></Border></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.outline}"/><TextBlock Style="{StaticResource Label}" Text="Contorno"/><CheckBox AutomationProperties.Name="Contorno" IsChecked="{Binding Outline}"/></DockPanel>
+          <StackPanel x:Name="GlassRows">
+          <Rectangle Style="{StaticResource RowLine}"/>
+            <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.palette}"/><TextBlock Style="{StaticResource Label}" Text="Cor por cima"/><TextBlock Style="{StaticResource Value}" Text="{Binding GlassTint, StringFormat={}{0:P0}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0" Maximum="0.9" TickFrequency="0.01" IsSnapToTickEnabled="True" AutomationProperties.Name="Cor por cima" Value="{Binding GlassTint}"/></DockPanel>
+            <StackPanel x:Name="FrostRows">
+          <Rectangle Style="{StaticResource RowLine}"/>
+              <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.sun}"/><TextBlock Style="{StaticResource Label}" Text="Desfoque"/><TextBlock Style="{StaticResource Value}" Text="{Binding Frost, StringFormat={}{0:0 'px'}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="4" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Desfoque" Value="{Binding Frost}"/></DockPanel>
+            </StackPanel>
+            <StackPanel x:Name="LiquidRows">
+          <Rectangle Style="{StaticResource RowLine}"/>
+              <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.sun}"/><TextBlock Style="{StaticResource Label}" Text="Desfoque"/><TextBlock Style="{StaticResource Value}" Text="{Binding GlassBlur, StringFormat={}{0:0 'px'}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Desfoque" Value="{Binding GlassBlur}"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+              <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.size}"/><TextBlock Style="{StaticResource Label}" Text="Refração"/><TextBlock Style="{StaticResource Value}" Text="{Binding GlassDepth, StringFormat={}{0:0}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0" Maximum="160" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.Name="Refração" Value="{Binding GlassDepth}"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+              <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.thickness}"/><TextBlock Style="{StaticResource Label}" Text="Largura da borda"/><TextBlock Style="{StaticResource Value}" Text="{Binding GlassBezel, StringFormat={}{0:0 'px'}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="4" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Largura da borda" Value="{Binding GlassBezel}"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+              <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.contrast}"/><TextBlock Style="{StaticResource Label}" Text="Separação de cores"/><TextBlock Style="{StaticResource Value}" Text="{Binding GlassDispersion, StringFormat={}{0:P0}}"/><Slider DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" Minimum="0" Maximum="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True" AutomationProperties.Name="Separação de cores" Value="{Binding GlassDispersion}"/></DockPanel>
+            </StackPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+            <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.restart}"/><TextBlock Style="{StaticResource Label}" Text="Vidro de fábrica"/><Button DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Restaurar" Click="OnResetGlass"/></DockPanel>
+          </StackPanel>
+        </StackPanel></Border>
+        <TextBlock x:Name="GlassNote" Style="{StaticResource Note}" Text="Vale para o cartão e a janela do QR code. Cada mudança mostra uma amostra no canto escolhido."/>
         <Button HorizontalAlignment="Left" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Mostrar amostra" Click="OnSample"/>
     </StackPanel></TabItem>
     <TabItem x:Name="PhoneTab" Margin="8,0,5,2" Header="Celular" Tag="{DynamicResource Icon.wifi}"><StackPanel>

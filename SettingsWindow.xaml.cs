@@ -25,6 +25,12 @@ public partial class SettingsWindow : Window
         MaxHeight = SystemParameters.WorkArea.Height;
         ShowUpdate();
         ShowFolder();
+        ShowGlass();
+        if (!GlassPane.Supported)
+        {
+            BackdropBox.IsEnabled = false;
+            GlassNote.Text = "Vidro e Liquid Glass precisam do Windows 11.";
+        }
         PlaceText.Text = server.Place;
         using (var run = Registry.CurrentUser.OpenSubKey(RunKey)) StartupBox.IsChecked = run?.GetValue("LanDrop") is not null;
         SourceInitialized += (_, _) => PaintTitleBar();
@@ -36,11 +42,24 @@ public partial class SettingsWindow : Window
     /// <summary>Quem mexe no cartao ve o cartao.</summary>
     void Preview(string name)
     {
-        if (name is nameof(Settings.Corner) or nameof(Settings.Scale) or nameof(Settings.Rounding) or nameof(Settings.Opacity)) _card.Sample();
+        if (name == nameof(Settings.Backdrop)) ShowGlass();
+        if (name is nameof(Settings.Outline) or nameof(Settings.Backdrop) or nameof(Settings.GlassTint) or nameof(Settings.Frost) or nameof(Settings.GlassBlur) or nameof(Settings.GlassDepth)
+            or nameof(Settings.GlassBezel) or nameof(Settings.GlassDispersion) or nameof(Settings.Corner) or nameof(Settings.Scale) or nameof(Settings.Rounding) or nameof(Settings.Opacity)) _card.Sample();
     }
 
     void ShowFolder() => FolderText.ToolTip = FolderText.Text = _inbox.Folder;
 
+    /// <summary>So os controles que valem para o fundo escolhido.</summary>
+    void ShowGlass()
+    {
+        static Visibility On(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
+        GlassRows.Visibility = On(GlassPane.Active);
+        LiquidRows.Visibility = On(GlassPane.Liquid);
+        FrostRows.Visibility = On(!GlassPane.Liquid);
+        OpacityRows.Visibility = On(!GlassPane.Active);
+    }
+
+    void OnResetGlass(object s, RoutedEventArgs e) => Settings.Current.ResetGlass();
     void OnSample(object s, RoutedEventArgs e) => _card.Sample();
     void OnPair(object s, RoutedEventArgs e) => _pair();
 

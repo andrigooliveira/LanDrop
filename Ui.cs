@@ -10,7 +10,7 @@ static class Ui
     public static readonly Thickness Halo = new(28, 22, 28, 34); // espaco da sombra
 
     /// <summary>Janela sem moldura, com sombra e cantos do MacBar. A sombra fica em uma camada separada para nao borrar o texto.</summary>
-    public static (Border Back, Border Frame) Surface(Window w, FrameworkElement content, double padding)
+    public static (Border Back, GlassPane Glass, Border Frame) Surface(Window w, FrameworkElement content, double padding)
     {
         w.WindowStyle = WindowStyle.None;
         w.ResizeMode = ResizeMode.NoResize;
@@ -25,16 +25,17 @@ static class Ui
         back.SetResourceReference(Border.BackgroundProperty, "FlyoutBrush");
         var frame = new Border { CornerRadius = new(18), BorderThickness = new(1), Padding = new(padding), Child = content };
         frame.SetResourceReference(Border.BorderBrushProperty, "PanelRim");
+        var glass = new GlassPane();
         // Dois andares: quem aumenta o de fora nao corta a sombra, que mora na margem do de dentro.
-        w.Content = new Grid { Children = { new Grid { Margin = Halo, Children = { back, frame } } } };
-        return (back, frame);
+        w.Content = new Grid { Children = { new Grid { Margin = Halo, Children = { back, glass, frame } } } };
+        return (back, glass, frame);
     }
 
     public static TextBlock Text(double size = 13, bool dim = false, bool bold = false)
     {
         var t = new TextBlock { FontSize = size, TextTrimming = TextTrimming.CharacterEllipsis };
         if (bold) t.FontWeight = FontWeights.SemiBold;
-        t.SetResourceReference(TextBlock.ForegroundProperty, dim ? "Dim" : "Fg");
+        t.SetResourceReference(TextBlock.ForegroundProperty, dim ? "PaneDim" : "Fg");
         return t;
     }
 

@@ -9,6 +9,8 @@ using System.Windows.Threading;
 namespace LanDrop;
 
 public enum ThemeChoice { Auto, Light, Dark }
+/// <summary>O fundo do cartao e do QR code: cor lisa, vidro com desfoque ou Liquid Glass.</summary>
+public enum Backdrop { Solid, Blur, Liquid }
 public enum ScreenCorner { TopLeft, TopRight, BottomLeft, BottomRight }
 
 /// <summary>Ajustes da pessoa, em %USERPROFILE%\.landrop\settings.json. Cada mudanca vale na hora.</summary>
@@ -25,7 +27,9 @@ public sealed class Settings : INotifyPropertyChanged
     string _accent = "#0A84FF", _folder = "";
     int _seconds = 10;
     double _scale = 1, _rounding = 18, _opacity = 1;
-    bool _copyText = true, _sound, _autoUpdate = true;
+    bool _copyText = true, _sound, _autoUpdate = true, _outline = true;
+    Backdrop _backdrop;
+    double _glassTint = 0.2, _frost = 24, _glassBlur = 6, _glassDepth = 90, _glassBezel = 16, _glassDispersion = 0.02;
     DispatcherTimer? _save;
     bool _loaded;
 
@@ -42,6 +46,25 @@ public sealed class Settings : INotifyPropertyChanged
     public double Scale { get => _scale; set => Set(ref _scale, Math.Clamp(value, 0.8, 1.5)); }
     public double Rounding { get => _rounding; set => Set(ref _rounding, Math.Clamp(value, 4, 30)); }
     public double Opacity { get => _opacity; set => Set(ref _opacity, Math.Clamp(value, 0.6, 1)); }
+
+    public bool Outline { get => _outline; set => Set(ref _outline, value); }
+    public Backdrop Backdrop { get => _backdrop; set => Set(ref _backdrop, value); }
+    public double GlassTint { get => _glassTint; set => Set(ref _glassTint, Math.Clamp(value, 0, 0.9)); }
+    /// <summary>Desfoque do Vidro; o do Liquid Glass e outro, bem menor.</summary>
+    public double Frost { get => _frost; set => Set(ref _frost, Math.Clamp(value, 4, 60)); }
+    public double GlassBlur { get => _glassBlur; set => Set(ref _glassBlur, Math.Clamp(value, 0, 30)); }
+    /// <summary>Quanto o vidro puxa o que esta em volta.</summary>
+    public double GlassDepth { get => _glassDepth; set => Set(ref _glassDepth, Math.Clamp(value, 0, 160)); }
+    public double GlassBezel { get => _glassBezel; set => Set(ref _glassBezel, Math.Clamp(value, 4, 40)); }
+    public double GlassDispersion { get => _glassDispersion; set => Set(ref _glassDispersion, Math.Clamp(value, 0, 0.1)); }
+
+    [JsonIgnore] public double PaneBlur => Backdrop == Backdrop.Liquid ? GlassBlur : Frost;
+
+    public void ResetGlass()
+    {
+        var n = new Settings();
+        (GlassTint, Frost, GlassBlur, GlassDepth, GlassBezel, GlassDispersion) = (n.GlassTint, n.Frost, n.GlassBlur, n.GlassDepth, n.GlassBezel, n.GlassDispersion);
+    }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

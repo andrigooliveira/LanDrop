@@ -58,7 +58,7 @@ public static class Program
         try
         {
             // Fora da thread da tela, para a espera nao travar.
-            Task.Run(() => server.Start(test is null ? null : web => Snapshots.Map(web, app, card, () => window, () => { Adjust(); return settings!; }, () => tray!.Menu))).GetAwaiter().GetResult();
+            Task.Run(() => server.Start(test is null ? null : web => Snapshots.Map(web, app, card, () => { Pair(); return window; }, () => { Adjust(); return settings!; }, () => tray!.Menu))).GetAwaiter().GetResult();
         }
         catch (IOException)
         {

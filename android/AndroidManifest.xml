@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lat.andrigo.landrop">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Para o app instalar a propria versao nova, que vem do PC (AppUpdate.java). -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"/>
     <!-- Em http vai so a pergunta de quem e o PC, sem nada secreto; o resto e TLS (Wire.java). -->
     <application android:label="LanDrop" android:icon="@mipmap/icone" android:theme="@style/Tela"
         android:allowBackup="false" android:usesCleartextTraffic="true">
@@ -29,6 +26,5 @@
                 <data android:mimeType="*/*"/>
             </intent-filter>
         </activity>
-        <receiver android:name=".AppUpdate" android:exported="false"/>
     </application>
 </manifest>

@@ -100,20 +100,10 @@ final class Pc {
 
     private int port() { return Integer.parseInt(place.substring(place.indexOf(':') + 1)); }
 
-    /** Baixa o app que o PC oferece. */
-    void app(java.io.File to) throws IOException {
-        HttpURLConnection c = connect("/landrop.apk");
-        try {
-            check(c);
-            try (InputStream in = c.getInputStream(); OutputStream out = new java.io.FileOutputStream(to)) {
-                byte[] b = new byte[1 << 16];
-                long all = 0;
-                for (int n; (n = in.read(b)) > 0; ) {
-                    if ((all += n) > 50_000_000) throw new IOException("grande demais");
-                    out.write(b, 0, n);
-                }
-            }
-        } finally { c.disconnect(); }
+    /** O PC tem um app mais novo que este? */
+    boolean newer(Context c) {
+        try { return app > c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode(); }
+        catch (android.content.pm.PackageManager.NameNotFoundException e) { return false; }
     }
 
     void text(String text) throws IOException {

@@ -33,6 +33,9 @@ static class Snapshots
             var p = typeof(Settings).GetProperty(name)!;
             p.SetValue(Settings.Current, System.ComponentModel.TypeDescriptor.GetConverter(p.PropertyType).ConvertFromInvariantString(value));
         }));
+        web.MapGet("/teste/clique", () => app.Dispatcher.Invoke(() => card.Openable is { } f ? "abre " + Path.GetFileName(f) : "mostra na pasta"));
+        web.MapGet("/teste/clicar", () => app.Dispatcher.Invoke(card.Click));
+        web.MapGet("/teste/fechar", () => app.Dispatcher.Invoke(card.Leave));
         web.MapGet("/teste/lugar", () => app.Dispatcher.Invoke(() => $"{card.Left:0},{card.Top:0} {card.ActualWidth:0}x{card.ActualHeight:0} area {SystemParameters.WorkArea}"));
     }
 

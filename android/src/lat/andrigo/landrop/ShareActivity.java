@@ -125,8 +125,7 @@ public final class ShareActivity extends Activity {
             if (text != null) pc.text(text);
             for (; next < files.size(); next++) send(files.get(next), next);
             pc.save(this); // a cor pode ter mudado no PC
-            boolean newer = AppUpdate.ready(this, pc), silent = newer && AppUpdate.silent(this);
-            boolean tell = newer && !silent && Pc.tellOnce(this, pc.app);
+            boolean tell = pc.newer(this) && Pc.tellOnce(this, pc.app);
             ui(() -> {
                 title.setText(text != null ? "Copiado no PC" : files.size() == 1 ? "Chegou no PC" : files.size() + " arquivos no PC");
                 Look.shown(bar, false);
@@ -135,7 +134,6 @@ public final class ShareActivity extends Activity {
                 close.setText("Fechar");
                 close.postDelayed(this::finish, tell ? 4000 : 1300);
             });
-            if (silent) update();
         } catch (Pc.Refused e) {
             ui(() -> {
                 if (e.code == 401) stop("O código mudou", "Leia o QR code do PC e toque em Conectar app de novo.", false);
@@ -148,14 +146,6 @@ public final class ShareActivity extends Activity {
         } catch (IOException e) {
             ui(() -> stop("Não achei o PC", "Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.", true));
         }
-    }
-
-    /** Depois do aviso de que chegou, porque trocar o app fecha esta tela. */
-    private void update() {
-        try {
-            Thread.sleep(1200);
-            AppUpdate.run(getApplicationContext(), pc);
-        } catch (InterruptedException | IOException ignored) { } // fica para o proximo envio
     }
 
     private void send(Uri uri, int index) throws IOException {

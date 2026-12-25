@@ -17,6 +17,7 @@ public sealed class Card : Window, IArrivals
 
     readonly bool _clipboard;
     readonly Border _back, _frame;
+    readonly GlassPane _glass;
     readonly Border _pic = new() { Width = Pic, Height = Pic, CornerRadius = new(14) };
     readonly TextBlock _glyph = new() { FontFamily = new("Segoe Fluent Icons"), FontSize = 24, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     readonly Rectangle _ring = new() { Width = Side, Height = Side, RadiusX = 18, RadiusY = 18, StrokeThickness = Ring };
@@ -63,13 +64,18 @@ public sealed class Card : Window, IArrivals
         var close = Ui.Button("\uE8BB", "Fechar", Leave, round: true);
         close.VerticalAlignment = VerticalAlignment.Top;
         var row = new StackPanel { Orientation = Orientation.Horizontal, Background = Brushes.Transparent, Children = { new Grid { Width = Side, Height = Side, Children = { _ring, _pic } }, words, close } };
-        (_back, _frame) = Ui.Surface(this, row, 12);
+        (_back, _glass, _frame) = Ui.Surface(this, row, 12);
         Dress();
         Settings.Changed += _ => Dress();
         ((FrameworkElement)Content).RenderTransform = _slide;
 
         row.MouseLeftButtonDown += (_, e) => _press = e.GetPosition(this);
-        row.MouseLeftButtonUp += (_, _) => _press = null;
+        row.MouseLeftButtonUp += (_, _) =>
+        {
+            var click = _press is not null; // arrastar limpa isto antes
+            _press = null;
+            if (click) Click();
+        };
         row.MouseMove += (_, e) => Drag(e);
         MouseEnter += (_, _) => _leave.Stop();
         MouseLeave += (_, _) => Rest();
@@ -78,12 +84,27 @@ public sealed class Card : Window, IArrivals
         SizeChanged += (_, _) => Corner();
     }
 
+    /// <summary>O arquivo que um clique abre, ou null: so quando veio um, chegou inteiro e o Windows sabe abrir sem executar nada.</summary>
+    public string? Openable => _running == 0 && _link is null && _text is null && _files is [var one] && File.Exists(one) && Shell.CanOpen(one) ? one : null;
+
+    /// <summary>Clicar no cartao: abre o arquivo unico; nos outros casos, mostra na pasta.</summary>
+    internal void Click()
+    {
+        if (_running > 0 || _link is not null || _text is not null || _files.LastOrDefault() is not { } last || !File.Exists(last)) return;
+        if (Openable is { } file)
+            try { Shell.Open(file); Leave(); return; }
+            catch (System.ComponentModel.Win32Exception) { } // o programa nao abriu
+        Shell.Reveal(last);
+        Leave();
+    }
+
     /// <summary>Aplica o que a pessoa escolheu nos Ajustes.</summary>
     void Dress()
     {
         var s = Settings.Current;
         _back.CornerRadius = _frame.CornerRadius = new(s.Rounding);
-        _back.Opacity = s.Opacity;
+        _glass.Corner = s.Rounding;
+        _back.Opacity = GlassPane.Active ? 1 : s.Opacity;
         // O quadro da miniatura acompanha os cantos do cartao.
         _ring.RadiusX = _ring.RadiusY = Math.Clamp(s.Rounding, 6, 24);
         _pic.CornerRadius = new(Math.Max(3, _ring.RadiusX - 5));
@@ -147,7 +168,8 @@ public sealed class Card : Window, IArrivals
                 card._files.Add(path);
                 card._bytes += size;
                 var n = card._files.Count;
-                card.Face("\uE8A5", n == 1 ? System.IO.Path.GetFileName(path) : $"{n} arquivos", $"{Size(card._bytes)} · arraste para onde quiser", thumb);
+                card.Face("\uE8A5", n == 1 ? System.IO.Path.GetFileName(path) : $"{n} arquivos", $"{Size(card._bytes)} · {(card.Openable is null ? "arraste para onde quiser" : "clique ou arraste")}", thumb);
+                card.Cursor = card.Openable is null ? null : Cursors.Hand;
                 card.Turn(1);
                 if (card._running == 0) Chime();
                 card.Rest();
@@ -213,6 +235,7 @@ public sealed class Card : Window, IArrivals
         if (IsVisible && !_leaving) { _sample = false; return; }
         _visit++;
         _leaving = _sample = false;
+        Cursor = null;
         _files.Clear();
         _bytes = 0;
         Show();
@@ -226,7 +249,7 @@ public sealed class Card : Window, IArrivals
         if (_running == 0 && !IsMouseOver && !_dragging && Settings.Current.Seconds > 0) _leave.Start();
     }
 
-    void Leave()
+    internal void Leave()
     {
         _leave.Stop();
         if (!IsVisible || _leaving) return;

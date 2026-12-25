@@ -18,7 +18,7 @@ Prefere o zip? Instale o [.NET 11](https://dotnet.microsoft.com/download/dotnet/
 
 ### Atualizações
 
-O LanDrop procura uma versão nova no GitHub a cada seis horas e se atualiza quando não há envio nem janela aberta. Dá para desligar isso nos Ajustes. O app de Android pega a versão nova no próprio PC, não na internet. Na primeira vez, o Android pede sua permissão; depois, do Android 12 em diante, ele pode atualizar sem perguntar.
+O LanDrop procura uma versão nova no GitHub a cada seis horas e se atualiza quando não há envio nem janela aberta. Dá para desligar isso nos Ajustes. O app de Android avisa quando o PC tem uma versão nova dele: toque em **Atualizar** e o navegador a baixa do próprio PC, não da internet.
 
 ## Usar
 
@@ -26,7 +26,7 @@ O LanDrop procura uma versão nova no GitHub a cada seis horas e se atualiza qua
 2. Aponte a câmera do celular para o QR code. Os dois precisam estar no mesmo Wi-Fi.
 3. Escolha as fotos na página que abrir. Não precisa instalar nada no celular.
 
-Os arquivos ficam em `Downloads\LanDrop`. Link e texto vão direto para a área de transferência. Clique no ícone perto do relógio para ver o QR code de novo; com o botão direito, abra os **Ajustes**: tema, cor, pasta, canto da tela, tempo, tamanho, cantos e opacidade do cartão.
+Os arquivos ficam em `Downloads\LanDrop`. Se chegar um só, clique no cartão para abrir. Link e texto vão direto para a área de transferência. Clique no ícone perto do relógio para ver o QR code de novo; com o botão direito, abra os **Ajustes**: tema, cor, pasta, canto da tela, tempo, tamanho, cantos, contorno e fundo do cartão, que pode ser liso, de vidro ou Liquid Glass (Windows 11).
 
 ### App de Android (opcional)
 
@@ -44,14 +44,14 @@ O que o LanDrop faz:
 - **Só envia quem leu o QR code.** Ele leva uma chave sorteada de 128 bits, e cada envio precisa provar que a tem. "Trocar código" desconecta todos os celulares.
 - **Só recebe.** Pela rede não dá para listar, ler nem apagar arquivos do PC.
 - **Nomes de arquivo são limpos** antes de gravar: ninguém escreve fora da pasta escolhida nem por cima do que já existe.
-- **O app de Android só pede acesso à rede e permissão para instalar a própria atualização.** Ele só lê o que você compartilhar. Ele só se conecta a endereços de rede local e pergunta antes.
+- **O app de Android pede uma única permissão**, a de rede, e só lê o que você compartilhar com ele. Ele só se conecta a endereços de rede local e pergunta antes.
 
 O que ele **não** faz:
 
 - **Não criptografa o que vai pela página do navegador.** Ela é aberta por HTTP comum: quem estiver na mesma rede e souber capturar o tráfego pode ver esses arquivos, copiar o código da página e enviar coisas ao PC, ou alterar a página. Use-a só em redes de confiança e, para o resto, use o app.
 - **Não verifica vírus.** Trate o que chega como qualquer download.
 
-Onde conferir: o servidor e a chave estão em `Server.cs`, a criptografia do app em `Wire.java` e `Identity.cs`, a busca do PC em `Beacon.cs` e `Finder.java`, a atualização em `Updater.cs` e `AppUpdate.java`, a gravação em `Inbox.cs`, a página em `celular.html` e o app em `android/src`.
+Onde conferir: o servidor e a chave estão em `Server.cs`, a criptografia do app em `Wire.java` e `Identity.cs`, a busca do PC em `Beacon.cs` e `Finder.java`, a atualização do PC em `Updater.cs`, a gravação em `Inbox.cs`, a página em `celular.html` e o app em `android/src`.
 
 ## Compilar
 
@@ -92,6 +92,7 @@ bin\Release\LanDrop.exe --teste C:\alguma\pasta
 | `PairWindow.cs`, `Qr.cs` | Janela de conexão e QR code |
 | `Settings.cs`, `SettingsWindow.xaml` | Ajustes, em `%USERPROFILE%\.landrop` |
 | `Theme.cs`, `Theme.xaml`, `Icons.cs`, `Ui.cs` | Visual herdado do MacBar |
+| `Glass*.cs`, `Glass.hlsl`, `Native.cs` | Vidro e Liquid Glass, do MacBar (ver `AVISOS.md`) |
 | `celular.html` | Página aberta no celular |
 | `android/` | App de Android |
 
