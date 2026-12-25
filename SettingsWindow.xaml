@@ -1,6 +1,6 @@
 <Window x:Class="LanDrop.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:LanDrop"
-        Title="Ajustes do LanDrop" Width="760" Height="540" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Title="Ajustes do LanDrop" Width="760" Height="660" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         Background="{DynamicResource Knob}" Foreground="{DynamicResource Fg}" FontFamily="Segoe UI Variable Text" FontSize="13">
   <Window.Resources>
     <local:OptionConverter x:Key="Option"/>
@@ -133,6 +133,12 @@
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.tasks}"/><TextBlock Style="{StaticResource Label}" Text="Copiar textos e links ao chegar"/><CheckBox AutomationProperties.Name="Copiar textos e links ao chegar" IsChecked="{Binding CopyText}"/></DockPanel>
           <Rectangle Style="{StaticResource RowLine}"/>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.volume}"/><TextBlock Style="{StaticResource Label}" Text="Tocar um som"/><CheckBox AutomationProperties.Name="Tocar um som" IsChecked="{Binding Sound}"/></DockPanel>
+        </StackPanel></Border>
+        <TextBlock Style="{StaticResource Heading}" Text="Atualizações"/>
+        <Border Style="{StaticResource Group}"><StackPanel>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.restart}"/><TextBlock Style="{StaticResource Label}" Text="Atualizar sozinho"/><CheckBox AutomationProperties.Name="Atualizar sozinho" IsChecked="{Binding AutoUpdate}"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.info}"/><TextBlock x:Name="VersionText" Style="{StaticResource Label}"/><Button x:Name="UpdateButton" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Procurar" Click="OnUpdate"/></DockPanel>
         </StackPanel></Border>
     </StackPanel></TabItem>
     <TabItem x:Name="CardTab" Margin="8,0,5,2" Header="Cartão" Tag="{DynamicResource Icon.window}"><StackPanel>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "lock" de Icons.cs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="28dp" android:height="28dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M7.5,11V7.5A4.5,4.5 0 0 1 16.5,7.5V11" android:strokeWidth="2.3" android:strokeLineCap="round" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="0" android:startY="3" android:endX="0" android:endY="11" android:startColor="#8F99A6" android:endColor="#4D5662"/></aapt:attr>
+    </path>
+    <path android:pathData="M6.5,10H17.5A2.5,2.5 0 0 1 20,12.5V19.5A2.5,2.5 0 0 1 17.5,22H6.5A2.5,2.5 0 0 1 4,19.5V12.5A2.5,2.5 0 0 1 6.5,10Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="10" android:endX="0" android:endY="22" android:startColor="#FFE680" android:endColor="#F5B301"/></aapt:attr>
+    </path>
+    <path android:pathData="M12,14A1.7,1.7 0 1 1 11.99,14Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="14" android:endX="0" android:endY="17.4" android:startColor="#8F99A6" android:endColor="#4D5662"/></aapt:attr>
+    </path>
+    <path android:pathData="M12,16.5V18.6" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="0" android:startY="16.5" android:endX="0" android:endY="18.6" android:startColor="#8F99A6" android:endColor="#4D5662"/></aapt:attr>
+    </path>
+</vector>

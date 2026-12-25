@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "restart" de Icons.cs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="28dp" android:height="28dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M18.6,8.2A7.7,7.7 0 1 0 19.7,12.6" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="0" android:startY="4.48" android:endX="0" android:endY="19.88" android:startColor="#7BE08A" android:endColor="#1B9A4C"/></aapt:attr>
+    </path>
+    <path android:pathData="M21.3,2.8V10H14.1Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="2.8" android:endX="0" android:endY="10" android:startColor="#7BE08A" android:endColor="#1B9A4C"/></aapt:attr>
+    </path>
+</vector>

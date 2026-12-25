@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,6 +23,7 @@ public partial class SettingsWindow : Window
         InitializeComponent();
         DataContext = Settings.Current;
         MaxHeight = SystemParameters.WorkArea.Height;
+        ShowUpdate();
         ShowFolder();
         PlaceText.Text = server.Place;
         using (var run = Registry.CurrentUser.OpenSubKey(RunKey)) StartupBox.IsChecked = run?.GetValue("LanDrop") is not null;
@@ -41,6 +43,27 @@ public partial class SettingsWindow : Window
 
     void OnSample(object s, RoutedEventArgs e) => _card.Sample();
     void OnPair(object s, RoutedEventArgs e) => _pair();
+
+    void ShowUpdate(string? note = null)
+    {
+        VersionText.Text = $"Versão {Updater.Current}" + (note is null ? "" : " · " + note);
+        UpdateButton.Content = Updater.Available is { } r ? $"Atualizar para {r.Version}" : "Procurar";
+    }
+
+    async void OnUpdate(object s, RoutedEventArgs e)
+    {
+        UpdateButton.IsEnabled = false;
+        try
+        {
+            if (Updater.Available is { } release)
+            {
+                if (await Updater.Install(release, p => VersionText.Text = $"Baixando… {p:P0}")) Updater.Restart();
+            }
+            else ShowUpdate(await Updater.Check() is null ? "é a mais nova" : "há uma nova");
+        }
+        catch (Exception x) when (Updater.IsExpected(x)) { ShowUpdate(x is InvalidDataException ? x.Message : "não deu para atualizar"); }
+        finally { UpdateButton.IsEnabled = true; }
+    }
 
     void OnFolder(object s, RoutedEventArgs e)
     {

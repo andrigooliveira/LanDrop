@@ -6,15 +6,19 @@ Manda fotos, arquivos, links e textos do celular para o Windows, pela rede local
 
 Feito para uso pessoal, em C# e WPF, com o visual do [MacBar](https://github.com/andrigooliveira/MacBar).
 
-**[⬇ Baixar o LanDrop.zip](https://github.com/andrigooliveira/LanDrop/releases/latest/download/LanDrop.zip)** · ou só o [app de Android](https://github.com/andrigooliveira/LanDrop/releases/latest/download/landrop.apk)
+**[⬇ Baixar o instalador](https://github.com/andrigooliveira/LanDrop/releases/latest/download/LanDrop-Instalador.exe)** · ou o [zip](https://github.com/andrigooliveira/LanDrop/releases/latest/download/LanDrop.zip) · ou só o [app de Android](https://github.com/andrigooliveira/LanDrop/releases/latest/download/landrop.apk)
 
 ## Instalar
 
-1. Instale o [.NET 11](https://dotnet.microsoft.com/download/dotnet/11.0) (x64), se ainda não tiver: o **Desktop Runtime** e o **ASP.NET Core Runtime**.
-2. Baixe o `LanDrop.zip` e extraia em uma pasta sua, como `%USERPROFILE%\LanDrop`.
-3. Abra o `LanDrop.exe`. Ele não tem assinatura digital, então o Windows pode avisar que o editor é desconhecido.
+Abra o `LanDrop-Instalador.exe`. Ele não tem assinatura digital, então o Windows pode avisar que o editor é desconhecido. Se faltar o .NET 11, ele baixa da Microsoft as partes necessárias. O LanDrop fica na sua conta e não pede administrador; só o .NET pede.
 
-Para remover, desligue **Iniciar com o Windows** nos Ajustes, saia pelo ícone perto do relógio e apague a pasta. Os ajustes ficam em `%USERPROFILE%\.landrop`.
+Para remover, use **Aplicativos instalados** no Windows. Os ajustes ficam em `%USERPROFILE%\.landrop`, e a remoção pergunta se deve apagá-los.
+
+Prefere o zip? Instale o [.NET 11](https://dotnet.microsoft.com/download/dotnet/11.0) (x64), o **Desktop Runtime** e o **ASP.NET Core Runtime**, e extraia em uma pasta sua.
+
+### Atualizações
+
+O LanDrop procura uma versão nova no GitHub a cada seis horas e se atualiza quando não há envio nem janela aberta. Dá para desligar isso nos Ajustes. O app de Android pega a versão nova no próprio PC, não na internet. Na primeira vez, o Android pede sua permissão; depois, do Android 12 em diante, ele pode atualizar sem perguntar.
 
 ## Usar
 
@@ -26,7 +30,7 @@ Os arquivos ficam em `Downloads\LanDrop`. Link e texto vão direto para a área 
 
 ### App de Android (opcional)
 
-Com ele, o LanDrop aparece no botão **Compartilhar** de qualquer app. Ele não está na Play Store: a própria página do QR code oferece **Instalar app** e, depois, **Conectar app**.
+Com ele, o LanDrop aparece no botão **Compartilhar** de qualquer app, o envio é criptografado e o celular acha o PC sozinho quando o endereço dele muda na rede. A página não consegue fazer isso: nela, leia o QR code de novo. Ele não está na Play Store: a própria página do QR code oferece **Instalar app** e, depois, **Conectar app**.
 
 O Android trata como desconhecido todo app de fora da loja. Em alguns países, como o Brasil, o Google também passou a limitar apps de desenvolvedores sem registro. Se o celular recusar, instale pelo cabo com `adb install landrop.apk` ou use só a página. Veja as [regras do Google](https://developer.android.com/developer-verification/guides).
 
@@ -34,18 +38,20 @@ O Android trata como desconhecido todo app de fora da loja. Em alguns países, c
 
 O que o LanDrop faz:
 
-- **Só fala com a sua rede.** Não há servidor na internet, conta, estatística de uso nem atualização automática.
-- **Só envia quem leu o QR code.** Ele leva uma chave sorteada de 128 bits, conferida em cada envio. "Trocar código" desconecta todos os celulares.
+- **Só fala com a sua rede**, com uma exceção: o PC consulta o GitHub para saber se há versão nova. Não há servidor nosso, conta nem estatística de uso.
+- **O app de Android envia criptografado de ponta a ponta**, do celular ao PC, por TLS. O PC prova que conhece a chave do QR code e qual é o certificado dele; o app só aceita aquele certificado e nunca volta para uma ligação aberta. A chave só viaja dentro dessa ligação.
+- **Atualização do PC é assinada.** O LanDrop só instala um pacote assinado com uma chave que não fica no GitHub. No celular, o Android só aceita um app assinado com a mesma chave do anterior.
+- **Só envia quem leu o QR code.** Ele leva uma chave sorteada de 128 bits, e cada envio precisa provar que a tem. "Trocar código" desconecta todos os celulares.
 - **Só recebe.** Pela rede não dá para listar, ler nem apagar arquivos do PC.
 - **Nomes de arquivo são limpos** antes de gravar: ninguém escreve fora da pasta escolhida nem por cima do que já existe.
-- **O app de Android pede uma única permissão**, a de rede, e só lê o que você compartilhar com ele. Ele só se conecta a endereços de rede local e pergunta antes.
+- **O app de Android só pede acesso à rede e permissão para instalar a própria atualização.** Ele só lê o que você compartilhar. Ele só se conecta a endereços de rede local e pergunta antes.
 
 O que ele **não** faz:
 
-- **Não criptografa o envio.** Quem estiver na mesma rede e souber capturar o tráfego pode ver os arquivos e a chave. Use em redes de confiança, nunca em Wi-Fi público.
+- **Não criptografa o que vai pela página do navegador.** Ela é aberta por HTTP comum: quem estiver na mesma rede e souber capturar o tráfego pode ver esses arquivos, copiar o código da página e enviar coisas ao PC, ou alterar a página. Use-a só em redes de confiança e, para o resto, use o app.
 - **Não verifica vírus.** Trate o que chega como qualquer download.
 
-Onde conferir: o servidor e a chave estão em `Server.cs`, a gravação em `Inbox.cs`, a página em `celular.html` e o app em `android/src`.
+Onde conferir: o servidor e a chave estão em `Server.cs`, a criptografia do app em `Wire.java` e `Identity.cs`, a busca do PC em `Beacon.cs` e `Finder.java`, a atualização em `Updater.cs` e `AppUpdate.java`, a gravação em `Inbox.cs`, a página em `celular.html` e o app em `android/src`.
 
 ## Compilar
 
@@ -62,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File android\compilar.ps1
 dotnet build -c Release
 ```
 
-O primeiro comando gera `android\landrop.apk`; o segundo o põe ao lado do `LanDrop.exe`, e a página passa a oferecê-lo. O APK é assinado com uma chave criada no seu PC, que fica fora do repositório. Guarde uma cópia: sem ela, é preciso desinstalar o app para atualizar.
+O primeiro comando gera `android\landrop.apk`; o segundo o põe ao lado do `LanDrop.exe`, e a página passa a oferecê-lo. O APK é assinado com uma chave criada no seu PC, que fica fora do repositório. Guarde uma cópia: sem ela, é preciso desinstalar o app para atualizar. Para publicar, `publicar.ps1` usa também `atualizacoes.pem`, a chave que assina as atualizações do PC.
 
 ## Testar
 
@@ -79,6 +85,9 @@ bin\Release\LanDrop.exe --teste C:\alguma\pasta
 |---|---|
 | `Program.cs`, `Tray.cs` | Início, instância única e ícone perto do relógio |
 | `Server.cs`, `Inbox.cs` | Servidor local, chave de acesso e gravação |
+| `Identity.cs`, `Beacon.cs` | Certificado do PC e resposta ao celular que o procura |
+| `Updater.cs`, `publicar.ps1` | Atualização e publicação |
+| `instalador/` | Instalador e desinstalador |
 | `Card.cs` | Cartão de chegada |
 | `PairWindow.cs`, `Qr.cs` | Janela de conexão e QR code |
 | `Settings.cs`, `SettingsWindow.xaml` | Ajustes, em `%USERPROFILE%\.landrop` |

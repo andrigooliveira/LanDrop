@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- As mesmas de celular.html -->
 <resources>
-    <color name="fundo">#F2F2F5</color>
+    <color name="fundo">#F5F5F8</color>
     <color name="painel">#FFFFFF</color>
+    <color name="folha">#F5F5F8</color>
     <color name="texto">#1D1D1F</color>
     <color name="fraco">#62626A</color>
     <color name="botao">#E6E6EB</color>
+    <color name="borda">#14000000</color>
+    <color name="linha">#1A000000</color>
+    <color name="brilho">#403FB2FF</color>
+    <bool name="claro">true</bool>
 </resources>

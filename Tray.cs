@@ -18,6 +18,14 @@ sealed class Tray : IDisposable
 
     public Tray(Action pair, Action settings, Inbox inbox, Action quit)
     {
+        // So aparece para quem desligou a atualizacao sozinha.
+        var update = Add("Atualizar", "restart", settings);
+        update.Visibility = System.Windows.Visibility.Collapsed;
+        Updater.Found += () =>
+        {
+            update.Header = $"Atualizar para {Updater.Available!.Version}";
+            update.Visibility = Settings.Current.AutoUpdate ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+        };
         Add("Conectar celular", "wifi", pair);
         Add("Abrir pasta", "folder", () => { Directory.CreateDirectory(inbox.Folder); Shell.Open(inbox.Folder); });
         Add("Ajustes…", "gear", settings);
@@ -40,13 +48,14 @@ sealed class Tray : IDisposable
         if (System.Windows.PresentationSource.FromVisual(_menu) is HwndSource s) SetForegroundWindow(s.Handle);
     }
 
-    void Add(string text, string icon, Action click)
+    MenuItem Add(string text, string icon, Action click)
     {
         var picture = new Image { Width = 18, Height = 18 };
         picture.SetResourceReference(Image.SourceProperty, "Icon." + icon);
         var item = new MenuItem { Header = text, Icon = picture };
         item.Click += (_, _) => click();
         _menu.Items.Add(item);
+        return item;
     }
 
     public void Dispose() { _icon.Visible = false; _icon.Dispose(); }

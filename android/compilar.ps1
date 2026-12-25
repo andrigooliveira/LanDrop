@@ -4,12 +4,15 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $bt = "$Sdk\build-tools\36.1.0"; $jar = "$Sdk\platforms\android-36\android.jar"; $jdk = "$env:JAVA_HOME\bin"
 $key = "$PSScriptRoot\landrop-dev.keystore"
+# A mesma versao do PC: 0.2.1 vira 201, que e como o Updater.cs a anuncia.
+$version = ([regex]'<Version>(.*?)</Version>').Match([IO.File]::ReadAllText("$PSScriptRoot\..\LanDrop.csproj")).Groups[1].Value
+$v = [version]$version; $code = $v.Major * 10000 + $v.Minor * 100 + $v.Build
 function Step([string]$what) { if ($LASTEXITCODE) { throw "Falhou: $what" } }
 
 if (Test-Path obj) { Remove-Item obj -Recurse -Force -Confirm:$false }
 New-Item -ItemType Directory obj\gen, obj\classes, obj\dex | Out-Null
 & "$bt\aapt2.exe" compile --dir res -o obj\res.zip; Step 'recursos'
-& "$bt\aapt2.exe" link -o obj\base.apk -I $jar --manifest AndroidManifest.xml --java obj\gen --min-sdk-version 29 --target-sdk-version 36 --version-code 1 --version-name 0.1.0 obj\res.zip; Step 'manifesto'
+& "$bt\aapt2.exe" link -o obj\base.apk -I $jar --manifest AndroidManifest.xml --java obj\gen --min-sdk-version 29 --target-sdk-version 36 --version-code $code --version-name $version obj\res.zip; Step 'manifesto'
 $src = Get-ChildItem src, obj\gen -Recurse -Filter *.java | ForEach-Object FullName
 & "$jdk\javac.exe" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -nowarn -bootclasspath "$jar;$bt\core-lambda-stubs.jar" -d obj\classes $src; Step 'codigo'
 $classes = Get-ChildItem obj\classes -Recurse -Filter *.class | ForEach-Object FullName

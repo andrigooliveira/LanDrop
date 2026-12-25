@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
-import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -15,6 +14,7 @@ import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -53,20 +53,36 @@ public final class ShareActivity extends Activity {
     }
 
     private void build() {
-        LinearLayout sheet = Look.column(this, 24);
-        sheet.setBackground(Look.round(this, getColor(R.color.painel), 28));
-        title = Look.text(this, 19, false, true);
+        LinearLayout sheet = Look.column(this, 18);
+        sheet.setBackground(Look.panel(this, R.color.folha, 22));
+        title = Look.text(this, 18, false, true);
         note = Look.text(this, 15, true, false);
         note.setAccessibilityLiveRegion(TextView.ACCESSIBILITY_LIVE_REGION_POLITE);
-        bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setProgressTintList(ColorStateList.valueOf(Pc.color(this)));
-        again = Look.button(this, "Tentar de novo", true, this::start);
-        close = Look.button(this, "Cancelar", false, this::finish);
-        sheet.addView(title);
-        sheet.addView(note, Look.wide(this, 4));
-        sheet.addView(bar, Look.wide(this, 14));
-        sheet.addView(again, Look.wide(this, 18));
-        sheet.addView(close, Look.wide(this, 10));
+        LinearLayout words = Look.column(this, 0);
+        words.addView(title);
+        words.addView(note, Look.wide(this, 2));
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.logo);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(logo, new LinearLayout.LayoutParams(Look.dp(this, 48), Look.dp(this, 48)));
+        LinearLayout.LayoutParams beside = new LinearLayout.LayoutParams(0, -2, 1);
+        beside.setMarginStart(Look.dp(this, 14));
+        head.addView(words, beside);
+        bar = Look.bar(this);
+        LinearLayout.LayoutParams thin = new LinearLayout.LayoutParams(-1, Look.dp(this, 4));
+        thin.topMargin = Look.dp(this, 16);
+        again = Look.pill(this, "Tentar de novo", true, this::start);
+        close = Look.pill(this, "Cancelar", false, this::finish);
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setGravity(Gravity.END);
+        buttons.addView(close);
+        LinearLayout.LayoutParams next = new LinearLayout.LayoutParams(-2, -2);
+        next.setMarginStart(Look.dp(this, 10));
+        buttons.addView(again, next);
+        sheet.addView(head);
+        sheet.addView(bar, thin);
+        sheet.addView(buttons, Look.wide(this, 16));
         FrameLayout root = new FrameLayout(this);
         FrameLayout.LayoutParams at = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         int m = Look.dp(this, 12);
@@ -105,16 +121,21 @@ public final class ShareActivity extends Activity {
 
     private void work() {
         try {
+            pc.reach(this);
             if (text != null) pc.text(text);
             for (; next < files.size(); next++) send(files.get(next), next);
             pc.save(this); // a cor pode ter mudado no PC
+            boolean newer = AppUpdate.ready(this, pc), silent = newer && AppUpdate.silent(this);
+            boolean tell = newer && !silent && Pc.tellOnce(this, pc.app);
             ui(() -> {
                 title.setText(text != null ? "Copiado no PC" : files.size() == 1 ? "Chegou no PC" : files.size() + " arquivos no PC");
                 Look.shown(bar, false);
-                Look.shown(note, false);
+                Look.shown(note, tell);
+                if (tell) note.setText("Há uma versão nova do app. Abra o LanDrop para atualizar.");
                 close.setText("Fechar");
-                close.postDelayed(this::finish, 1300);
+                close.postDelayed(this::finish, tell ? 4000 : 1300);
             });
+            if (silent) update();
         } catch (Pc.Refused e) {
             ui(() -> {
                 if (e.code == 401) stop("O código mudou", "Leia o QR code do PC e toque em Conectar app de novo.", false);
@@ -127,6 +148,14 @@ public final class ShareActivity extends Activity {
         } catch (IOException e) {
             ui(() -> stop("Não achei o PC", "Veja se o LanDrop está aberto e se o celular está no mesmo Wi-Fi.", true));
         }
+    }
+
+    /** Depois do aviso de que chegou, porque trocar o app fecha esta tela. */
+    private void update() {
+        try {
+            Thread.sleep(1200);
+            AppUpdate.run(getApplicationContext(), pc);
+        } catch (InterruptedException | IOException ignored) { } // fica para o proximo envio
     }
 
     private void send(Uri uri, int index) throws IOException {

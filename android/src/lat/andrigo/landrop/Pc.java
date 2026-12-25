@@ -4,12 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /** O computador conectado: onde ele esta e a chave do QR code. */
@@ -22,9 +20,13 @@ final class Pc {
         Refused(int code) { super("HTTP " + code); this.code = code; }
     }
 
-    final String place, key;
+    final String key;
+    String place;
+    /** A versao do app de Android que o PC tem para oferecer; 0 se nenhuma. */
+    volatile int app;
     String name;
     volatile int color;
+    private Wire wire;
     private volatile HttpURLConnection open;
     private volatile boolean stopped;
 
@@ -42,6 +44,13 @@ final class Pc {
 
     /** A cor de destaque escolhida nos Ajustes do PC. */
     static int color(Context c) { return prefs(c).getInt("cor", BLUE); }
+
+    /** true so na primeira vez que esta versao aparece. */
+    static boolean tellOnce(Context c, int version) {
+        if (prefs(c).getInt("avisada", 0) >= version) return false;
+        prefs(c).edit().putInt("avisada", version).apply();
+        return true;
+    }
 
     static void forget(Context c) { prefs(c).edit().clear().apply(); }
 
@@ -65,6 +74,7 @@ final class Pc {
     }
 
     void hello() throws IOException {
+        wire = Wire.open(place, key);
         HttpURLConnection c = connect("/api/ola");
         try {
             check(c);
@@ -72,6 +82,37 @@ final class Pc {
             int n = 0, r;
             try (InputStream in = c.getInputStream()) { while (n < b.length && (r = in.read(b, n, b.length - n)) > 0) n += r; }
             name = new String(b, 0, n, StandardCharsets.UTF_8).trim();
+        } finally { c.disconnect(); }
+    }
+
+    /** Confere se o PC atende no endereco guardado. Se nao, procura na rede e guarda o novo. */
+    void reach(Context c) throws IOException {
+        boolean stranger = false;
+        try { hello(); return; }
+        catch (Wire.Stranger e) { stranger = true; } // outro aparelho pode ter ficado com o endereco antigo
+        catch (IOException ignored) { }
+        String found = Finder.find(key, Finder.everywhere(), port());
+        if (found != null && local(found.substring(0, found.indexOf(':')))) place = found;
+        else if (stranger) throw new Refused(401);
+        hello();
+        save(c);
+    }
+
+    private int port() { return Integer.parseInt(place.substring(place.indexOf(':') + 1)); }
+
+    /** Baixa o app que o PC oferece. */
+    void app(java.io.File to) throws IOException {
+        HttpURLConnection c = connect("/landrop.apk");
+        try {
+            check(c);
+            try (InputStream in = c.getInputStream(); OutputStream out = new java.io.FileOutputStream(to)) {
+                byte[] b = new byte[1 << 16];
+                long all = 0;
+                for (int n; (n = in.read(b)) > 0; ) {
+                    if ((all += n) > 50_000_000) throw new IOException("grande demais");
+                    out.write(b, 0, n);
+                }
+            }
         } finally { c.disconnect(); }
     }
 
@@ -122,8 +163,8 @@ final class Pc {
     }
 
     private HttpURLConnection connect(String path) throws IOException {
-        HttpURLConnection c = (HttpURLConnection) new URL("http://" + place + path).openConnection();
-        c.setConnectTimeout(6000);
+        HttpURLConnection c = wire.connect(path);
+        c.setConnectTimeout(2500);
         c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(false);
         c.setRequestProperty("X-Chave", key);
@@ -133,6 +174,7 @@ final class Pc {
     private void check(HttpURLConnection c) throws IOException {
         int code = c.getResponseCode();
         if (code != 200) throw new Refused(code);
+        app = c.getHeaderFieldInt("X-App", 0);
         String cor = c.getHeaderField("X-Cor");
         if (cor != null && cor.matches("#[0-9a-f]{6}")) color = 0xFF000000 | Integer.parseInt(cor.substring(1), 16);
     }

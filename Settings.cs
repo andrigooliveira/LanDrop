@@ -25,7 +25,7 @@ public sealed class Settings : INotifyPropertyChanged
     string _accent = "#0A84FF", _folder = "";
     int _seconds = 10;
     double _scale = 1, _rounding = 18, _opacity = 1;
-    bool _copyText = true, _sound;
+    bool _copyText = true, _sound, _autoUpdate = true;
     DispatcherTimer? _save;
     bool _loaded;
 
@@ -35,6 +35,7 @@ public sealed class Settings : INotifyPropertyChanged
     public string Folder { get => _folder; set => Set(ref _folder, value ?? ""); }
     public bool CopyText { get => _copyText; set => Set(ref _copyText, value); }
     public bool Sound { get => _sound; set => Set(ref _sound, value); }
+    public bool AutoUpdate { get => _autoUpdate; set => Set(ref _autoUpdate, value); }
     public ScreenCorner Corner { get => _corner; set => Set(ref _corner, value); }
     /// <summary>Zero: fica ate a pessoa fechar.</summary>
     public int Seconds { get => _seconds; set => Set(ref _seconds, Math.Clamp(value, 0, 120)); }

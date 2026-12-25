@@ -34,6 +34,9 @@ public sealed class Card : Window, IArrivals
 
     public event Action? Greeted;
 
+    /// <summary>Nada chegando nem na tela.</summary>
+    public bool Idle => _running == 0 && !IsVisible;
+
     public Card(Inbox inbox, bool clipboard)
     {
         _clipboard = clipboard;

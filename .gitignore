@@ -5,3 +5,5 @@ obj/
 *.keystore
 *.apk
 *.idsig
+*.pem
+saida/
