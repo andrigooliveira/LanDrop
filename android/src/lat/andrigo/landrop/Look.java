@@ -73,6 +73,13 @@ final class Look {
         LinearLayout g = column(a, 0);
         g.setPadding(dp(a, 14), 0, dp(a, 14), 0);
         g.setBackground(panel(a, R.color.painel, 16));
+        fill(a, g, rows);
+        return g;
+    }
+
+    /** Troca as linhas do grupo. */
+    static void fill(Activity a, LinearLayout g, View... rows) {
+        g.removeAllViews();
         for (int i = 0; i < rows.length; i++) {
             if (i > 0) {
                 View line = new View(a);
@@ -83,7 +90,18 @@ final class Look {
             }
             g.addView(rows[i]);
         }
-        return g;
+    }
+
+    /** Nome em cima, detalhe embaixo. */
+    static LinearLayout two(Activity a, String name, TextView detail) {
+        LinearLayout l = column(a, 0);
+        TextView t = text(a, 16, false, false);
+        t.setText(name);
+        t.setMaxLines(2);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        l.addView(t);
+        l.addView(detail);
+        return l;
     }
 
     /** end: o botao da direita, ou null. */

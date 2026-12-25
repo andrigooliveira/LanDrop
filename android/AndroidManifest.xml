@@ -4,7 +4,8 @@
     <!-- Em http vai so a pergunta de quem e o PC, sem nada secreto; o resto e TLS (Wire.java). -->
     <application android:label="LanDrop" android:icon="@mipmap/icone" android:theme="@style/Tela"
         android:allowBackup="false" android:usesCleartextTraffic="true">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

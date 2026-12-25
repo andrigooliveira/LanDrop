@@ -21,7 +21,7 @@ public sealed class PairWindow : Window
         var title = Ui.Text(18, bold: true);
         title.Text = "Conecte seu celular";
         var how = Ui.Text(13, dim: true);
-        how.Text = "Aponte a câmera para o código. O celular precisa estar no mesmo Wi-Fi que o PC.";
+        how.Text = "Aponte a câmera para o código. Ou, no app, toque em Procurar PCs. Os dois precisam estar no mesmo Wi-Fi.";
         how.TextWrapping = _state.TextWrapping = TextWrapping.Wrap;
         how.Margin = new(0, 4, 0, 16);
         _state.Margin = new(0, 12, 0, 16);

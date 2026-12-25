@@ -27,7 +27,7 @@ public sealed class Settings : INotifyPropertyChanged
     string _accent = "#0A84FF", _folder = "";
     int _seconds = 10;
     double _scale = 1, _rounding = 18, _opacity = 1;
-    bool _copyText = true, _sound, _autoUpdate = true, _outline = true;
+    bool _copyText = true, _sound, _autoUpdate = true, _discoverable = true, _outline = true;
     Backdrop _backdrop;
     double _glassTint = 0.2, _frost = 24, _glassBlur = 6, _glassDepth = 90, _glassBezel = 16, _glassDispersion = 0.02;
     DispatcherTimer? _save;
@@ -40,6 +40,8 @@ public sealed class Settings : INotifyPropertyChanged
     public bool CopyText { get => _copyText; set => Set(ref _copyText, value); }
     public bool Sound { get => _sound; set => Set(ref _sound, value); }
     public bool AutoUpdate { get => _autoUpdate; set => Set(ref _autoUpdate, value); }
+    /// <summary>Aparece quando um celular procura PCs.</summary>
+    public bool Discoverable { get => _discoverable; set => Set(ref _discoverable, value); }
     public ScreenCorner Corner { get => _corner; set => Set(ref _corner, value); }
     /// <summary>Zero: fica ate a pessoa fechar.</summary>
     public int Seconds { get => _seconds; set => Set(ref _seconds, Math.Clamp(value, 0, 120)); }

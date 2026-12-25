@@ -14,18 +14,21 @@ public partial class SettingsWindow : Window
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     readonly Inbox _inbox;
     readonly Pairing _pairing;
+    readonly Devices _devices;
     readonly Card _card;
     readonly Action _pair;
+    readonly Action<string?> _send;
 
-    public SettingsWindow(Inbox inbox, Pairing pairing, Server server, Card card, Action pair)
+    public SettingsWindow(Inbox inbox, Pairing pairing, Devices devices, Server server, Card card, Action pair, Action<string?> send)
     {
-        (_inbox, _pairing, _card, _pair) = (inbox, pairing, card, pair);
+        (_inbox, _pairing, _devices, _card, _pair, _send) = (inbox, pairing, devices, card, pair, send);
         InitializeComponent();
         DataContext = Settings.Current;
         MaxHeight = SystemParameters.WorkArea.Height;
         ShowUpdate();
         ShowFolder();
         ShowGlass();
+        ShowDevices();
         if (!GlassPane.Supported)
         {
             BackdropBox.IsEnabled = false;
@@ -36,7 +39,8 @@ public partial class SettingsWindow : Window
         SourceInitialized += (_, _) => PaintTitleBar();
         Theme.Changed += PaintTitleBar;
         Settings.Changed += Preview;
-        Closed += (_, _) => { Theme.Changed -= PaintTitleBar; Settings.Changed -= Preview; Settings.Current.Flush(); };
+        devices.Changed += DevicesChanged;
+        Closed += (_, _) => { Theme.Changed -= PaintTitleBar; Settings.Changed -= Preview; devices.Changed -= DevicesChanged; Settings.Current.Flush(); };
     }
 
     /// <summary>Quem mexe no cartao ve o cartao.</summary>
@@ -58,6 +62,40 @@ public partial class SettingsWindow : Window
         FrostRows.Visibility = On(!GlassPane.Liquid);
         OpacityRows.Visibility = On(!GlassPane.Active);
     }
+
+    void DevicesChanged() => Dispatcher.BeginInvoke(ShowDevices);
+
+    void ShowDevices()
+    {
+        DeviceRows.Children.Clear();
+        foreach (var d in _devices.All)
+        {
+            if (DeviceRows.Children.Count > 0) DeviceRows.Children.Add(new System.Windows.Shapes.Rectangle { Style = (Style)FindResource("RowLine") });
+            var icon = new Image { Style = (Style)FindResource("RowIcon"), Width = 26, Height = 26 };
+            icon.SetResourceReference(Image.SourceProperty, d.Kind == "tablet" ? "Icon.tablet" : "Icon.phone");
+            var seen = Ui.Text(12, dim: true);
+            seen.Text = Ago(d.Seen.ToLocalTime());
+            var name = new TextBlock { Text = d.Name, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = 230 };
+            var remove = new Button { Content = "Remover", Style = (Style)FindResource("PlainButton"), VerticalAlignment = VerticalAlignment.Center };
+            System.Windows.Automation.AutomationProperties.SetName(remove, "Remover " + d.Name);
+            remove.Click += (_, _) =>
+            {
+                if (MessageBox.Show(this, "Ele não vai mais conseguir enviar para este PC até conectar de novo.", $"Remover {d.Name}?", MessageBoxButton.OKCancel) == MessageBoxResult.OK) _devices.Remove(d.Id);
+            };
+            var send = new Button { Content = "Enviar…", Style = (Style)FindResource("PlainButton"), VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 8, 0) };
+            System.Windows.Automation.AutomationProperties.SetName(send, "Enviar para " + d.Name);
+            send.Click += (_, _) => _send(d.Id);
+            DockPanel.SetDock(send, Dock.Right);
+            DockPanel.SetDock(remove, Dock.Right);
+            DeviceRows.Children.Add(new DockPanel { Height = 50, Children = { icon, new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { name, seen } }, remove, send } });
+        }
+        if (DeviceRows.Children.Count > 0) return;
+        var none = Ui.Text(13, dim: true);
+        (none.Text, none.Margin) = ("Nenhum ainda", new(0, 11, 0, 11));
+        DeviceRows.Children.Add(none);
+    }
+
+    static string Ago(DateTime t) => t.Date == DateTime.Today ? $"Visto hoje às {t:HH:mm}" : t.Date == DateTime.Today.AddDays(-1) ? $"Visto ontem às {t:HH:mm}" : $"Visto em {t:dd/MM/yyyy}";
 
     void OnResetGlass(object s, RoutedEventArgs e) => Settings.Current.ResetGlass();
     void OnSample(object s, RoutedEventArgs e) => _card.Sample();

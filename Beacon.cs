@@ -13,7 +13,7 @@ namespace LanDrop;
 /// </summary>
 public sealed class Beacon(Pairing pairing, int port, bool onlyHere)
 {
-    public const string Ask = "LANDROP?", Reply = "LANDROP!";
+    public const string Ask = "LANDROP?", Reply = "LANDROP!", Search = "LANDROP*";
     public const int NonceSize = 16;
 
     public void Start()
@@ -33,6 +33,13 @@ public sealed class Beacon(Pairing pairing, int port, bool onlyHere)
             {
                 var got = await socket.ReceiveFromAsync(buffer, SocketFlags.None, new IPEndPoint(IPAddress.Any, 0));
                 var from = (IPEndPoint)got.RemoteEndPoint;
+                // A busca do app: so repete a pergunta, e o celular vem perguntar em /quem.
+                if (got.ReceivedBytes == Search.Length + NonceSize && buffer.AsSpan(0, Search.Length).SequenceEqual(Encoding.ASCII.GetBytes(Search)))
+                {
+                    await socket.SendToAsync(buffer.AsMemory(0, got.ReceivedBytes), SocketFlags.None, from);
+                    continue;
+                }
+                // O app ate a 0.2.1 procurava assim.
                 if (got.ReceivedBytes != Ask.Length + NonceSize || !buffer.AsSpan(0, Ask.Length).SequenceEqual(Encoding.ASCII.GetBytes(Ask))) continue;
                 if (Answer(pairing.Key, buffer.AsSpan(Ask.Length, NonceSize), Facing(from), port) is { } answer) await socket.SendToAsync(answer, SocketFlags.None, from);
             }

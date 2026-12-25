@@ -11,4 +11,5 @@
     <color name="linha">#1FFFFFFF</color>
     <color name="brilho">#383FB2FF</color>
     <bool name="claro">false</bool>
+    <color name="bom">#30D158</color>
 </resources>

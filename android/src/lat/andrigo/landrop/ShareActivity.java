@@ -42,7 +42,7 @@ public final class ShareActivity extends Activity {
         build();
         read(getIntent());
         pc = Pc.saved(this);
-        if (pc == null) stop("Conecte ao PC primeiro", "Abra o app LanDrop para ver como.", false);
+        if (pc == null) stop("Conecte ao PC primeiro", "Abra o app LanDrop e toque em Procurar PCs.", false);
         else if (files.isEmpty() && text == null) stop("Nada para enviar", "Esse app não compartilhou um arquivo ou texto.", false);
         else start();
     }
@@ -136,7 +136,7 @@ public final class ShareActivity extends Activity {
             });
         } catch (Pc.Refused e) {
             ui(() -> {
-                if (e.code == 401) stop("O código mudou", "Leia o QR code do PC e toque em Conectar app de novo.", false);
+                if (e.code == 401) stop("O PC não reconhece mais este celular", "Abra o app LanDrop e conecte de novo.", false);
                 else if (e.code == 507) stop("O PC está sem espaço", "Libere espaço no PC e tente de novo.", true);
                 else if (e.code == 413) stop("Grande demais", "O limite é de 20 GB por arquivo.", false);
                 else stop("Não deu certo", "O PC não conseguiu guardar o arquivo.", true);

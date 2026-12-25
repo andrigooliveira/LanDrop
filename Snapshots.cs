@@ -12,7 +12,7 @@ namespace LanDrop;
 /// <summary>So no modo de teste: mexe nos ajustes e fotografa as janelas sem precisar capturar a tela.</summary>
 static class Snapshots
 {
-    public static void Map(WebApplication web, Application app, Card card, Func<PairWindow?> pair, Func<SettingsWindow> settings, Func<ContextMenu> menu)
+    public static void Map(WebApplication web, Application app, Card card, Func<PairWindow?> pair, Func<SettingsWindow> settings, Func<ContextMenu> menu, Func<AskWindow?> ask, Func<SendWindow> send)
     {
         web.MapGet("/teste/cartao", () => app.Dispatcher.Invoke(() => Take(card)));
         web.MapGet("/teste/qr", () => app.Dispatcher.Invoke(() => Take(pair())));
@@ -36,6 +36,12 @@ static class Snapshots
         web.MapGet("/teste/clique", () => app.Dispatcher.Invoke(() => card.Openable is { } f ? "abre " + Path.GetFileName(f) : "mostra na pasta"));
         web.MapGet("/teste/clicar", () => app.Dispatcher.Invoke(card.Click));
         web.MapGet("/teste/fechar", () => app.Dispatcher.Invoke(card.Leave));
+        web.MapGet("/teste/enviar", () => app.Dispatcher.Invoke(() => Take(send())));
+        web.MapPost("/teste/enviar", async (HttpContext c) => { var f = await new StreamReader(c.Request.Body).ReadToEndAsync(); app.Dispatcher.Invoke(() => send().Send(f.Split('\n'))); });
+        web.MapGet("/teste/codigo", () => app.Dispatcher.Invoke(() => ask()?.Code ?? "nenhum"));
+        web.MapGet("/teste/escolher/{id}", (string id) => app.Dispatcher.Invoke(() => { send().Chosen = id; }));
+        web.MapGet("/teste/pedido", () => app.Dispatcher.Invoke(() => Take(ask())));
+        web.MapGet("/teste/responder/{yes:bool}", (bool yes) => app.Dispatcher.Invoke(() => ask()!.Answer(yes)));
         web.MapGet("/teste/lugar", () => app.Dispatcher.Invoke(() => $"{card.Left:0},{card.Top:0} {card.ActualWidth:0}x{card.ActualHeight:0} area {SystemParameters.WorkArea}"));
     }
 

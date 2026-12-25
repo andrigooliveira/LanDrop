@@ -32,12 +32,15 @@ public interface IArrival
 /// Servidor na rede local, em duas portas: a pagina do navegador em http e o app do celular em TLS. Sem a chave do QR
 /// code, so entrega a pagina vazia.
 /// </summary>
-public sealed class Server(Inbox inbox, Pairing pairing, X509Certificate2 identity, IArrivals arrivals, int port, bool onlyHere)
+public sealed class Server(Inbox inbox, Pairing pairing, Devices devices, Outbox outbox, X509Certificate2 identity, IArrivals arrivals, int port, bool onlyHere)
 {
     const long MaxFile = 20L << 30;
     const int MaxText = 200_000;
     readonly int _securePort = port + 10;
     readonly byte[] _print = identity.GetCertHash(HashAlgorithmName.SHA256);
+
+    /// <summary>O encontro com quem achou este PC pela busca.</summary>
+    public Meeting Meeting { get; } = new(identity.GetCertHash(HashAlgorithmName.SHA256));
 
     public string Link => $"http://{(onlyHere ? "127.0.0.1" : Address())}:{port}/#{pairing.Key}";
     public string Place => $"{(onlyHere ? "127.0.0.1" : Address())}:{port}";
@@ -68,11 +71,14 @@ public sealed class Server(Inbox inbox, Pairing pairing, X509Certificate2 identi
             h.XContentTypeOptions = "nosniff";
             h["Referrer-Policy"] = "no-referrer";
             h.ContentSecurityPolicy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-            if (ctx.Request.Path.StartsWithSegments("/api") && !pairing.Matches(ctx.Request.Headers["X-Chave"].ToString(), ctx.Request.IsHttps))
+            var (who, given) = (ctx.Request.Headers["X-Aparelho"].ToString(), ctx.Request.Headers["X-Chave"].ToString());
+            if (ctx.Request.Path.StartsWithSegments("/api") && !(who.Length == 0 ? pairing.Matches(given, ctx.Request.IsHttps) : ctx.Request.IsHttps && devices.Matches(who, given)))
             {
                 ctx.Response.StatusCode = 401;
                 return;
             }
+            if (who.Length > 0 && ctx.Request.Path.StartsWithSegments("/api")) devices.Touch(who);
+            h["X-Tipo"] = Devices.Here;
             h["X-Cor"] = Theme.Strong(); // o app do celular usa a mesma cor
             if (Updater.AppCode > 0) h["X-App"] = Updater.AppCode.ToString(); // o app do celular ve se ha um mais novo aqui
             await next();
@@ -81,9 +87,59 @@ public sealed class Server(Inbox inbox, Pairing pairing, X509Certificate2 identi
         app.MapGet("/", () => Results.Content(page.Replace("#0a6fe0", Theme.Strong()), "text/html; charset=utf-8"));
         var apk = Path.Combine(AppContext.BaseDirectory, "landrop.apk");
         app.MapGet("/landrop.apk", () => File.Exists(apk) ? Results.File(apk, "application/vnd.android.package-archive", "landrop.apk") : Results.NotFound());
+        // A busca do app chega aqui. Escondido nos Ajustes, so diz que e um LanDrop: quem ja esta conectado ainda precisa achar este PC.
+        app.MapGet("/quem", () => Results.Text(Settings.Current.Discoverable
+            ? $"LanDrop\n{_securePort}\n{Convert.ToHexStringLower(_print.AsSpan(0, 8))}\n{Devices.Here}\n{Environment.MachineName}" : "LanDrop"));
+        app.MapGet("/prova/{nonce}/{who}", (string nonce, string who) => devices.KeyOf(who) is not { } key ? Results.NotFound()
+            : nonce.Length == 32 && nonce.All(char.IsAsciiHexDigit) ? Results.Bytes(Proof(key, Convert.FromHexString(nonce), _securePort, _print)) : Results.BadRequest());
         app.MapGet("/prova/{nonce}", (string nonce) => nonce.Length == 32 && nonce.All(char.IsAsciiHexDigit)
             ? Results.Bytes(Proof(pairing.Key, Convert.FromHexString(nonce), _securePort, _print)) : Results.BadRequest());
         app.MapGet("/api/ola", () => { arrivals.Hello(); return Results.Text(Environment.MachineName); });
+        // Quem leu o QR code troca a chave geral por uma so sua e entra na lista.
+        app.MapPost("/api/aparelho", async (HttpContext ctx) =>
+        {
+            if (!ctx.Request.IsHttps || ctx.Request.Headers.ContainsKey("X-Aparelho") || await Small(ctx) is not { } said) return Results.BadRequest();
+            var (kind, name) = Introduced(said);
+            var (id, key) = devices.Add(name, kind);
+            return Results.Text(id + "\n" + key);
+        });
+        // Do PC para o celular (Outbox.cs): o app pergunta, baixa e diz se guardou.
+        app.MapGet("/api/saida", async (HttpContext ctx) =>
+        {
+            if (ctx.Request.Headers["X-Aparelho"].ToString() is not { Length: > 0 } who) return Results.BadRequest();
+            var mine = await outbox.Wait(who, TimeSpan.FromSeconds(20), ctx.RequestAborted);
+            return mine.Count == 0 ? Results.NoContent() : Results.Text(string.Join('\n', mine.Take(100).Select(p => p.Id + " " + p.Name)));
+        });
+        app.MapGet("/api/saida/{id}", async (HttpContext ctx, string id) =>
+        {
+            Stream Start(long size) { ctx.Response.ContentLength = size; ctx.Response.ContentType = "application/octet-stream"; return ctx.Response.Body; }
+            try { if (!await outbox.Send(ctx.Request.Headers["X-Aparelho"].ToString(), id, Start, ctx.RequestAborted)) ctx.Response.StatusCode = 410; }
+            catch (Exception e) when (e is OperationCanceledException or IOException) { ctx.Abort(); } // caiu, ou a pessoa cancelou
+        });
+        app.MapPost("/api/saida/{id}/{end}", (HttpContext ctx, string id, string end) => { outbox.Finish(ctx.Request.Headers["X-Aparelho"].ToString(), id, end == "ok"); return Results.Ok(); });
+        app.MapPost("/api/sair", (HttpContext ctx) => { devices.Remove(ctx.Request.Headers["X-Aparelho"].ToString()); return Results.Ok(); });
+
+        // O encontro sem QR code (Meeting.cs). So pela ligacao cifrada.
+        app.MapPost("/encontro", async (HttpContext ctx) =>
+        {
+            if (!ctx.Request.IsHttps || !Settings.Current.Discoverable) return Results.StatusCode(403);
+            if (await Small(ctx) is not { Length: > Meeting.Promise } said) return Results.BadRequest();
+            var (kind, name) = Introduced(said[Meeting.Promise..]);
+            return Meeting.Begin(Devices.Clean(name), kind, said[..Meeting.Promise]) is { } g ? Results.Bytes([.. Encoding.ASCII.GetBytes(g.Id), .. g.Number]) : Results.StatusCode(409);
+        });
+        app.MapPost("/encontro/{id}", async (HttpContext ctx, string id) =>
+            ctx.Request.IsHttps && await Small(ctx) is { Length: Meeting.Draw } number && Meeting.Reveal(id, number) ? Results.Ok() : Results.BadRequest());
+        app.MapGet("/encontro/{id}", async (HttpContext ctx, string id) =>
+        {
+            if (!ctx.Request.IsHttps) return Results.StatusCode(403);
+            var (known, joined) = await Meeting.Wait(id, TimeSpan.FromSeconds(20), ctx.RequestAborted);
+            if (!known) return Results.StatusCode(403);
+            if (joined is null) return Results.NoContent();
+            var (mine, key) = devices.Add(joined.Name, joined.Kind);
+            return Results.Text(mine + "\n" + key);
+        });
+        app.MapPost("/encontro/{id}/sair", (HttpContext ctx, string id) => { if (ctx.Request.IsHttps) Meeting.Leave(id); return Results.Ok(); });
+
         app.MapPost("/api/texto", async (HttpContext ctx) =>
         {
             if (ctx.Request.ContentLength is not (> 0 and <= MaxText)) return Results.StatusCode(413);
@@ -121,6 +177,17 @@ public sealed class Server(Inbox inbox, Pairing pairing, X509Certificate2 identi
         extra?.Invoke(app);
         await app.StartAsync();
     }
+
+    static async Task<byte[]?> Small(HttpContext ctx)
+    {
+        if (ctx.Request.ContentLength is not { } size || size is <= 0 or > 512) return null;
+        var b = new byte[size];
+        await ctx.Request.Body.ReadExactlyAsync(b, ctx.RequestAborted);
+        return b;
+    }
+
+    /// <summary>"tipo", quebra de linha e nome.</summary>
+    static (string Kind, string Name) Introduced(byte[] said) => Encoding.UTF8.GetString(said).Split('\n', 2) is [var kind, var name] ? (kind, name) : ("celular", "");
 
     /// <summary>
     /// Porta segura (2), impressao do certificado (32) e a prova (32) de que quem responde conhece a chave. Com ela o app

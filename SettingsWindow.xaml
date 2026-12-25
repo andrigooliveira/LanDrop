@@ -190,14 +190,19 @@
         <Border Style="{StaticResource Group}"><StackPanel>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.open}"/><TextBlock Style="{StaticResource Label}" Text="Conectar celular"/><Button DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Mostrar QR code" Click="OnPair"/></DockPanel>
           <Rectangle Style="{StaticResource RowLine}"/>
+          <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.search}"/><TextBlock Style="{StaticResource Label}" Text="Aparecer quando um celular procura PCs"/><CheckBox AutomationProperties.Name="Aparecer quando um celular procura PCs" IsChecked="{Binding Discoverable}"/></DockPanel>
+          <Rectangle Style="{StaticResource RowLine}"/>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.globe}"/><TextBlock Style="{StaticResource Label}" Text="Endereço deste PC"/><TextBlock x:Name="PlaceText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Dim}"/></DockPanel>
           <Rectangle Style="{StaticResource RowLine}"/>
           <DockPanel><Image Style="{StaticResource RowIcon}" Source="{DynamicResource Icon.lock}"/><TextBlock Style="{StaticResource Label}" Text="Código de acesso"/><Button x:Name="RenewButton" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource PlainButton}" Content="Trocar…" Click="OnRenew"/></DockPanel>
         </StackPanel></Border>
         <TextBlock Style="{StaticResource Note}" Text="Trocar o código desconecta todos os celulares."/>
+        <TextBlock Style="{StaticResource Heading}" Text="Celulares conhecidos"/>
+        <Border Style="{StaticResource Group}"><StackPanel x:Name="DeviceRows"/></Border>
+        <TextBlock Style="{StaticResource Note}" Text="Aparecem aqui os que usam o app. Remover um não afeta os outros."/>
         <TextBlock Style="{StaticResource Heading}" Text="App de Android (opcional)"/>
         <Border Style="{StaticResource Group}"><StackPanel>
-          <TextBlock Margin="0,11" TextWrapping="Wrap" LineHeight="19" Text="Sem o app, tudo funciona pela página do QR code. Com ele, o LanDrop também aparece no botão Compartilhar do celular: na página, toque em Instalar app e depois em Conectar app."/>
+          <TextBlock Margin="0,11" TextWrapping="Wrap" LineHeight="19" Text="Sem o app, tudo funciona pela página do QR code. Com ele, o LanDrop também aparece no botão Compartilhar do celular: na página, toque em Instalar app. Depois, no app, toque em Procurar PCs."/>
         </StackPanel></Border>
     </StackPanel></TabItem>
   </TabControl>

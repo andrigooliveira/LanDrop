@@ -16,7 +16,7 @@ sealed class Tray : IDisposable
 
     public ContextMenu Menu => _menu;
 
-    public Tray(Action pair, Action settings, Inbox inbox, Action quit)
+    public Tray(Action pair, Action send, Action settings, Inbox inbox, Action quit)
     {
         // So aparece para quem desligou a atualizacao sozinha.
         var update = Add("Atualizar", "restart", settings);
@@ -27,6 +27,7 @@ sealed class Tray : IDisposable
             update.Visibility = Settings.Current.AutoUpdate ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
         };
         Add("Conectar celular", "wifi", pair);
+        Add("Enviar para o celular…", "phone", send);
         Add("Abrir pasta", "folder", () => { Directory.CreateDirectory(inbox.Folder); Shell.Open(inbox.Folder); });
         Add("Ajustes…", "gear", settings);
         _menu.Items.Add(new Separator());

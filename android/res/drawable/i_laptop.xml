@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "laptop" de Icons.cs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="28dp" android:height="28dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M5,4H19A2,2 0 0 1 21,6V16H3V6A2,2 0 0 1 5,4Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="4" android:endX="0" android:endY="16" android:startColor="#2F86E8" android:endColor="#0B4A9E"/></aapt:attr>
+    </path>
+    <path android:pathData="M5,6H19V14.5H5Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="6" android:endX="0" android:endY="14.5" android:startColor="#C4EEFF" android:endColor="#58BEF7"/></aapt:attr>
+    </path>
+    <path android:pathData="M1.5,16H22.5V17A3,3 0 0 1 19.5,20H4.5A3,3 0 0 1 1.5,17Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="16" android:endX="0" android:endY="17" android:startColor="#DDE2E8" android:endColor="#98A2AF"/></aapt:attr>
+    </path>
+</vector>

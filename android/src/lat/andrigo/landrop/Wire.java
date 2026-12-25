@@ -25,21 +25,38 @@ import javax.net.ssl.X509TrustManager;
 final class Wire {
     private final String base;
     private final SSLContext tls;
+    private final Only only;
 
-    private Wire(String base, SSLContext tls) { this.base = base; this.tls = tls; }
+    private Wire(String base, Only only) throws GeneralSecurityException {
+        this.base = base;
+        this.only = only;
+        tls = SSLContext.getInstance("TLS");
+        tls.init(null, new TrustManager[] { only }, null);
+    }
+
+    /** A impressao do certificado do PC. */
+    byte[] print() { return only.print; }
+
+    /** Para o primeiro encontro (Meet.java): aceita o certificado que vier e, dai em diante, so ele. Quem confere e a pessoa, pelo codigo. */
+    static Wire meet(String host, int secure) throws IOException {
+        try { return new Wire("https://" + host + ":" + secure, new Only(null)); }
+        catch (GeneralSecurityException e) { throw new IOException(e); }
+    }
 
     /** Lanca IOException se ninguem atende ali ou se quem atende nao conhece a chave. */
-    static Wire open(String place, String key) throws IOException {
+    static Wire open(String place, String key, String id) throws IOException {
         byte[] nonce = new byte[16];
         new SecureRandom().nextBytes(nonce);
-        HttpURLConnection c = (HttpURLConnection) new URL("http://" + place + "/prova/" + hex(nonce)).openConnection();
+        HttpURLConnection c = (HttpURLConnection) new URL("http://" + place + "/prova/" + hex(nonce) + (id.isEmpty() ? "" : "/" + id)).openConnection();
         c.setConnectTimeout(2500);
         c.setReadTimeout(5000);
         c.setInstanceFollowRedirects(false);
         byte[] b = new byte[2 + 32 + 32 + 1]; // porta, impressao do certificado, prova; o byte a mais denuncia sobra
         int n = 0;
         try {
-            if (c.getResponseCode() != 200) throw new IOException("sem prova");
+            int code = c.getResponseCode();
+            if (code == 404) throw new Stranger(); // o PC nao conhece este aparelho
+            if (code != 200) throw new IOException("sem prova");
             try (InputStream in = c.getInputStream()) { for (int r; n < b.length && (r = in.read(b, n, b.length - n)) > 0; ) n += r; }
         } finally { c.disconnect(); }
         if (n != b.length - 1) throw new IOException("prova invalida");
@@ -50,10 +67,8 @@ final class Wire {
             mac.update("landrop-certificado".getBytes(StandardCharsets.US_ASCII));
             mac.update(nonce);
             if (!MessageDigest.isEqual(mac.doFinal(said), proof)) throw new Stranger();
-            SSLContext tls = SSLContext.getInstance("TLS");
-            tls.init(null, new TrustManager[] { new Only(print) }, null);
             int port = (b[0] & 255) << 8 | b[1] & 255;
-            return new Wire("https://" + place.substring(0, place.indexOf(':')) + ":" + port, tls);
+            return new Wire("https://" + place.substring(0, place.indexOf(':')) + ":" + port, new Only(print));
         } catch (GeneralSecurityException e) { throw new IOException(e); }
     }
 
@@ -69,12 +84,14 @@ final class Wire {
 
     /** Aceita um certificado so. */
     private static final class Only implements X509TrustManager {
-        private final byte[] print;
+        private volatile byte[] print;
         Only(byte[] print) { this.print = print; }
 
-        @Override public void checkServerTrusted(X509Certificate[] chain, String how) throws CertificateException {
+        @Override public synchronized void checkServerTrusted(X509Certificate[] chain, String how) throws CertificateException {
             try {
-                if (chain.length > 0 && MessageDigest.isEqual(MessageDigest.getInstance("SHA-256").digest(chain[0].getEncoded()), print)) return;
+                byte[] given = MessageDigest.getInstance("SHA-256").digest(chain[0].getEncoded());
+                if (print == null) print = given;
+                if (MessageDigest.isEqual(given, print)) return;
             } catch (GeneralSecurityException e) { throw new CertificateException(e); }
             throw new CertificateException("nao e o certificado do PC");
         }
